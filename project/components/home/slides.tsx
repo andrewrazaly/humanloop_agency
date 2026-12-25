@@ -1,5 +1,5 @@
 import { CalendarCheck, Check, FileText, MessageCircle, Phone, Users } from "lucide-react";
-import { studies } from "@/lib/research";
+import { proofs, studies } from "@/lib/research";
 import { cn } from "@/lib/utils";
 import { Bottle, Scene, type SceneName } from "./scenes";
 import { Loop, Move, Picture, Pop, Story, Track } from "./story";
@@ -16,8 +16,8 @@ export function PhoneSlide() {
     "col-start-1 row-start-1 text-balance text-[min(1.375rem,3.3svh)] font-semibold leading-[1.2] tracking-tight lg:text-[1.75rem]";
   return (
     <Story
-      title="9:40pm. Burst pipe. Someone picks up."
-      line="The AI answers on the first ring and sends your plumber."
+      title="9:40pm. Burst pipe. You get the job."
+      proof={proofs.voice}
       href="/services/ai-voice-receptionist"
       link="AI voice receptionist"
       stands
@@ -70,7 +70,7 @@ export function PhoneSlide() {
             <Loop className="mt-[min(0.75rem,1.6svh)] w-[min(9rem,19svh)] lg:mt-[min(1.75rem,2.5svh)] lg:w-[min(13rem,21svh)]" />
             <span
               aria-hidden
-              className="mt-[min(0.75rem,1.6svh)] flex h-[min(2.25rem,5svh)] items-center gap-[3px] lg:mt-[min(1.5rem,2.2svh)] lg:h-[min(3.5rem,6.5svh)] lg:gap-1"
+              className="mt-[min(0.75rem,1.6svh)] flex h-[min(2.25rem,5svh)] items-center [@media(max-height:600px)]:hidden gap-[3px] lg:mt-[min(1.5rem,2.2svh)] lg:h-[min(3.5rem,6.5svh)] lg:gap-1"
             >
               {voice.map((h, i) => (
                 <span
@@ -134,12 +134,7 @@ const cuts: { scene: SceneName; hook: string; pick?: boolean }[] = [
 
 export function VideoSlide() {
   return (
-    <Story
-      title="One bottle. Five ads by lunch."
-      line="Send one photo. Pick the ads worth running."
-      href="/services/ai-ugc-video-ads"
-      link="UGC product video ads"
-    >
+    <Story title="One bottle. Five ads by lunch." proof={proofs.ads} href="/services/ai-ugc-video-ads" link="UGC product video ads">
       <div
         className="fan absolute inset-0"
         style={{ "--D": "8s" } as React.CSSProperties}
@@ -224,7 +219,7 @@ export function AdsSlide() {
   return (
     <Story
       title="Stop paying for the wrong clicks."
-      line="The AI finds the waste. You cross it out."
+      line="See your own waste now. In Google Ads, open Search terms."
       href="/services/ai-search-ads"
       link="Search ads"
       flip
@@ -312,7 +307,7 @@ export function AdminSlide() {
   return (
     <Story
       title="They say yes. The paperwork does itself."
-      line="One yes sets off the rest. You just check the invoice."
+      proof={proofs.paperwork}
       href="/services/workflow-automation"
       link="Workflow automation"
     >
@@ -425,7 +420,7 @@ export function SplitSlide() {
   const step = 48;
   return (
     <Story
-      title="You hand it over a bit at a time."
+      title="Nothing runs alone until you say so."
       line="Approve everything at first. Let go of one job when you’re ready."
       href="/how-it-works"
       link="How it works"

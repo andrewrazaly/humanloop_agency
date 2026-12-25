@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { levels } from "@/lib/services/levels";
 import { cn } from "@/lib/utils";
 
 const WEEKS = 48;
 const DAY = 7.6; // a 38-hour week over five days
+const setup = levels[1].price;
 const money = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 });
 
 /** The visitor's own numbers, drawn as days off the calendar. We don't claim a saving. */
@@ -14,6 +16,8 @@ export function SumSlide() {
   const root = useRef<HTMLDivElement>(null);
   const [rate, setRate] = useState(45);
   const days = Math.round((hours * WEEKS) / DAY);
+  // If the setup only took half the job away, how long until it has paid for itself?
+  const payback = Math.ceil(setup / ((hours * rate) / 2));
 
   // When the card lands, the hours slide up from one, so it's clear they move.
   useEffect(() => {
@@ -68,7 +72,7 @@ export function SumSlide() {
           />
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:col-span-7">
+      <div className="flex flex-col justify-between gap-3.5 sm:gap-5 lg:col-span-7">
         <output htmlFor="sum-hours sum-rate" className="block">
           <span
             className="block font-display font-semibold tabular-nums leading-[0.85] tracking-[-0.05em]"
@@ -81,10 +85,7 @@ export function SumSlide() {
           </span>
         </output>
         <div>
-          <div
-            aria-hidden
-            className="grid grid-flow-col grid-rows-[repeat(8,minmax(0,1fr))] gap-[3px] sm:grid-rows-10 lg:max-w-[min(100%,88svh)] lg:gap-[5px]"
-          >
+          <div aria-hidden className="days">
             {Array.from({ length: WEEKS * 5 }, (_, i) => (
               <span
                 key={i}
@@ -92,8 +93,20 @@ export function SumSlide() {
               />
             ))}
           </div>
-          <p className="mt-2 text-[0.8125rem] sm:mt-3 sm:text-sm">One square is one working day.</p>
         </div>
+        <p className="on-dark flex min-h-[3.75rem] items-center justify-between gap-4 rounded-2xl bg-black px-4 py-2 leading-snug text-white sm:px-6 sm:text-lg lg:max-w-[min(100%,88svh)]">
+          {payback > WEEKS ? (
+            <span className="font-semibold">This one may not be worth automating. We’d tell you that.</span>
+          ) : (
+            <>
+              <span className="text-balance text-[0.9375rem] sm:text-lg">Halve it, and a {money.format(setup)} setup is paid off in</span>
+              <span className="shrink-0 font-display text-[1.75rem] font-semibold tabular-nums leading-none tracking-tight sm:text-4xl">
+                {payback} {payback === 1 ? "week" : "weeks"}
+              </span>
+            </>
+          )}
+        </p>
+        <p className="-mt-2 text-[0.8125rem] leading-snug sm:-mt-3 sm:text-sm">One square is one working day. Excludes running costs.</p>
       </div>
     </div>
   );

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Proof as ProofData } from "@/lib/research";
 import { cn } from "@/lib/utils";
 
 /**
- * A card that explains itself with a moving picture: one headline, one line,
- * one little film. The film plays when its card lands, runs three times and
+ * A card that explains itself with a moving picture: one headline, one line
+ * (or one number from a real study), one little film. The film plays when its card lands, runs three times and
  * stops on its last frame. Without motion, that last frame is the picture.
  */
 type StoryProps = {
   title: string;
-  line: React.ReactNode;
+  line?: React.ReactNode;
+  proof?: ProofData;
   href: string;
   link: string;
   flip?: boolean;
@@ -18,7 +20,7 @@ type StoryProps = {
   children: React.ReactNode;
 };
 
-export function Story({ title, line, href, link, flip, stands, children }: StoryProps) {
+export function Story({ title, line, proof, href, link, flip, stands, children }: StoryProps) {
   return (
     <div
       className={cn(
@@ -28,7 +30,8 @@ export function Story({ title, line, href, link, flip, stands, children }: Story
     >
       <div className={cn("lg:self-end", flip ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5")}>
         <h2 className="title-2">{title}</h2>
-        <p className="lede mt-2 max-w-md opacity-85 sm:mt-4">{line}</p>
+        {line && <p className="lede mt-2 max-w-md opacity-85 sm:mt-4">{line}</p>}
+        {proof && <Proof {...proof} />}
       </div>
       <div
         className={cn(
@@ -50,6 +53,25 @@ export function Story({ title, line, href, link, flip, stands, children }: Story
         <span className="link">{link}</span>
         <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
       </Link>
+    </div>
+  );
+}
+
+/** One number from an independent study. The link goes to how it was measured, and its limits. */
+export function Proof({ id, number, claim, who }: ProofData) {
+  return (
+    <div className="mt-2.5 flex max-w-lg items-center gap-3.5 sm:mt-5 sm:gap-5">
+      <p className="contents">
+        <span className="shrink-0 font-display text-[3.25rem] font-semibold leading-none tracking-[-0.05em] lg:text-[min(6rem,12svh)]">
+          {number}
+        </span>
+        <span className="text-[0.875rem] leading-snug sm:text-lg sm:leading-snug">
+          {claim}{" "}
+          <Link href={`/research#${id}`} className="link whitespace-nowrap font-semibold">
+            {who}
+          </Link>
+        </span>
+      </p>
     </div>
   );
 }

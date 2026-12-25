@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import { PenRing, PenStrike } from "@/components/site/pen";
+import { proofs } from "@/lib/research";
 import { cn } from "@/lib/utils";
-import { Agent, Move, Track } from "./story";
+import { Agent, Move, Proof, Track } from "./story";
 
 type Decision = "waiting" | "approved" | "stopped";
 
@@ -30,8 +31,8 @@ export function FirstYes() {
   return (
     <div className="grid h-full grid-cols-1 grid-rows-[auto_1fr] gap-y-4 max-sm:pb-9 lg:grid-cols-12 lg:grid-rows-1 lg:gap-x-10">
       <div className="lg:col-span-5 lg:self-end">
-        <h2 className="title-2">This one’s waiting on you.</h2>
-        <p className="lede mt-2 max-w-md opacity-85 sm:mt-4">The reply’s written. Nothing sends until you say so.</p>
+        <h2 className="title-2">Reply in seconds. You still say yes.</h2>
+        <Proof {...proofs.replies} />
       </div>
 
       <div className="flex min-h-0 flex-col gap-3 lg:col-span-7 lg:gap-5" style={{ "--D": "6s", "--N": 1 } as React.CSSProperties}>
@@ -49,7 +50,7 @@ export function FirstYes() {
         <div
           role="img"
           aria-label="A full week in a calendar. The agent looks along it and finds a gap on Thursday at 10:30."
-          className="relative grid min-h-[8rem] flex-1 grid-cols-5 gap-2 lg:gap-3"
+          className="relative grid min-h-[6.5rem] flex-1 grid-cols-5 gap-2 lg:gap-3"
         >
           {week.map(({ day, busy }) => (
             <div key={day} className="flex flex-col">

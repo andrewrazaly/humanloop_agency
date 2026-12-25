@@ -57,3 +57,4 @@ Use `public/images/infinity-loop.gif` as it is, with the word Humanloop beside i
 
 Plain and specific. Say what the agent does and who signs it off.
 No client names, quotes or results unless the client has agreed in writing and the number can be shown. Made-up details are labelled as examples.
+Outside studies can back up a claim. Read the number at its source, name who ran it, and put its limits on the research page (`proofs` in `lib/research.ts`). Never let one look like our own result.

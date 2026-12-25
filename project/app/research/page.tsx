@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
-import { ourTests, studies, type Study } from "@/lib/research";
+import { ourTests, proofs, studies, type Study } from "@/lib/research";
 
 export const metadata: Metadata = {
   title: "Which AI model makes the most money?",
@@ -35,6 +35,35 @@ export default function ResearchPage() {
           what we plan to test ourselves.
         </p>
       </PageIntro>
+
+      <section className="wrap pb-20 lg:pb-28">
+        <h2 className="title-2 max-w-[18ch]">What’s been shown to work</h2>
+        <p className="lede mt-5 max-w-2xl text-white/75">
+          Four independent studies behind the numbers on our homepage. None of them is about our clients. We’ve put the limits next to each
+          one.
+        </p>
+        <ul className="mt-12 border-b border-white/20">
+          {Object.values(proofs).map((p) => (
+            <li key={p.id} id={p.id} className="grid scroll-mt-28 gap-x-12 gap-y-5 border-t border-white/20 py-10 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="font-display text-7xl font-semibold leading-none tracking-[-0.05em] lg:text-8xl">{p.number}</p>
+                <h3 className="mt-3 max-w-xs text-lg font-semibold leading-snug">{p.claim}</h3>
+              </div>
+              <div className="space-y-2 text-lg leading-relaxed lg:col-span-4">
+                <p>{p.how}</p>
+                <p>
+                  <a href={p.source.href} target="_blank" rel="noopener noreferrer" className="link font-semibold">
+                    {p.source.label}
+                  </a>
+                </p>
+              </div>
+              <p className="text-lg leading-relaxed text-white/75 lg:col-span-4">
+                <span className="font-semibold text-white">The limits.</span> {p.limits}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="on-light bg-paper text-black">
         <div className="wrap space-y-24 py-20 lg:space-y-32 lg:py-28">
