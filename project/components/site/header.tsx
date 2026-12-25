@@ -222,7 +222,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
 const glassTone = (light: boolean) => (light ? "glass-light on-light" : "glass-dark on-dark");
 
 /** One item in the glass bar. The lamp sits behind its text. */
-const item = "relative z-0 flex h-9 items-center rounded-full text-sm font-semibold transition-colors duration-200";
+const item = "relative z-0 flex h-9 items-center rounded-full text-sm font-semibold transition-colors duration-75";
 
 /** The white pill and its glow, from the hero's bar. It slides from item to item. */
 function Lamp() {
