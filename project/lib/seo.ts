@@ -57,7 +57,7 @@ const seo: Record<string, Seo> = {
   "/blog/building-ethical-ai-responsible-automation-framework": {
     title: "Where to Put the Person: Human-in-the-Loop AI | Humanloop",
     description:
-      "You don’t need to approve everything an AI agent does. You do need to approve these five places. A short guide to where a person should stop an agent.",
+      "You don't need to approve everything an AI agent does. There are five places where you do. A short guide to where a person should stop an agent.",
     type: "article",
   },
   "/blog/project-buffet-ai-agents-autonomous-trading": {
@@ -243,10 +243,10 @@ const seo: Record<string, Seo> = {
       "GDPR Compliance for Humanloop Australia Pty Ltd. How we handle personal data for visitors and clients, alongside our Australian privacy obligations.",
   },
   "/how-it-works": {
-    title: "How It Works: Human-in-the-Loop AI Automation | Humanloop",
+    title: "How It Works: From One Job to a Working Agent | Humanloop",
     description:
       "How we map a job, build an agent for it, run it beside your team and let you decide what it can do alone. The agent does the work. You sign it off.",
-    keyline: "How human-in-the-loop AI automation works",
+    keyline: "How it works, from one job to a working agent",
   },
   "/industries": {
     title: "Industries We Serve: Law Firms & Online Stores | Humanloop",
@@ -282,7 +282,7 @@ const seo: Record<string, Seo> = {
       "What happened when AI models were given money and a goal: published results, what they prove, and the tests Humanloop plans to run. Limits included.",
   },
   "/services": {
-    title: "AI Agency Services in Brisbane: All 32 | Humanloop",
+    title: "All 32 AI Services for Australian Business | Humanloop",
     description:
       "Every AI service we offer, from UGC video ads and web design to voice receptionists, workflow automation and custom agents. A person signs off the work.",
   },

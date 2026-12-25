@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { legal, type LegalBlock, type LegalPart } from "@/lib/legal";
 import { pageMeta } from "@/lib/seo";
 
@@ -41,10 +42,12 @@ function group(blocks: LegalBlock[]) {
 }
 
 export default async function LegalPage({ params }: Props) {
-  const doc = legal[(await params).doc];
+  const { doc: slug } = await params;
+  const doc = legal[slug];
   if (!doc) notFound();
   return (
     <article className="wrap pb-28 pt-32 sm:pt-44">
+      <PageCrumb name={doc.title} href={`/${slug}`} />
       <h1 className="title-1">{doc.title}</h1>
       <p className="mt-6 text-white/60">
         Effective {doc.effective}. Last updated {doc.updated}.

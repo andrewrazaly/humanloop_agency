@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { author, site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -18,6 +19,7 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <>
+      <PageCrumb name="About" href="/about" />
       <PageIntro title="There’s a person in the loop. On purpose.">
         <p>
           Humanloop is an AI and automation agency in Brisbane. We build agents that do the repetitive part of a job, then stop and ask

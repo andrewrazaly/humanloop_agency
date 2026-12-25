@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { RunSheet } from "@/components/site/run-sheet";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { examples } from "@/lib/examples";
@@ -10,6 +11,7 @@ export const metadata = pageMeta("/examples");
 export default function ExamplesPage() {
   return (
     <>
+      <PageCrumb name="Examples" href="/examples" />
       <PageIntro title="Five jobs, step by step.">
         <p>The black lines are the agent. The sage lines are a person deciding.</p>
         <p className="mt-4">

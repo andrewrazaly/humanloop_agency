@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { industries } from "@/lib/industries";
 import { getSeo, pageMeta } from "@/lib/seo";
@@ -9,6 +10,7 @@ export const metadata = pageMeta("/industries");
 export default function IndustriesPage() {
   return (
     <>
+      <PageCrumb name="Industries" href="/industries" />
       <PageIntro title="Where we start." keyline={getSeo("/industries").keyline}>
         <p>
           We focus on two kinds of business because we know what lands in their inbox: new clients who need an answer tonight, and customers

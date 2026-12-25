@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { livePosts } from "@/lib/posts";
 import { pageMeta } from "@/lib/seo";
@@ -8,6 +9,7 @@ export const metadata = pageMeta("/blog");
 export default function BlogPage() {
   return (
     <>
+      <PageCrumb name="Articles" href="/blog" />
       <PageIntro title="Notes on working with agents.">
         <p>What to hand over, what to hold on to and what to be sceptical about.</p>
       </PageIntro>

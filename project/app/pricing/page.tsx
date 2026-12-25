@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { LevelTable } from "@/components/site/packages";
 import { Faq } from "@/components/site/faq";
 import { NextStep, PageIntro } from "@/components/site/sections";
@@ -11,6 +12,7 @@ export const metadata = pageMeta("/pricing");
 export default function PricingPage() {
   return (
     <>
+      <PageCrumb name="Pricing" href="/pricing" />
       <PageIntro title="Pricing you can read.">
         <p>Every service comes in three sizes. You pay once, and you know what you&rsquo;re getting before we start.</p>
       </PageIntro>

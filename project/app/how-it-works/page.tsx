@@ -1,3 +1,4 @@
+import { PageCrumb } from "@/components/site/breadcrumbs";
 import { Loop } from "@/components/site/loop";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { control, process } from "@/lib/process";
@@ -8,6 +9,7 @@ export const metadata = pageMeta("/how-it-works");
 export default function HowItWorksPage() {
   return (
     <>
+      <PageCrumb name="How it works" href="/how-it-works" />
       <PageIntro title="We automate the job. You keep the say." keyline={getSeo("/how-it-works").keyline}>
         <p>One job at a time, in four steps. You approve everything at the start and hand over more only when you&rsquo;re ready.</p>
       </PageIntro>

@@ -14,7 +14,7 @@ const core: Entry[] = [
   { path: "/services", updated: "2026-12-25" },
   { path: "/research", updated: "2026-12-25" },
   { path: "/industries", updated: "2026-12-25" },
-  { path: "/how-it-works", updated: "2026-12-25" },
+  { path: "/how-it-works", updated: "2026-12-26" },
   { path: "/examples", updated: "2026-12-25" },
   { path: "/pricing", updated: "2026-12-25" },
   { path: "/about", updated: "2026-12-25" },

@@ -4,10 +4,14 @@ import { cn } from "@/lib/utils";
 import { JsonLd } from "./json-ld";
 
 type Crumb = { name: string; href: string };
+const home: Crumb = { name: "Home", href: "/" };
+
+/** Home > this page, for Google only. For top-level pages that don’t show a trail. Don’t use it with Breadcrumbs. */
+export const PageCrumb = (page: Crumb) => <JsonLd data={breadcrumbSchema([home, page])} />;
 
 /** Where this page sits, for people and for Google. The last item is the current page. */
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
-  const all = [{ name: "Home", href: "/" }, ...trail];
+  const all = [home, ...trail];
   return (
     <nav aria-label="Breadcrumb" className="mb-6 text-base text-white/65">
       <ol className="flex flex-wrap items-center">
