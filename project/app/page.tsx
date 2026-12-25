@@ -9,6 +9,7 @@ import { RunDemo } from "@/components/site/run-demo";
 import { ContactSection, Faq, ServiceLedger } from "@/components/site/sections";
 import { industries } from "@/lib/industries";
 import { process } from "@/lib/process";
+import { services } from "@/lib/services";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -20,7 +21,8 @@ export default function Home() {
       <section id="demo" className="wrap scroll-mt-16 pb-24 pt-28 lg:pb-32 lg:pt-36">
         <h2 className="title-2 max-w-[16ch]">This one&rsquo;s waiting on you.</h2>
         <p className="lede mb-10 mt-5 max-w-2xl text-white/75">
-          An agent has done the reading, the checking and the writing. It can&rsquo;t go any further until a person decides. Go on, you&rsquo;re the person.
+          An agent has done the reading, the checking and the writing. It can&rsquo;t go any further until a person decides. Go on,
+          you&rsquo;re the person.
         </p>
         <RunDemo />
       </section>
@@ -28,9 +30,17 @@ export default function Home() {
       <section className="wrap pb-24 lg:pb-32">
         <div className="mb-12 max-w-3xl">
           <h2 className="title-2">What we build, and what stays yours.</h2>
-          <p className="lede mt-5 text-white/75">We&rsquo;re a Brisbane agency. Each service has a part the agent does and a part we leave with your team, on purpose.</p>
+          <p className="lede mt-5 text-white/75">
+            We&rsquo;re a Brisbane agency. Each service has a part the agent does and a part we leave with your team, on purpose.
+          </p>
         </div>
-        <ServiceLedger />
+        <ServiceLedger
+          slugs={["ai-voice-receptionist", "ai-ugc-video-ads", "invoice-collection", "web-design", "ai-search-ads", "ai-agents"]}
+        />
+        <Link href="/services" className="group mt-9 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold">
+          <span className="link">See all {services.length} services</span>
+          <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
+        </Link>
       </section>
 
       <section className="on-light bg-sage text-black">
@@ -72,13 +82,30 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/industries/${ind.slug}`} className="group mt-6 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold">
+                <Link
+                  href={`/industries/${ind.slug}`}
+                  className="group mt-6 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold"
+                >
                   <span className="link">Automation for {ind.name.toLowerCase()}</span>
                   <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
                 </Link>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-x-16 gap-y-8 pt-24 lg:grid-cols-12 lg:pt-32">
+        <h2 className="title-2 lg:col-span-6">Which AI makes the most money?</h2>
+        <div className="lg:col-span-6">
+          <p className="lede text-white/75">
+            People have handed AI models real cash and pretend vending machines to find out. We keep track of the results, including the one
+            that broke the test, and we&rsquo;re planning our own on ordinary business jobs.
+          </p>
+          <Link href="/research" className="group mt-5 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold">
+            <span className="link">See the results so far</span>
+            <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 

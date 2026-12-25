@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono, Inter, Nanum_Pen_Script } from "next/font/google";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { mainNav } from "@/lib/nav";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   title: { default: "Humanloop | AI & Automation Agency, Brisbane", template: "%s | Humanloop" },
   description: site.description,
   openGraph: { type: "website", siteName: "Humanloop", locale: "en_AU", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Humanloop. The agent does the work. You sign it off." }] },
+  // Set this in Vercel if you verify Search Console with an HTML tag.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   twitter: { card: "summary_large_image" },
 };
 
@@ -47,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only z-[60] bg-sage px-5 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
-        <Header />
+        <Header nav={mainNav} />
         <main id="main" className="on-dark min-h-screen bg-black text-white relative overflow-x-hidden">
           {children}
         </main>

@@ -77,7 +77,7 @@ export const industries: Industry[] = [
         title: "Customer support",
         agent: "Looks up the order, checks the policy, drafts the answer.",
         you: "Approve refunds and anything out of the ordinary.",
-        service: "ai-agents",
+        service: "ai-customer-support",
       },
       {
         title: "Ads",
@@ -89,13 +89,13 @@ export const industries: Industry[] = [
         title: "Product listings and email",
         agent: "Writes descriptions and campaigns in your brand’s voice.",
         you: "Edit, then publish.",
-        service: "content-generation",
+        service: "ai-product-photography",
       },
       {
         title: "Competitor watch",
         agent: "Tracks prices, offers and launches. Sends a short weekly note.",
         you: "Decide what’s worth answering.",
-        service: "ai-agents",
+        service: "competitor-research",
       },
     ],
     care: [

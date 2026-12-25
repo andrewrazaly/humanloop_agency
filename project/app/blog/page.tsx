@@ -4,8 +4,8 @@ import { NextStep, PageIntro } from "@/components/site/sections";
 import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Insights",
-  description: "Plain writing about AI agents: when to use them, where a person should sign off and what to be sceptical about.",
+  title: "Articles on AI for business",
+  description: "What AI receptionists cost, what the rules say about chasing invoices and AI people in ads, and where a person should sign off.",
   alternates: { canonical: "/blog" },
 };
 

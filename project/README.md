@@ -12,8 +12,10 @@ npm run build
 
 | To change | Edit |
 | --- | --- |
-| Menu, phone, email, address | `lib/site.ts` |
-| Services | `lib/services.ts` |
+| Phone, email, address, Industries and Research menus | `lib/site.ts` |
+| Menu order | `lib/nav.ts` |
+| Services | `lib/services/`, one file per group. `index.ts` sets the order |
+| Research page results and our own tests | `lib/research.ts` |
 | Industries | `lib/industries.ts` |
 | Prices | `lib/pricing.ts` |
 | Worked examples and the homepage demo | `lib/examples.ts` |
@@ -23,14 +25,25 @@ npm run build
 | The hero | `components/site/first-screen.tsx`, `app/components/code.demo.tsx`. Leave as is unless asked |
 | Look and tone | `BRAND.md` |
 
-A service, industry or article added to its file gets its own page and sitemap entry. Services and
-industries also need a line in `lib/site.ts` to show in the menu.
+A service, industry or article added to its file gets its own page and sitemap entry. A new service also
+goes in the order list in `lib/services/index.ts`, which puts it in the menu. A new industry needs a line in
+`lib/site.ts`.
+
+## Google
+
+The sitemap is `/sitemap.xml`, built from the files above. Each entry carries the date its words last changed.
+Google ignores those dates if they aren't accurate, so update `updated` (or the list in `app/sitemap.ts`) when
+you edit a page, and leave it alone when you don't.
+
+After the site is live, add it in [Search Console](https://search.google.com/search-console) and submit
+`https://www.humanloop.com.au/sitemap.xml`. To verify with an HTML tag, put its code in
+`GOOGLE_SITE_VERIFICATION`. DNS verification needs nothing here.
 
 ## Contact form
 
 Enquiries are emailed through [Resend](https://resend.com). Copy the names in `.env.example` into the
-hosting settings. Until `RESEND_API_KEY` and `CONTACT_FROM` are set, the form tells visitors it didn't send
-and offers an email link and phone number.
+hosting settings. Until `RESEND_API_KEY` and `CONTACT_FROM` are set, the site shows
+the phone number and email address in place of the form. Redeploy after setting them.
 
 ## Deploying
 

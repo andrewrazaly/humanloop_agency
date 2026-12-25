@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { plans } from "@/lib/pricing";
-import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { PenTick } from "./pen";
 
 type State = "idle" | "sending" | "sent" | "failed";
 const empty = { name: "", email: "", phone: "", service: "", message: "", hl_ref: "" };
 
-export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
+type Option = { slug: string; label: string };
+
+/** `services` comes from the server so the full service text stays out of the browser bundle. */
+export function ContactForm({ services, idPrefix = "contact" }: { services: Option[]; idPrefix?: string }) {
   const [form, setForm] = useState(empty);
   const [state, setState] = useState<State>("idle");
   const resultRef = useRef<HTMLDivElement>(null);
@@ -23,10 +25,10 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
     if (!service && !plan) return;
     setForm((f) => ({
       ...f,
-      service: service?.formLabel ?? f.service,
+      service: service?.label ?? f.service,
       message: plan ? `I'm interested in the ${plan.name} plan.\n\n` : f.message,
     }));
-  }, []);
+  }, [services]);
 
   useEffect(() => {
     if (state === "sent" || state === "failed") resultRef.current?.focus();
@@ -114,8 +116,8 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
             <select id={id("service")} name="service" value={form.service} onChange={set} className="field cursor-pointer pr-9">
               <option value="">Not sure yet</option>
               {services.map((s) => (
-                <option key={s.slug} value={s.formLabel}>
-                  {s.formLabel}
+                <option key={s.slug} value={s.label}>
+                  {s.label}
                 </option>
               ))}
             </select>

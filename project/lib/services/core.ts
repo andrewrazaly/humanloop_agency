@@ -1,24 +1,12 @@
-export type Service = {
-  slug: string;
-  name: string;
-  /** Value sent with the contact form. */
-  formLabel: string;
-  headline: string;
-  intro: string;
-  agent: string;
-  you: string;
-  agentJobs: string[];
-  yourJobs: string[];
-  included: { title: string; body: string }[];
-  worksWith: string;
-  exampleId: string;
-  metaTitle: string;
-  metaDescription: string;
-};
+import { getExample } from "../examples";
+import { run, type Service } from "./types";
 
-export const services: Service[] = [
+export const core: Service[] = [
   {
     slug: "ai-search-ads",
+    group: "found",
+    note: "Google Ads checked every day",
+    inPlans: false,
     name: "Search ads",
     formLabel: "Search ads",
     headline: "Your ads get checked all day. You approve the spend.",
@@ -35,18 +23,37 @@ export const services: Service[] = [
     yourJobs: ["Approve budget moves", "Approve new ads and landing pages", "Set the most it can spend or shift in a day"],
     included: [
       { title: "Account review", body: "We go through the account by hand first, so the agent starts from a clean structure." },
-      { title: "Conversion tracking", body: "An agent can only chase what it can measure. We check that calls, forms and sales are counted properly." },
+      {
+        title: "Conversion tracking",
+        body: "An agent can only chase what it can measure. We check that calls, forms and sales are counted properly.",
+      },
       { title: "Bid and budget rules", body: "Written limits it can’t cross, in dollars, agreed with you." },
       { title: "Ad testing", body: "New variations drafted from what people search for, tested one change at a time." },
     ],
     worksWith: "Google Ads, Microsoft Ads, Facebook and Instagram ads, and LinkedIn ads.",
-    exampleId: "ads",
+    run: getExample("ads"),
+    faqs: [
+      {
+        q: "Will it spend money without asking?",
+        a: "No. It has a daily limit in dollars that you set, and budget changes wait for a person until you say otherwise.",
+      },
+      {
+        q: "Doesn’t Google already automate this?",
+        a: "Partly. Google’s bidding is good at finding clicks. It won’t tell you that a search term is useless to your business, or that the form it’s counting is spam.",
+      },
+      { q: "Who owns the ad account?", a: "You do. We work inside your account and you keep it, with its history, if we part ways." },
+    ],
+    related: ["paid-social-ads", "web-design", "content-generation"],
+    updated: "2026-12-25",
     metaTitle: "AI search ads management in Brisbane",
     metaDescription:
       "An AI agent checks your Google Ads every day, finds wasted spend and drafts the fix. You approve every budget change and every new ad.",
   },
   {
     slug: "content-generation",
+    group: "found",
+    note: "Articles drafted for you to edit",
+    inPlans: true,
     name: "SEO content",
     formLabel: "SEO content",
     headline: "It drafts. You edit. Google gets something worth reading.",
@@ -68,13 +75,28 @@ export const services: Service[] = [
       { title: "Your CMS", body: "Drafts land in the system you publish from, saved as drafts." },
     ],
     worksWith: "WordPress, Webflow, Shopify, Google Docs, and most systems with a drafts folder.",
-    exampleId: "article",
+    run: getExample("article"),
+    faqs: [
+      {
+        q: "Will Google penalise AI content?",
+        a: "Google says it cares whether content is useful, not how it was made. It does act against pages churned out in bulk to game rankings. So we publish fewer, better pages and a person who knows the subject edits each one.",
+      },
+      {
+        q: "How soon will we rank?",
+        a: "It’s usually months, not weeks, and longer for a new site or a crowded topic. Nobody can promise a position.",
+      },
+      { q: "How many articles a month?", a: "As many as someone on your side can check properly. For most businesses that’s two to four." },
+    ],
+    related: ["ai-search-visibility", "social-media-content", "email-marketing"],
+    updated: "2026-12-25",
     metaTitle: "AI SEO content with a human editor",
-    metaDescription:
-      "An AI agent researches topics and drafts articles in your tone of voice, with sources. You check, edit and publish.",
+    metaDescription: "An AI agent researches topics and drafts articles in your tone of voice, with sources. You check, edit and publish.",
   },
   {
     slug: "lead-management",
+    group: "sell",
+    note: "Enquiries answered and followed up",
+    inPlans: true,
     name: "Lead management",
     formLabel: "Lead management",
     headline: "Every enquiry gets an answer, even the 9pm ones.",
@@ -96,13 +118,31 @@ export const services: Service[] = [
       { title: "CRM updates", body: "Notes and stages filled in after every contact, so nobody has to remember." },
     ],
     worksWith: "HubSpot, Mailchimp, ActiveCampaign, Gmail, Outlook, and Google or Microsoft calendars.",
-    exampleId: "law",
+    run: getExample("law"),
+    faqs: [
+      {
+        q: "Will people know they’re talking to an AI?",
+        a: "The replies come from your team, because your team approves them. If you later let some go out alone, we suggest saying so.",
+      },
+      {
+        q: "Do we need a CRM?",
+        a: "It helps, but no. We can start with your inbox and a spreadsheet, and move you to a CRM when you’ve outgrown it.",
+      },
+      {
+        q: "What about spam and tyre-kickers?",
+        a: "It sorts them out of the way and tells you why, so you can check it isn’t being too strict.",
+      },
+    ],
+    related: ["ai-voice-receptionist", "database-reactivation", "workflow-automation"],
+    updated: "2026-12-25",
     metaTitle: "AI lead management and follow-up",
-    metaDescription:
-      "An AI agent reads every enquiry, drafts the reply, follows up and books meetings. You approve what gets sent.",
+    metaDescription: "An AI agent reads every enquiry, drafts the reply, follows up and books meetings. You approve what gets sent.",
   },
   {
     slug: "ai-agents",
+    group: "advise",
+    note: "Built around one job",
+    inPlans: true,
     name: "Custom AI agents",
     formLabel: "Custom AI agent",
     headline: "One agent. One job. Your rules.",
@@ -120,17 +160,36 @@ export const services: Service[] = [
     included: [
       { title: "Job mapping", body: "We sit with whoever does the job now and write down every step, odd ones included." },
       { title: "Permissions", body: "The agent gets access to what the job needs and nothing else." },
-      { title: "Testing on past work", body: "Before it goes near a customer, it runs on examples where you already know the right answer." },
+      {
+        title: "Testing on past work",
+        body: "Before it goes near a customer, it runs on examples where you already know the right answer.",
+      },
       { title: "A full log", body: "Every step it took and every decision a person made, kept in one place." },
     ],
     worksWith: "Most tools with an API. If yours doesn’t have one, tell us and we’ll say honestly whether it’s worth it.",
-    exampleId: "outreach",
+    run: getExample("outreach"),
+    faqs: [
+      {
+        q: "What’s the difference between an agent and automation?",
+        a: "Automation follows fixed steps. An agent can read something messy, decide which step comes next and ask when it isn’t sure. Many good systems use both.",
+      },
+      {
+        q: "Which AI model do you use?",
+        a: "Whichever does best on your own test cases for a sensible price. We build so it can be swapped.",
+      },
+      { q: "Can several agents work together?", a: "Yes, when the job needs it. One agent is easier to test and fix, so we start there." },
+    ],
+    related: ["ai-consulting", "managed-ai", "workflow-automation"],
+    updated: "2026-12-25",
     metaTitle: "Custom AI agents, built in Brisbane",
     metaDescription:
       "We build AI agents around one job in your business, connect them to your tools and mark the points where a person has to approve.",
   },
   {
     slug: "app-development",
+    group: "make",
+    note: "Portals, dashboards, internal tools",
+    inPlans: false,
     name: "App development",
     formLabel: "App development",
     headline: "When a spreadsheet can’t hold it any more.",
@@ -152,11 +211,28 @@ export const services: Service[] = [
       { title: "Care after launch", body: "Updates, fixes and small changes once people start using it." },
     ],
     worksWith: "Web, iPhone and Android, connected to the systems you already run.",
-    exampleId: "refund",
+    run: run("A portal that answers “where’s my job?”", "A cabinet maker’s customers stop ringing to ask.", [
+      "08:00 Pulls job stages from the workshop’s schedule",
+      "08:01 Updates 26 customer pages",
+      "08:01 One job has sat at “waiting on stone” for nine days",
+      "08:02 Drafts a message to that customer with a new date",
+      "*08:15 Production manager rings the supplier, fixes the date and sends it",
+      "08:16 Updates the page and the install calendar",
+    ]),
+    faqs: [
+      {
+        q: "Should we build or buy?",
+        a: "Buy, if something off the shelf does 80% of the job. We’ll tell you when it does. Build when the odd 20% is what makes your business yours.",
+      },
+      {
+        q: "How long does a first version take?",
+        a: "It depends on scope. We aim for something small that real people can use early, then add to it.",
+      },
+      { q: "Who owns the code?", a: "That’s settled in writing before we start, along with where it’s hosted and who can get into it." },
+    ],
+    related: ["web-design", "ai-reporting", "workflow-automation"],
+    updated: "2026-12-25",
     metaTitle: "App development with AI built in",
-    metaDescription:
-      "Customer portals, dashboards and internal tools with automation wired in. Designed and built in Brisbane.",
+    metaDescription: "Customer portals, dashboards and internal tools with automation wired in. Designed and built in Brisbane.",
   },
 ];
-
-export const getService = (slug: string) => services.find((s) => s.slug === slug);

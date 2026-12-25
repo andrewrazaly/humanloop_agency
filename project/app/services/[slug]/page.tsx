@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { RunSheet } from "@/components/site/run-sheet";
-import { NextStep, PageIntro } from "@/components/site/sections";
-import { getExample } from "@/lib/examples";
-import { getService, services } from "@/lib/services";
+import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
+import { getService, pickServices, services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,21 +21,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const example = getExample(s.exampleId);
-  const others = services.filter((o) => o.slug !== s.slug);
+  const related = pickServices(s.related);
 
   return (
     <>
       <PageIntro
         title={s.headline}
+        above={
+          <Breadcrumbs
+            trail={[
+              { name: "Services", href: "/services" },
+              { name: s.name, href: `/services/${s.slug}` },
+            ]}
+          />
+        }
         actions={
           <>
             <Link href={`/contact?service=${s.slug}`} className="btn-sage">
               Book a call
             </Link>
-            <Link href="/pricing" className="btn-line">
-              See pricing
-            </Link>
+            {s.inPlans ? (
+              <Link href="/pricing" className="btn-line">
+                See pricing
+              </Link>
+            ) : (
+              <a href="#example" className="btn-line">
+                See an example
+              </a>
+            )}
           </>
         }
       >
@@ -87,27 +100,64 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28">
+      <section id="example" className="wrap grid scroll-mt-16 gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-4">
-          <h2 className="title-2 lg:text-4xl xl:text-[2.75rem]">{example.title}</h2>
-          <p className="lede mt-5 text-white/75">{example.summary}</p>
+          <h2 className="title-2 lg:text-4xl xl:text-[2.75rem]">{s.run.title}</h2>
+          <p className="lede mt-5 text-white/75">{s.run.summary}</p>
           <p className="mt-4 text-base text-white/60">An example with made-up details, not a client result.</p>
           <Link href="/examples" className="link mt-5 inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
             More examples
           </Link>
         </div>
-        <RunSheet example={example} className="lg:col-span-8" />
+        <RunSheet example={s.run} className="lg:col-span-8" />
       </section>
 
-      <nav aria-label="Other services" className="wrap">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/20 py-8 text-lg">
-          <span className="text-white/60">Also:</span>
-          {others.map((o) => (
-            <Link key={o.slug} href={`/services/${o.slug}`} className="link inline-flex min-h-[2.75rem] items-center">
-              {o.name}
-            </Link>
+      {s.rules && (
+        <section className="wrap grid gap-x-16 gap-y-8 border-white/20 pb-20 lg:grid-cols-12 lg:pb-28">
+          <h2 className="title-2 lg:col-span-4 lg:text-4xl xl:text-[2.75rem]">{s.rules.title}</h2>
+          <div className="lg:col-span-8">
+            <ul className="border-b border-white/20 text-lg leading-relaxed text-white/85">
+              {s.rules.points.map((p) => (
+                <li key={p} className="border-t border-white/20 py-4">
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 leading-relaxed text-white/65">
+              General information, not legal advice. Source:{" "}
+              {s.rules.sources.map((x, i) => (
+                <span key={x.href}>
+                  {i > 0 && "; "}
+                  <a href={x.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
+                    {x.label}
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
+          </div>
+        </section>
+      )}
+
+      <FaqList items={s.faqs} title="Questions people ask" />
+
+      <nav aria-label="Related services" className="wrap pb-20 lg:pb-28">
+        <h2 className="title-3 mb-6">Often done together</h2>
+        <ul className="grid border-b border-white/20 lg:grid-cols-3 lg:gap-x-10 lg:border-b-0">
+          {related.map((r) => (
+            <li key={r.slug} className="border-t border-white/20">
+              <Link href={`/services/${r.slug}`} className="group block py-5">
+                <span className="block font-display text-xl font-semibold tracking-tight decoration-1 underline-offset-4 group-hover:underline">
+                  {r.name}
+                </span>
+                <span className="mt-1 block text-white/70">{r.note}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
+        <Link href="/services" className="link mt-6 inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
+          All {services.length} services
+        </Link>
       </nav>
 
       <NextStep title="Tell us how you do it now." href={`/contact?service=${s.slug}`} />
@@ -117,7 +167,8 @@ export default async function ServicePage({ params }: Props) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: s.metaTitle,
+            name: s.name,
+            serviceType: s.name,
             description: s.metaDescription,
             url: `${site.url}/services/${s.slug}`,
             areaServed: "AU",

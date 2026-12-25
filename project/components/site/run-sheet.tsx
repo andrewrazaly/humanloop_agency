@@ -1,9 +1,9 @@
-import type { Example } from "@/lib/examples";
+import type { Run } from "@/lib/services/types";
 import { cn } from "@/lib/utils";
 import { PenTick } from "./pen";
 
 /** A finished run: typed steps on black, the person's steps on sage. */
-export function RunSheet({ example, className }: { example: Example; className?: string }) {
+export function RunSheet({ example, className }: { example: Pick<Run, "steps">; className?: string }) {
   return (
     <ol className={cn("border-t border-white/20", className)}>
       {example.steps.map((s) => (

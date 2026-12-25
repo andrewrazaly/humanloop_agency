@@ -1,14 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { industriesNav, legalNav, servicesNav, site } from "@/lib/site";
+import { serviceGroups } from "@/lib/services";
+import { legalNav, site } from "@/lib/site";
 
 const company = [
   { title: "How it works", href: "/how-it-works" },
   { title: "Examples", href: "/examples" },
   { title: "Pricing", href: "/pricing" },
-  { title: "Insights", href: "/blog" },
+  { title: "Industries", href: "/industries" },
+  { title: "Research", href: "/research" },
+  { title: "Articles", href: "/blog" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
+];
+
+const popular = [
+  { title: "AI voice receptionist", href: "/services/ai-voice-receptionist" },
+  { title: "UGC video ads", href: "/services/ai-ugc-video-ads" },
+  { title: "Invoice collection", href: "/services/invoice-collection" },
+  { title: "Web design", href: "/services/web-design" },
+  { title: "AI search visibility", href: "/services/ai-search-visibility" },
+  { title: "AI chatbots", href: "/services/ai-chatbots" },
+  { title: "Custom AI agents", href: "/services/ai-agents" },
 ];
 
 export function Footer() {
@@ -36,8 +49,8 @@ export function Footer() {
             </address>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-7">
-            <FooterList title="Services" items={servicesNav} />
-            <FooterList title="Industries" items={industriesNav} />
+            <FooterList title="Services" items={serviceGroups.map((g) => ({ title: g.name, href: `/services#${g.id}` }))} />
+            <FooterList title="Start here" items={popular} />
             <FooterList title="Company" items={company} />
           </div>
         </div>

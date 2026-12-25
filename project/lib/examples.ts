@@ -30,7 +30,7 @@ export const examples: Example[] = [
   {
     id: "refund",
     title: "A refund request on a wrong size",
-    service: "app-development",
+    service: "ai-customer-support",
     summary: "The agent does the looking up. A person decides about the money.",
     steps: [
       { who: "agent", time: "10:31", text: "Email arrives: jacket too small, wants a refund" },

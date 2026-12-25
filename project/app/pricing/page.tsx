@@ -12,7 +12,7 @@ export default function PricingPage() {
   return (
     <>
       <PageIntro title="Pricing you can read.">
-        <p>Three plans, in Australian dollars. Custom agents and apps are quoted up front, once we&rsquo;ve mapped the job.</p>
+        <p>Three plans, in Australian dollars. The plans cover automation, SEO content and email. Video, websites, apps, ads, voice and custom agents are quoted up front, once we&rsquo;ve mapped the job.</p>
       </PageIntro>
       <div className="wrap">
         <h2 className="sr-only">Plans</h2>
