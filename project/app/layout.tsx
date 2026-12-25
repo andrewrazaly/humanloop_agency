@@ -23,6 +23,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
+/** Google Analytics (GA4), web stream 8257547857. */
+const GA_ID = "G-09GMMKF2HM";
+
 const organisation = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -46,6 +49,17 @@ const organisation = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className="scroll-smooth">
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`,
+          }}
+        />
+      </head>
       <body className={`bg-black ${inter.className} ${display.variable} ${mono.variable} ${pen.variable} antialiased`}>
         <a href="#main" className="sr-only z-[60] bg-sage px-5 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
