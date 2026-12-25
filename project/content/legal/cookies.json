@@ -1,0 +1,442 @@
+{
+ "title": "Cookie Policy",
+ "effective": "15 December 2024",
+ "updated": "15 December 2024",
+ "blocks": [
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "1. What Are Cookies?"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Cookies are small text files that are placed on your device when you visit our website. They are widely used to make websites work efficiently and provide information to website owners. This policy explains how Humanloop Australia Pty Ltd uses cookies on our website."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "2. Types of Cookies We Use"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Essential Cookies"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "These cookies are necessary for the website to function properly. They enable basic functions like page navigation, access to secure areas, and form submissions."
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Duration: Session or up to 1 year"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Analytics Cookies"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We use analytics cookies to understand how visitors interact with our website. This helps us improve our website's performance and user experience."
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Google Analytics (anonymized IP)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Website performance monitoring"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "User behavior analysis"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Duration: Up to 2 years"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Functional Cookies"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "These cookies enable enhanced functionality and personalization, such as remembering your preferences and providing personalized content."
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Language preferences"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Theme settings"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Form data persistence"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Duration: Up to 1 year"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Marketing Cookies"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "These cookies are used to track visitors across websites to display relevant and engaging advertisements."
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Ad targeting and personalization"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Conversion tracking"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Social media integration"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Duration: Up to 2 years"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "3. Third-Party Cookies"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We may use third-party services that set cookies on our website:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Google Analytics: Website analytics and performance monitoring"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Google Ads: Advertising and conversion tracking"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Facebook Pixel: Social media advertising and analytics"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "LinkedIn Insight Tag: Professional network advertising"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Hotjar: User experience and behavior analytics"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "4. Managing Your Cookie Preferences"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "4.1 Browser Settings"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "You can control cookies through your browser settings. Most browsers allow you to:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "View and delete cookies"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Block cookies from specific sites"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Block third-party cookies"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Clear all cookies when closing the browser"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "4.2 Opt-Out Links"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Google Analytics Opt-out",
+     "href": "https://tools.google.com/dlpage/gaoptout"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Google Ads Settings",
+     "href": "https://adssettings.google.com"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Facebook Cookie Controls",
+     "href": "https://www.facebook.com/help/568137493302217"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "5. Impact of Disabling Cookies"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Important Notice"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Disabling cookies may affect the functionality of our website. Some features may not work properly, and you may not be able to access certain areas of the site."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "6. Cookie Consent"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "By continuing to use our website, you consent to our use of cookies as described in this policy. We will ask for your consent before setting non-essential cookies."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "7. Updates to This Policy"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We may update this Cookie Policy from time to time to reflect changes in our practices or applicable laws. We will notify you of any material changes by updating the \"Last Updated\" date."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "8. Contact Us"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "If you have questions about our use of cookies, please contact us:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Email: hello@humanloop.com.au"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Phone: +61 416 985 899"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Address: 111 Eagle Street, Brisbane, Queensland, Australia"
+    }
+   ]
+  }
+ ]
+}

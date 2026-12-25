@@ -19,7 +19,16 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      opacity: { 15: '0.15', 45: '0.45', 65: '0.65', 85: '0.85' },
+      fontFamily: {
+        display: ['var(--font-display)', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        pen: ['var(--font-pen)', 'cursive'],
+      },
       colors: {
+        sage: '#C3D2A8',
+        paper: '#F2F3EC',
+        beam: '#0EA5E9',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

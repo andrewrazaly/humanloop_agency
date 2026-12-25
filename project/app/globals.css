@@ -80,3 +80,137 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---------- Below the hero: see BRAND.md ---------- */
+
+@layer components {
+  .wrap {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .title-1 {
+    @apply font-display font-semibold;
+    font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .title-2 {
+    @apply font-display font-semibold;
+    font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .title-3 {
+    @apply font-display font-semibold;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* Buttons: solid for the one thing we want people to do, line for the rest. */
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-150;
+  }
+  .btn-sage {
+    @apply btn bg-sage text-black hover:bg-white;
+  }
+  .btn-black {
+    @apply btn bg-black text-white hover:bg-black/75;
+  }
+  .btn-line {
+    @apply btn border border-current;
+  }
+  .btn-line:hover {
+    background-color: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .link {
+    @apply underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-150 hover:decoration-2;
+  }
+
+  /* Form fields sit on sage, like a paper form: a rule to write on, no box. */
+  .field {
+    @apply w-full appearance-none rounded-none border-0 border-b-2 border-black/70 bg-transparent px-0 py-2.5 text-lg text-black placeholder-black/45 transition-colors duration-150 focus:border-black focus:outline-none focus:ring-0;
+  }
+}
+
+@layer utilities {
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline: 2px solid #c3d2a8;
+    outline-offset: 3px;
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
+}
+
+/* The pen: strokes draw themselves once, when a person decides something. */
+.pen-stroke {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: 0;
+}
+.pen-draw .pen-stroke {
+  animation: pen 0.55s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+.pen-draw .pen-stroke:nth-of-type(2) {
+  animation-delay: 0.4s;
+}
+@keyframes pen {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The range input used on the cost sum. */
+.sum-range {
+  @apply h-8 w-full cursor-pointer appearance-none bg-transparent;
+}
+.sum-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #000;
+}
+.sum-range::-moz-range-track {
+  height: 2px;
+  background: #000;
+}
+.sum-range::-webkit-slider-thumb {
+  appearance: none;
+  height: 28px;
+  width: 28px;
+  margin-top: -13px;
+  border-radius: 9999px;
+  background: #000;
+}
+.sum-range::-moz-range-thumb {
+  height: 28px;
+  width: 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pen-draw .pen-stroke {
+    animation: none;
+  }
+}

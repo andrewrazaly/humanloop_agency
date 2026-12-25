@@ -1,0 +1,535 @@
+{
+ "title": "GDPR Compliance",
+ "effective": "15 December 2024",
+ "updated": "15 December 2024",
+ "blocks": [
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "1. Introduction"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Humanloop Australia Pty Ltd is committed to protecting the privacy and personal data of individuals in the European Union. This page outlines our compliance with the General Data Protection Regulation (GDPR) and your rights as a data subject."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "2. Legal Basis for Processing"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We process personal data under the following legal bases:"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Contractual Necessity"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Processing necessary for the performance of our service contracts with you."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Legitimate Interests"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Processing for our legitimate business interests, such as improving services and security, where not overridden by your interests or rights."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Consent"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Processing based on your explicit consent, particularly for marketing communications."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Legal Compliance"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Processing necessary to comply with legal obligations to which we are subject."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "3. Your GDPR Rights"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Under GDPR, you have the following rights regarding your personal data:"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Right to be Informed"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "You have the right to be informed about how your data is collected and used."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Right of Access"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "You can request a copy of the personal data we hold about you."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Right to Rectification"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "You can request correction of inaccurate or incomplete data."
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Additional Rights"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Right to Erasure: Request deletion of your personal data (\"right to be forgotten\")"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Right to Restrict Processing: Limit how we process your data"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Right to Data Portability: Receive your data in a structured format"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Right to Object: Object to processing based on legitimate interests"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Rights Related to Automated Decision Making: Not be subject to decisions based solely on automated processing"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "4. Data Transfers"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "International Transfers"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "Your personal data may be transferred to and processed in Australia and other countries outside the EEA. We ensure adequate protection through:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Standard Contractual Clauses (SCCs)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Adequacy decisions by the European Commission"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Appropriate safeguards as required by GDPR"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "5. Data Retention"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We retain personal data only as long as necessary for the purposes outlined in our Privacy Policy:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Customer Data: Duration of contract plus 7 years for accounting purposes"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Marketing Data: Until consent is withdrawn or 3 years of inactivity"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Website Analytics: Maximum 26 months (Google Analytics default)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Support Tickets: 3 years from case closure"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "6. Data Security"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "We implement appropriate technical and organizational measures to protect your data:"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Technical Measures"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Encryption in transit and at rest"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Regular security assessments"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Access controls and authentication"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Secure data centers"
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "parts": [
+    {
+     "t": "Organizational Measures"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Staff training on data protection"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Data processing agreements"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Privacy by design principles"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Incident response procedures"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "7. Exercising Your Rights"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "To exercise any of your GDPR rights, please contact us using the details below. We will:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Respond within 30 days (extendable by 60 days for complex requests)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Verify your identity before processing requests"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Provide responses free of charge (unless requests are manifestly unfounded or excessive)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Inform you if we cannot comply with a request and explain why"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "8. Complaints"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "If you believe we have not handled your personal data in accordance with GDPR, you have the right to lodge a complaint with:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Your local data protection authority in the EU"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "The Irish Data Protection Commission (as our lead supervisory authority)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "The Office of the Australian Information Commissioner (OAIC)"
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "parts": [
+    {
+     "t": "9. Contact Our Data Protection Officer"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "parts": [
+    {
+     "t": "For all GDPR-related inquiries and to exercise your rights, please contact:"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Email: hello@humanloop.com.au (Subject: GDPR Request)"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Phone: +61 416 985 899"
+    }
+   ]
+  },
+  {
+   "type": "li",
+   "parts": [
+    {
+     "t": "Address: Data Protection OfficerHumanloop Australia Pty Ltd111 Eagle Street, Brisbane, Queensland, Australia"
+    }
+   ]
+  }
+ ]
+}

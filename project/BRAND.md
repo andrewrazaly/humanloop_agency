@@ -1,0 +1,46 @@
+# Humanloop brand sheet
+
+**Who it's for:** owners and managers of small Australian businesses who want jobs taken off their plate but don't trust software to act alone.
+**How it should feel:** calm, exact, accountable.
+**Story in one line:** the agent does the work, and a person signs it off.
+**World it lives in:** the job docket. Typed by a machine, signed in pen.
+
+## The one rule
+
+Black is the machine. **Sage is the human.**
+Anything on a sage background is a person's part: a decision, an approval, a visitor's own numbers, the contact form. Don't use sage as decoration, or the idea stops working.
+
+## Palette
+
+| Name | Hex | Use |
+|---|---|---|
+| Black | `#000000` | Ground. Carries straight on from the hero. |
+| Sage | `#C3D2A8` | The human's part only. Taken from the banner under the hero. |
+| Paper | `#F2F3EC` | One lighter section per page, for reading. |
+| Beam | `#0EA5E9` | The hero's light beam. Hairlines and the moving dot. Never a fill. |
+
+Grey text is white or black at 60 to 75% opacity, not a separate colour.
+
+## Type
+
+| Face | Voice | Where |
+|---|---|---|
+| Inter | Hero and body | Hero (don't change), paragraphs, forms |
+| Bricolage Grotesque | Us, talking | Headlines below the hero, big numbers |
+| DM Mono | The machine | Run sheets and logs only |
+| Nanum Pen Script | The human | Sign-offs only. A few words at most. |
+
+## Signature elements
+
+1. **The run sheet.** A typed log on black that stops at a sage sheet and waits for a person.
+2. **The pen.** Hand-drawn rings, ticks and underlines, in `components/site/pen.tsx`. Only on something a person has decided.
+3. **The loop.** One continuous line, half white (agent) and half sage (you). It comes from the logo.
+
+## Logo
+
+Use `public/images/infinity-loop.gif` as it is, with the word Humanloop beside it. Don't redraw or recolour it.
+
+## Words
+
+Plain and specific. Say what the agent does and who signs it off.
+No client names, quotes or results unless the client has agreed in writing and the number can be shown. Made-up details are labelled as examples.
