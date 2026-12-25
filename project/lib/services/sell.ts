@@ -41,7 +41,7 @@ export const sell: Service[] = [
     faqs: [
       {
         q: "How much does an AI receptionist cost in Australia?",
-        a: "In late 2026, published prices run from about $50 to $500 a month for ready-made services, and some charge $500 to $2,500 to set up. Our set-up is $249 for a demo, $1,999 for one line and $10,000 for several. Call charges are extra, paid to the phone provider.",
+        a: "In late 2026, published prices run from about $50 to $500 a month for ready-made services, and some charge $500 to $2,500 to set up. Our set-up is $249 for a demo, $1,999 for one line and $10,000 for several, including GST. Call charges are extra, paid to the phone provider.",
       },
       {
         q: "Does it sound like a robot?",

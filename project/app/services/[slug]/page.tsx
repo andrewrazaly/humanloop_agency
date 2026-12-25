@@ -173,7 +173,12 @@ export default async function ServicePage({ params }: Props) {
             description: s.metaDescription,
             url: `${site.url}/services/${s.slug}`,
             areaServed: "AU",
-            offers: packages.map((p) => ({ "@type": "Offer", name: p.name, description: p.summary, price: p.price, priceCurrency: "AUD" })),
+            offers: packages.map((p) => ({
+              "@type": "Offer",
+              name: p.name,
+              description: p.summary,
+              priceSpecification: { "@type": "PriceSpecification", price: p.price, priceCurrency: "AUD", valueAddedTaxIncluded: true },
+            })),
             provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
           }),
         }}

@@ -228,7 +228,7 @@ export const make: Service[] = [
     faqs: [
       {
         q: "How much does a website cost?",
-        a: "A new site of up to five pages is $1,999. A larger one, up to 25 pages and connected to your booking, store or CRM system, is $10,000. If you only need the current one fixed, start with the $249 review.",
+        a: "A new site of up to five pages is $1,999. A larger one, up to 25 pages and connected to your booking, store or CRM system, is $10,000. Both include GST. If you only need the current one fixed, start with the $249 review.",
       },
       {
         q: "Will I lose my Google rankings?",

@@ -7,4 +7,4 @@ export const levels = [
 
 /** Paid straight to the provider, so never part of our price. */
 export const notIncluded =
-  "One-off prices in Australian dollars. Software, ad spend, AI usage and call charges are paid to those providers and aren’t included.";
+  "One-off prices in Australian dollars, including GST. Software, ad spend, AI usage and call charges are paid to those providers and aren’t included.";

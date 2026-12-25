@@ -12,9 +12,9 @@ const grid = "grid border-y border-white/20 lg:grid-cols-3 lg:divide-x lg:divide
 
 function Price({ price }: { price: number }) {
   return (
-    <p className="mt-5 flex items-baseline gap-2">
+    <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 lg:flex-col">
       <span className="font-display text-5xl font-semibold tabular-nums tracking-[-0.04em] xl:text-6xl">{dollars(price)}</span>
-      <span className="text-white/70">once</span>
+      <span className="leading-tight text-white/70">once, including GST</span>
     </p>
   );
 }

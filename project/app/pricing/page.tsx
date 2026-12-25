@@ -8,7 +8,7 @@ import { getPackages, serviceGroups } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Pricing: $249, $1,999 or $10,000",
   description:
-    "Every AI service comes in three one-off sizes: $249 to try it, $1,999 to set it up and $10,000 to build it out. See what each one gets.",
+    "Every AI service comes in three one-off sizes: $249 to try it, $1,999 to set it up and $10,000 to build it out, including GST. See what each one gets.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -27,6 +27,7 @@ export default function PricingPage() {
       <section className="on-light bg-paper text-black">
         <div className="wrap py-20 lg:py-28">
           <h2 className="title-2 mb-10 max-w-[18ch]">What each service gets</h2>
+          <p className="-mt-5 mb-10 text-lg text-black/75">All prices include GST.</p>
           <div className="border-b-2 border-black">
             {serviceGroups.map((g, i) => (
               <details key={g.id} open={i === 0} className="group border-t-2 border-black">
