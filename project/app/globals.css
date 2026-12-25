@@ -509,54 +509,38 @@
 .deck[data-on] .slide[data-play] .film {
   animation-play-state: running;
 }
-/* Small things that never stop: drips and coins. */
-.film-drip,
-.film-coin,
-.film-out,
-.film-fall,
-.press-me {
-  animation-play-state: paused;
+/* Small things that never stop: the voice on the call and the light in the loop. */
+.film-voice {
+  animation: film-voice 0.55s ease-in-out infinite alternate paused;
 }
-.deck[data-on] .slide[data-play] :is(.film-drip, .film-coin, .film-out, .film-fall, .press-me) {
+.film-orbit {
+  animation: film-orbit 2.6s linear infinite paused;
+}
+.deck[data-on] .slide[data-play] :is(.film-voice, .film-orbit, .press-me) {
   animation-play-state: running;
 }
-.film-drip {
-  animation: film-drip 0.7s linear infinite paused;
+@keyframes film-voice {
+  from {
+    transform: scaleY(0.25);
+  }
 }
-.film-coin {
-  animation: film-coin 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite paused;
-}
-.film-out {
-  animation: film-out 1s linear infinite paused;
-}
-.film-fall {
-  animation: film-fall 1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite paused;
-}
-@keyframes film-drip {
+@keyframes film-orbit {
   to {
-    transform: translateY(136px);
+    stroke-dashoffset: -100;
   }
 }
-@keyframes film-coin {
-  0% {
-    transform: none;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(120px);
+/* A picture that stands on the bottom edge of its card cancels the card's padding. */
+.to-edge {
+  margin-bottom: -1.25rem;
+}
+@media (min-width: 640px) {
+  .to-edge {
+    margin-bottom: -2.25rem;
   }
 }
-@keyframes film-out {
-  to {
-    transform: translateX(var(--x));
-  }
-}
-@keyframes film-fall {
-  to {
-    transform: translateY(var(--y));
+@media (min-width: 1024px) {
+  .to-edge {
+    margin-bottom: calc(-1 * clamp(1.5rem, 5.5svh, 3.5rem));
   }
 }
 /* The button asks to be pressed. */

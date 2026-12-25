@@ -13,20 +13,28 @@ type StoryProps = {
   href: string;
   link: string;
   flip?: boolean;
+  /** The picture stands on the bottom edge of the card. */
+  stands?: boolean;
   children: React.ReactNode;
 };
 
-export function Story({ title, line, href, link, flip, children }: StoryProps) {
+export function Story({ title, line, href, link, flip, stands, children }: StoryProps) {
   return (
-    <div className="grid h-full grid-cols-1 grid-rows-[auto_1fr_auto] gap-y-3 lg:grid-cols-12 lg:grid-rows-[1fr_auto] lg:gap-x-10 lg:gap-y-5">
+    <div
+      className={cn(
+        "grid h-full grid-cols-1 gap-y-3 lg:grid-cols-12 lg:grid-rows-[1fr_auto] lg:gap-x-10 lg:gap-y-5",
+        stands ? "grid-rows-[auto_auto_1fr]" : "grid-rows-[auto_1fr_auto]",
+      )}
+    >
       <div className={cn("lg:self-end", flip ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5")}>
         <h2 className="title-2">{title}</h2>
         <p className="lede mt-2 max-w-md opacity-85 sm:mt-4">{line}</p>
       </div>
       <div
         className={cn(
-          "relative min-h-[15rem] lg:row-span-2 lg:row-start-1",
-          flip ? "lg:col-span-7 lg:col-start-1" : "lg:col-span-7 lg:col-start-6",
+          "relative min-h-[15rem] lg:col-span-7 lg:row-span-2 lg:row-start-1",
+          flip ? "lg:col-start-1" : "lg:col-start-6",
+          stands && "to-edge max-lg:row-start-3",
         )}
       >
         {children}
@@ -35,6 +43,7 @@ export function Story({ title, line, href, link, flip, children }: StoryProps) {
         href={href}
         className={cn(
           "group inline-flex min-h-[2.75rem] items-center gap-2 justify-self-start font-semibold sm:text-lg",
+          stands && "-mt-2 max-lg:row-start-2 lg:mt-0",
           flip ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5",
         )}
       >
@@ -74,7 +83,7 @@ const css = (text: string) =>
 type Stop = [at: number, css: string, ease?: string];
 type TrackProps = {
   id: string;
-  as?: "g" | "div" | "span";
+  as?: "g" | "div" | "span" | "p";
   /** Percent of the film, and how things look then. The last one is also how it looks when nothing moves. */
   stops: Stop[];
   origin?: string;
@@ -89,9 +98,7 @@ export function Track({ id, as: Tag = "g", stops, origin, className, children }:
   return (
     <Tag
       className={cn("film", className)}
-      style={
-        { ...css(last), animationName: id, ...(origin ? { transformBox: "view-box", transformOrigin: origin } : {}) } as React.CSSProperties
-      }
+      style={{ ...css(last), animationName: id, ...(origin ? { transformOrigin: origin } : {}) } as React.CSSProperties}
     >
       <style dangerouslySetInnerHTML={{ __html: `@keyframes ${id}{0%{${last}}${frames}100%{${last}}}` }} />
       {children}
@@ -122,13 +129,41 @@ export function Pop(props: Omit<MoveProps, "from" | "lasts">) {
   return <Move lasts={5} from="transform:scale(.3);opacity:0" ease={bounce} {...props} />;
 }
 
-/** The agent is always this black disc. */
+const half = "M50 50c-8-11-14-15-20-15a15 15 0 0 0 0 30c6 0 12-4 20-15";
+const otherHalf = "M50 50c8 11 14 15 20 15a15 15 0 0 0 0-30c-6 0-12 4-20 15";
+
+/** The agent in a drawing: a black disc with the loop on it. */
 export function Agent({ x, y, r, onInk }: { x: number; y: number; r: number; onInk?: boolean }) {
   return (
     <g transform={`translate(${x - r} ${y - r}) scale(${r / 50})`} fill="none" strokeWidth="6" strokeLinecap="round">
       <circle cx="50" cy="50" r="50" fill="#000" stroke={onInk ? "#fff" : "none"} strokeWidth="4" />
-      <path d="M50 50c-8-11-14-15-20-15a15 15 0 0 0 0 30c6 0 12-4 20-15" stroke="#fff" />
-      <path d="M50 50c8 11 14 15 20 15a15 15 0 0 0 0-30c-6 0-12 4-20 15" stroke="#c3d2a8" />
+      <path d={half} stroke="#fff" />
+      <path d={otherHalf} stroke="#c3d2a8" />
     </g>
+  );
+}
+
+/** The loop on its own, with the beam's light running round it. */
+export function Loop({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="10 30 80 40"
+      className={cn("overflow-visible", className)}
+      fill="none"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+    >
+      <path d={half} stroke="#fff" />
+      <path d={otherHalf} stroke="#c3d2a8" />
+      <path
+        d="M50 50c-8-11-14-15-20-15a15 15 0 0 0 0 30c6 0 12-4 20-15c8-11 14-15 20-15a15 15 0 0 1 0 30c-6 0-12-4-20-15"
+        pathLength={100}
+        stroke="#0ea5e9"
+        strokeWidth="4"
+        strokeDasharray="10 90"
+        className="film-orbit"
+      />
+    </svg>
   );
 }

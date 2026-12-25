@@ -1,133 +1,123 @@
+import { CalendarCheck, Check, FileText, MessageCircle, Phone, Users } from "lucide-react";
 import { studies } from "@/lib/research";
 import { cn } from "@/lib/utils";
 import { Bottle, Scene, type SceneName } from "./scenes";
-import { Agent, Move, Picture, Pop, Story, Track } from "./story";
+import { Loop, Move, Picture, Pop, Story, Track } from "./story";
 
 /** Everything pictured on these cards is a made-up example, except the research chart. */
 
 const SAGE = "#c3d2a8";
-const PAPER = "#f2f3ec";
-const WATER = "#5bb4dc";
-const GOLD = "#f2c14e";
+/* ---------- The phone: one call, answered ---------- */
 
-/** A word or two in a speech bubble. */
-function Bubble({ x, y, w, text, you }: { x: number; y: number; w: number; text: string; you?: boolean }) {
-  return (
-    <>
-      <rect x={x} y={y} width={w} height="36" rx="18" fill={you ? SAGE : "#000"} stroke="#000" strokeWidth={you ? 3 : 0} />
-      <text x={x + w / 2} y={y + 24} textAnchor="middle" fontSize="16" fill={you ? "#000" : "#fff"}>
-        {text}
-      </text>
-    </>
-  );
-}
-
-/* ---------- The phone: a burst pipe, start to finish ---------- */
+const voice = Array.from({ length: 27 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * 0.6)));
 
 export function PhoneSlide() {
+  const caption =
+    "col-start-1 row-start-1 text-balance text-[min(1.375rem,3.3svh)] font-semibold leading-[1.2] tracking-tight lg:text-[1.75rem]";
   return (
     <Story
       title="9:40pm. Burst pipe. Someone picks up."
-      line="The AI answers, gets the water off and wakes your plumber."
+      line="The AI answers on the first ring and sends your plumber."
       href="/services/ai-voice-receptionist"
       link="AI voice receptionist"
+      stands
     >
-      <Picture
-        seconds={9}
-        label="Water pours through a ceiling. The person inside rings for help. The agent answers and tells them to turn the tap off. The water stops, and the plumber’s van pulls up."
+      {/* The same phone as the contact section, standing on the bottom edge of the card. */}
+      <div
+        role="img"
+        aria-label="A phone at 9:40pm. A caller says water is coming through the ceiling. The AI tells them to turn the water off at the meter, and the plumber replies that they’re on the way."
+        className="on-dark absolute inset-0 mx-auto flex max-w-[19.5rem] flex-col rounded-t-[2.75rem] bg-black p-2.5 pb-0 text-white shadow-[0_0_50px_rgb(0_0_0/0.22)] lg:max-w-[25rem] lg:rounded-t-[3.5rem] lg:p-3 lg:pb-0"
+        style={{ "--D": "10s" } as React.CSSProperties}
       >
-        <path d="M42 20a25 25 0 1 0 14 42 21 21 0 0 1-14-42z" />
-        <rect x="28" y="206" width="216" height="166" fill="#fff" />
-        {/* Water, until the tap is turned */}
-        <Move id="ph-pour" at={44} lasts={3} from="opacity:1" to="opacity:0">
-          {[52, 66, 80, 94].map((x, i) => (
-            <rect
-              key={x}
-              x={x}
-              y="208"
-              width="7"
-              height="24"
-              rx="3.5"
-              fill={WATER}
-              className="film-drip"
-              style={{ animationDelay: `${i * -0.17}s` }}
-            />
-          ))}
-        </Move>
-        {/* The caller */}
-        <g stroke="#000" strokeWidth="4" fill={SAGE}>
-          <rect x="128" y="294" width="46" height="78" rx="20" />
-          <circle cx="151" cy="272" r="18" />
-          <rect x="166" y="256" width="10" height="26" rx="4" fill="#000" stroke="none" transform="rotate(14 171 269)" />
-        </g>
-        <Track
-          id="ph-flood"
-          origin="0px 370px"
-          stops={[
-            [4, "transform:scaleY(.06)"],
-            [44, "transform:scaleY(1)"],
-            [48, "transform:scaleY(1)", "ease-in-out"],
-            [74, "transform:scaleY(.1)"],
-          ]}
-        >
-          <rect x="30" y="312" width="212" height="58" fill={WATER} opacity=".85" />
-        </Track>
-        <path d="M0 372h400M28 160v212M244 160v212M28 206h216" fill="none" stroke="#000" strokeWidth="6" />
-        <path d="M8 178L136 84l128 94" fill="none" stroke="#000" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-        <Track
-          id="ph-help"
-          stops={[
-            [4, "transform:scale(.3);opacity:0"],
-            [8, "transform:scale(1.2);opacity:1"],
-            [11, "transform:none;opacity:1"],
-            [18, "transform:none;opacity:1"],
-            [20, "transform:none;opacity:0"],
-          ]}
-        >
-          <text x="182" y="246" fontSize="21" fontWeight="700">
-            Help!
-          </text>
-        </Track>
-        {/* The agent */}
-        <Move id="ph-line" at={18} lasts={5} from="opacity:0" to="opacity:1">
-          <path d="M182 258C196 170 226 84 286 64" fill="none" stroke="#000" strokeWidth="4" strokeDasharray="1 10" strokeLinecap="round" />
-        </Move>
-        <Pop id="ph-agent" at={20}>
-          <Agent x={328} y={56} r={38} />
-        </Pop>
-        <Pop id="ph-say" at={29}>
-          <Bubble x={262} y={106} w={138} text="Turn the tap off" />
-        </Pop>
-        {/* The tap by the front door */}
-        <path d="M246 318h24v14" fill="none" stroke="#000" strokeWidth="7" strokeLinejoin="round" />
-        <Move
-          id="ph-tap"
-          at={36}
-          lasts={9}
-          from="transform:rotate(0deg)"
-          to="transform:rotate(270deg)"
-          origin="270px 300px"
-          ease="ease-in-out"
-        >
-          <circle cx="270" cy="300" r="15" fill={PAPER} stroke="#000" strokeWidth="5" />
-          <path d="M270 285v30M255 300h30" stroke="#000" strokeWidth="5" />
-        </Move>
-        {/* The plumber */}
-        <Pop id="ph-reply" at={52}>
-          <Bubble x={284} y={222} w={116} text="On my way" you />
-        </Pop>
-        <Move id="ph-van" at={58} lasts={16} from="transform:translateX(200px);opacity:0" ease="cubic-bezier(.2,.7,.3,1)">
-          <g stroke="#000" strokeWidth="4" fill={SAGE} strokeLinejoin="round">
-            <path d="M298 352v-28l14-26h22v54z" />
-            <path d="M307 322l8-15h12v15z" fill="#fff" strokeWidth="3" />
-            <rect x="334" y="280" width="64" height="72" rx="6" />
-            <circle cx="318" cy="354" r="15" fill="#000" />
-            <circle cx="376" cy="354" r="15" fill="#000" />
-          </g>
-          <circle cx="318" cy="354" r="5" fill={PAPER} />
-          <circle cx="376" cy="354" r="5" fill={PAPER} />
-        </Move>
-      </Picture>
+        <div className="relative flex flex-1 flex-col items-center overflow-hidden rounded-t-[2.2rem] bg-ink px-5 pt-3 text-center lg:rounded-t-[2.85rem] lg:px-8">
+          <span className="h-5 w-20 rounded-full bg-black lg:h-7 lg:w-28" />
+          <Move
+            as="div"
+            id="ph-clock"
+            at={15}
+            lasts={8}
+            from="transform:translateY(3.25rem) scale(2.6)"
+            to="transform:none"
+            className="mt-3 font-display text-3xl font-semibold leading-none tracking-tight lg:mt-5 lg:text-4xl"
+          >
+            9:40
+          </Move>
+          {/* It rings once */}
+          <Track
+            as="div"
+            id="ph-ring"
+            className="absolute inset-x-3 top-[46%] flex items-center gap-3 rounded-3xl bg-white/[0.13] p-3 text-left lg:inset-x-5 lg:p-4"
+            stops={[
+              [4, "transform:translateY(1.5rem);opacity:0"],
+              [8, "transform:none;opacity:1"],
+              [10, "transform:rotate(-1.5deg);opacity:1"],
+              [11, "transform:rotate(1.5deg);opacity:1"],
+              [12, "transform:rotate(-1.5deg);opacity:1"],
+              [13, "transform:none;opacity:1"],
+              [16, "transform:none;opacity:1"],
+              [19, "transform:scale(.9);opacity:0"],
+            ]}
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-black">
+              <Phone className="h-6 w-6" fill="currentColor" strokeWidth={0} />
+            </span>
+            <span>
+              <span className="block text-sm text-white/70">Incoming call</span>
+              <span className="block text-lg font-semibold leading-tight">New customer</span>
+            </span>
+          </Track>
+          <Move as="div" id="ph-live" at={19} lasts={7} from="transform:scale(.7);opacity:0" className="flex w-full flex-col items-center">
+            <Loop className="mt-[min(0.75rem,1.6svh)] w-[min(9rem,19svh)] lg:mt-[min(1.75rem,2.5svh)] lg:w-[min(13rem,21svh)]" />
+            <span
+              aria-hidden
+              className="mt-[min(0.75rem,1.6svh)] flex h-[min(2.25rem,5svh)] items-center gap-[3px] lg:mt-[min(1.5rem,2.2svh)] lg:h-[min(3.5rem,6.5svh)] lg:gap-1"
+            >
+              {voice.map((h, i) => (
+                <span
+                  key={i}
+                  className="film-voice w-[3px] rounded-full bg-white lg:w-1"
+                  style={{ height: `${h * 100}%`, animationDelay: `${-0.13 * ((i * 7) % 11)}s` }}
+                />
+              ))}
+            </span>
+          </Move>
+          <div className="mt-[min(0.75rem,1.6svh)] grid w-full lg:mt-[min(1.5rem,2.2svh)]">
+            <Track
+              as="p"
+              id="ph-caller"
+              className={cn(caption, "text-white/75")}
+              stops={[
+                [4, "transform:translateY(1rem);opacity:0"],
+                [26, "transform:translateY(1rem);opacity:0", "ease-out"],
+                [30, "transform:none;opacity:1"],
+                [44, "transform:none;opacity:1"],
+                [47, "transform:translateY(-1rem);opacity:0"],
+              ]}
+            >
+              “There’s water coming through the ceiling!”
+            </Track>
+            <Move as="p" id="ph-ai" at={48} lasts={4} from="transform:translateY(1rem);opacity:0" className={caption}>
+              “Turn it off at the meter. Help’s coming.”
+            </Move>
+          </div>
+          <Move
+            as="div"
+            id="ph-plumber"
+            at={68}
+            lasts={7}
+            from="transform:translateY(7rem);opacity:0"
+            className="absolute inset-x-3 bottom-4 flex items-center gap-3 rounded-3xl bg-sage p-3 text-left text-black lg:inset-x-5 lg:bottom-6 lg:p-4"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black text-sage">
+              <Check className="h-6 w-6" strokeWidth={3} />
+            </span>
+            <span>
+              <span className="block text-sm">Your plumber</span>
+              <span className="block text-lg font-semibold leading-tight">On my way</span>
+            </span>
+          </Move>
+        </div>
+      </div>
     </Story>
   );
 }
@@ -219,186 +209,209 @@ export function VideoSlide() {
   );
 }
 
-/* ---------- Ads: a leaky bucket ---------- */
+/* ---------- Ads: a hundred dollars, and who gets it ---------- */
 
-const leaks = [
-  { who: "Job hunters", x: 121, y: 250, tag: 0, side: -1, at: 36 },
-  { who: "DIYers", x: 282, y: 226, tag: 318, side: 1, at: 44 },
-  { who: "Students", x: 271, y: 314, tag: 318, side: 1, at: 52 },
+const waste = [
+  { who: "Job hunters", spend: 18, at: 20 },
+  { who: "DIYers", spend: 16, at: 38 },
+  { who: "Students", spend: 14, at: 56 },
 ];
-
-function Coin({ x, y, r = 14 }: { x: number; y: number; r?: number }) {
-  return (
-    <>
-      <circle cx={x} cy={y} r={r} fill={GOLD} stroke="#000" strokeWidth="3" />
-      <path d={`M${x} ${y - r * 0.5}v${r}`} stroke="#000" strokeWidth="3" strokeLinecap="round" />
-    </>
-  );
-}
+const good = waste.reduce((sums, w) => [...sums, sums[sums.length - 1] + w.spend], [52]);
 
 export function AdsSlide() {
+  // The big number rolls up each time some waste is crossed out.
+  const roll = (n: number) => `transform:translateY(${(-100 * n) / good.length}%)`;
   return (
     <Story
       title="Stop paying for the wrong clicks."
-      line="The AI finds the leaks. You say which ones to plug."
+      line="The AI finds the waste. You cross it out."
       href="/services/ai-search-ads"
       link="Search ads"
       flip
     >
-      <Picture
-        seconds={9}
-        label="Your ad money pours into a bucket with three holes: job hunters, DIYers and students. One at a time the holes are plugged, and the bucket fills up."
+      <div
+        role="img"
+        aria-label="An example $100 of ad spend. $52 reaches people ready to book. The rest goes to job hunters, DIYers and students. Each is crossed out, and all $100 goes to people ready to book."
+        className="absolute inset-0 flex flex-col gap-1.5 lg:gap-2.5"
+        style={{ "--D": "8s" } as React.CSSProperties}
       >
-        <clipPath id="bucket">
-          <path d="M110 168h180l-24 190H134z" />
-        </clipPath>
-        <text x="200" y="22" textAnchor="middle" fontSize="18">
-          Your ad money
-        </text>
-        {[176, 204, 230].map((x, i) => (
-          <g key={x} className="film-coin" style={{ animationDelay: `${i * -0.37}s` }}>
-            <Coin x={x} y={52} />
-          </g>
-        ))}
-        <path d="M110 168h180l-24 190H134z" fill="#fff" />
-        <g clipPath="url(#bucket)">
-          <Track
-            id="ad-level"
-            stops={[
-              [4, "transform:translateY(126px)"],
-              [40, "transform:translateY(126px)", "ease-in-out"],
-              [84, "transform:none"],
-            ]}
-          >
-            {Array.from({ length: 56 }, (_, n) => (
-              <Coin key={n} x={112 + (n % 8) * 27 - (Math.floor(n / 8) % 2) * 13} y={196 + Math.floor(n / 8) * 24} />
-            ))}
-          </Track>
-        </g>
-        <path d="M110 168h180l-24 190H134z" fill="none" stroke="#000" strokeWidth="6" strokeLinejoin="round" />
-        <path d="M100 168h200" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-        <path d="M0 384h400" stroke="#000" strokeWidth="4" />
-        {leaks.map((l, i) => (
-          <g key={l.who}>
-            <Move id={`ad-leak${i}`} at={l.at} lasts={1} from="opacity:1" to="opacity:0">
-              <circle cx={l.x} cy={l.y} r="11" />
-              {[0, 1, 2].map((n) => (
-                <g
-                  key={n}
-                  className="film-out"
-                  style={{ "--x": `${l.side * 26}px`, animationDelay: `${n * -0.33 - i * 0.1}s` } as React.CSSProperties}
-                >
-                  <g
-                    className="film-fall"
-                    style={{ "--y": `${366 - l.y}px`, animationDelay: `${n * -0.33 - i * 0.1}s` } as React.CSSProperties}
-                  >
-                    <Coin x={l.x} y={l.y} r={11} />
-                  </g>
-                </g>
+        <div className="relative min-h-0 flex-[52_1_0] overflow-hidden rounded-2xl bg-black text-white lg:rounded-3xl">
+          <span className="absolute left-4 top-3.5 text-[1.0625rem] font-semibold lg:left-7 lg:top-6 lg:text-2xl">Ready to book</span>
+          <span className="absolute bottom-2 right-4 h-[1.12em] overflow-hidden text-right font-display text-[min(5.25rem,13svh)] font-semibold leading-[1.12] tracking-[-0.05em] lg:bottom-4 lg:right-7 lg:text-[min(11rem,16svh)]">
+            <Track
+              as="span"
+              id="ad-roll"
+              className="flex flex-col"
+              stops={[
+                [4, roll(0)],
+                ...waste.flatMap((w, i): [number, string, string?][] => [
+                  [w.at + 5, roll(i), "cubic-bezier(.3,.9,.3,1)"],
+                  [w.at + 12, roll(i + 1)],
+                ]),
+              ]}
+            >
+              {good.map((n) => (
+                <span key={n} className="block h-[1.12em] pr-[0.05em]">
+                  ${n}
+                </span>
               ))}
+            </Track>
+          </span>
+        </div>
+        {waste.map((w, i) => (
+          <Move
+            key={w.who}
+            as="div"
+            id={`ad-w${i}`}
+            at={w.at + 5}
+            lasts={7}
+            from={`flex-grow:${w.spend}`}
+            to="flex-grow:0"
+            ease="cubic-bezier(.3,.9,.3,1)"
+            className="relative flex min-h-0 shrink-0 basis-9 items-center justify-between rounded-xl border-2 border-black px-3.5 text-[1.0625rem] font-semibold lg:basis-14 lg:rounded-2xl lg:px-6 lg:text-2xl"
+          >
+            <Move as="span" id={`ad-t${i}`} at={w.at + 5} lasts={5} from="opacity:1" to="opacity:.6">
+              {w.who}
             </Move>
-            <Move id={`ad-tag${i}`} at={l.at} lasts={4} from="opacity:1" to="opacity:.4">
-              <rect x={l.tag} y={l.y - 62} width={l.side < 0 ? 96 : 82} height="32" rx="16" />
-              <text x={l.tag + (l.side < 0 ? 48 : 41)} y={l.y - 41} textAnchor="middle" fontSize="15" fill="#fff">
-                {l.who}
-              </text>
+            <Move as="span" id={`ad-n${i}`} at={w.at + 5} lasts={5} from="opacity:1" to="opacity:.6" className="tabular-nums">
+              ${w.spend}
             </Move>
-            <Pop id={`ad-plug${i}`} at={l.at}>
-              <circle cx={l.x} cy={l.y} r="19" fill={SAGE} stroke="#000" strokeWidth="4" />
-              <path
-                d={`M${l.x - 8} ${l.y + 1}l6 6 11-13`}
-                fill="none"
-                stroke="#000"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </Pop>
-          </g>
+            <Move
+              as="span"
+              id={`ad-x${i}`}
+              at={w.at}
+              lasts={4}
+              from="transform:rotate(-.8deg) scaleX(0)"
+              to="transform:rotate(-.8deg)"
+              origin="0% 50%"
+              ease="cubic-bezier(.45,0,.25,1)"
+              className="absolute inset-x-2 top-1/2 -mt-[3px] h-[5px] rounded-full bg-black"
+            />
+          </Move>
         ))}
-      </Picture>
+      </div>
     </Story>
   );
 }
 
-/* ---------- Admin: one yes, and the dominoes go ---------- */
+/* ---------- Admin: one yes runs down the line ---------- */
 
-const T = 24; // domino thickness
-const GAP = 56;
-const LEAN = 64.6; // where each one comes to rest on the next: acos(T / GAP)
+const chain = [
+  { text: "Job booked", Icon: CalendarCheck, at: 24 },
+  { text: "Crew told", Icon: Users, at: 36 },
+  { text: "Invoice drafted", Icon: FileText, at: 48 },
+];
 
 export function AdminSlide() {
+  const row = "relative flex min-h-0 flex-1 items-center gap-4 lg:gap-7";
+  const node = "relative z-[1] flex h-12 w-12 shrink-0 items-center justify-center rounded-full lg:h-[4.5rem] lg:w-[4.5rem]";
+  const words = "font-display text-[1.625rem] font-semibold leading-none tracking-tight lg:text-[2.75rem]";
+  const icon = "h-6 w-6 lg:h-9 lg:w-9";
+  // The light stops at each step, just as that step switches on.
+  const stop = (n: number) => `transform:translateY(${n * 25}%)`;
   return (
     <Story
       title="They say yes. The paperwork does itself."
-      line="The job’s booked, the crew’s told and the invoice is waiting for your OK."
+      line="One yes sets off the rest. You just check the invoice."
       href="/services/workflow-automation"
       link="Workflow automation"
     >
-      <Picture
-        seconds={8}
-        label="A customer’s yes tips the first of four dominoes. As they fall the job is booked, the crew is told and the invoice is drafted. You check the invoice."
+      <div
+        role="img"
+        aria-label="A customer says yes. A light runs down a line and switches on each step: job booked, crew told, invoice drafted. The last step is yours: you check it."
+        className="absolute inset-0 flex flex-col"
+        style={{ "--D": "8s" } as React.CSSProperties}
       >
-        <path d="M0 352h400" stroke="#fff" strokeWidth="4" />
-        <Move id="dm-yes" at={7} lasts={7} from="transform:translateX(-90px);opacity:0" ease="cubic-bezier(.5,0,.9,.6)">
-          <circle cx="34" cy="238" r="32" fill={SAGE} />
-          <text x="34" y="245" textAnchor="middle" fontSize="20" fontWeight="700" fill="#000">
-            Yes!
-          </text>
-        </Move>
-        {[0, 1, 2, 3].map((i) => {
-          const x = 68 + i * GAP;
-          return (
-            <Move
-              key={i}
-              id={`dm-${i}`}
-              at={14 + i * 5}
-              lasts={7}
-              from="transform:rotate(0deg)"
-              to={`transform:rotate(${LEAN}deg)`}
-              origin={`${x + T}px 350px`}
-              ease="cubic-bezier(.6,0,.9,.6)"
-            >
-              <rect x={x} y="214" width={T} height="136" rx="5" fill="#fff" stroke="#161714" strokeWidth="2" />
-              <path d={`M${x + 5} 282h${T - 10}`} stroke="#161714" strokeWidth="3" />
-              {Array.from({ length: i + 1 }, (_, n) => (
-                <circle key={n} cx={x + T / 2} cy={236 + n * 11} r="3.5" fill="#161714" />
-              ))}
+        {/* The line and the light, from the middle of the first row to the middle of the last */}
+        <span className="absolute bottom-[10%] left-6 top-[10%] w-[2px] -translate-x-1/2 bg-white/20 lg:left-9">
+          <Track
+            as="span"
+            id="ch-line"
+            className="absolute inset-0 origin-top bg-beam"
+            origin="50% 0%"
+            stops={[
+              [4, "transform:scaleY(0)"],
+              [16, "transform:scaleY(0)", "ease-in-out"],
+              [24, "transform:scaleY(.25)", "ease-in-out"],
+              [36, "transform:scaleY(.5)", "ease-in-out"],
+              [48, "transform:scaleY(.75)", "ease-in-out"],
+              [60, "transform:none"],
+            ]}
+          />
+          <Track
+            as="span"
+            id="ch-light"
+            className="absolute -left-[7px] inset-y-0 z-[2] w-4"
+            stops={[
+              [4, `${stop(0)};opacity:0`],
+              [14, `${stop(0)};opacity:0`],
+              [16, `${stop(0)};opacity:1`, "ease-in-out"],
+              [24, `${stop(1)};opacity:1`, "ease-in-out"],
+              [36, `${stop(2)};opacity:1`, "ease-in-out"],
+              [48, `${stop(3)};opacity:1`, "ease-in-out"],
+              [60, `${stop(4)};opacity:1`],
+              [63, `${stop(4)};opacity:0`],
+            ]}
+          >
+            <span className="absolute left-0 top-0 h-4 w-4 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_5px_#0ea5e9,0_0_44px_14px_rgb(14_165_233/0.55)]" />
+          </Track>
+        </span>
+        <div className={row}>
+          <Move
+            as="span"
+            id="ch-yes"
+            at={6}
+            lasts={6}
+            from="transform:scale(.4);opacity:0"
+            ease="cubic-bezier(.3,1.5,.5,1)"
+            className={cn(node, "bg-white text-black")}
+          >
+            <MessageCircle className={icon} strokeWidth={2.25} />
+          </Move>
+          <Move as="span" id="ch-yes-t" at={6} lasts={6} from="transform:translateX(-1rem);opacity:0" className={words}>
+            “Yes, let’s do it.”
+          </Move>
+        </div>
+        {chain.map(({ text, Icon, at }, i) => (
+          <div key={text} className={row}>
+            <span className={cn(node, "border-2 border-white/25 bg-ink text-white/40")}>
+              <Icon className={icon} strokeWidth={2} />
+              <Move
+                as="span"
+                id={`ch-n${i}`}
+                at={at}
+                lasts={4}
+                from="opacity:0"
+                to="opacity:1"
+                className="absolute -inset-0.5 flex items-center justify-center rounded-full border-2 border-white bg-black text-white"
+              >
+                <Icon className={icon} strokeWidth={2} />
+              </Move>
+            </span>
+            <Move as="span" id={`ch-t${i}`} at={at} lasts={5} from="transform:translateX(-.5rem);opacity:.5" className={words}>
+              {text}
             </Move>
-          );
-        })}
-        {/* The bell at the end of the line */}
-        <path d="M292 350a24 22 0 0 1 48 0z" fill="#fff" />
-        <Pop id="dm-ding" at={37}>
-          <path d="M350 326l12-9M356 340l15-3M338 316l6-13" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-        </Pop>
-        {[
-          { x: 66, text: "Job booked", at: 24 },
-          { x: 200, text: "Crew told", at: 31 },
-          { x: 334, text: "Invoice", at: 39 },
-        ].map((b, i) => (
-          <Pop key={b.text} id={`dm-b${i}`} at={b.at}>
-            <rect x={b.x - 42} y="24" width="84" height="84" rx="18" fill="#000" stroke="#fff" strokeWidth="3" />
-            <g transform={`translate(${b.x} 66)`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-              {i === 0 && <path d="M-20-14h40v34h-40zM-20-3h40M-10-21v10M10-21v10M-8 9l5 5 11-11" />}
-              {i === 1 && <path d="M-24 14h48M-18 14v-6a18 18 0 0 1 36 0v6M-6-9v10M6-9v10" />}
-              {i === 2 && <path d="M-16-22h32v44l-8-6-8 6-8-6-8 6zM-7-9h14M-7 2h14" />}
-            </g>
-            <text x={b.x} y="134" textAnchor="middle" fontSize="17" fill="#fff">
-              {b.text}
-            </text>
-          </Pop>
+          </div>
         ))}
-        <Pop id="dm-check" at={56}>
-          <circle cx="376" cy="28" r="22" fill={SAGE} stroke="#161714" strokeWidth="4" />
-          <path d="M366 28l7 8 13-16" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        </Pop>
-        <Pop id="dm-you" at={52}>
-          <text x="334" y="170" textAnchor="middle" fontSize="30" fontWeight="400" fill={SAGE} className="font-pen">
-            you check it
-          </text>
-        </Pop>
-      </Picture>
+        <div className={cn(row, "text-sage")}>
+          <span className={cn(node, "border-2 border-sage/40 bg-ink")}>
+            <Move
+              as="span"
+              id="ch-ok"
+              at={60}
+              lasts={6}
+              from="transform:scale(.3);opacity:0"
+              ease="cubic-bezier(.3,1.5,.5,1)"
+              className="absolute -inset-0.5 flex items-center justify-center rounded-full bg-sage text-black"
+            >
+              <Check className={icon} strokeWidth={3} />
+            </Move>
+          </span>
+          <Move as="span" id="ch-ok-t" at={60} lasts={5} from="transform:translateX(-.5rem);opacity:.5" className={words}>
+            You check it
+          </Move>
+        </div>
+      </div>
     </Story>
   );
 }
