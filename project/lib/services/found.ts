@@ -166,7 +166,6 @@ export const found: Service[] = [
     name: "Email marketing",
     note: "Newsletters and flows people open",
     formLabel: "Email marketing",
-    inPlans: true,
     headline: "Send fewer emails. Make them worth opening.",
     intro:
       "Your list is the one audience you own. An agent works out who should hear what, drafts the newsletter and the automatic emails, and keeps an eye on who’s gone quiet. You decide what’s worth sending.",

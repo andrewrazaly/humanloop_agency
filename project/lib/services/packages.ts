@@ -1,0 +1,703 @@
+/** First line: what you end up with. The rest: what’s in it. */
+type Lines = [string, ...string[]];
+
+export const packages: Record<string, [Lines, Lines, Lines]> = {
+  // Get found
+  "ai-search-ads": [
+    [
+      "A check of your Google Ads account, with the waste marked.",
+      "Last 90 days of search terms read",
+      "A list of terms to block, ready to paste in",
+      "Conversion tracking checked",
+    ],
+    [
+      "One campaign rebuilt, with an agent checking it daily.",
+      "Search campaign for one service or area",
+      "Call and form tracking set up",
+      "Six ads to test",
+      "Daily waste report, with changes for you to approve",
+    ],
+    [
+      "Your whole account, run with an agent and written limits.",
+      "All search campaigns restructured",
+      "Leads matched to sales from your CRM",
+      "Three landing pages",
+      "Budget rules, approval queue and team training",
+    ],
+  ],
+  "content-generation": [
+    [
+      "One article, researched, drafted and ready to edit.",
+      "Topic chosen with you",
+      "Up to 1,200 words with sources listed",
+      "Title, description and internal links",
+    ],
+    [
+      "A content plan and your first six articles.",
+      "Three-month topic plan with reasons",
+      "Tone of voice guide from your own writing",
+      "Six drafted articles",
+      "Loaded into your website as drafts",
+    ],
+    [
+      "A content system your team can run.",
+      "Twelve-month plan around your main services",
+      "Twenty-four drafted articles",
+      "Drafting agent set up in your CMS",
+      "Old pages reviewed, merged or updated",
+    ],
+  ],
+  "ai-search-visibility": [
+    [
+      "A report on what AI tools say about you now.",
+      "Ten customer questions, four AI tools",
+      "Who gets named and which pages get quoted",
+      "The three fixes to make first",
+    ],
+    [
+      "The wrong facts fixed and five pages worth quoting.",
+      "Thirty questions tracked for three months",
+      "Main business listings corrected",
+      "Five pages written or rewritten",
+      "Technical check of your site, with fixes",
+    ],
+    [
+      "A full programme across your services and locations.",
+      "One hundred questions tracked weekly for six months",
+      "Twenty pages written or rewritten",
+      "One piece of original research to earn mentions",
+      "Competitor comparison every month",
+    ],
+  ],
+  "paid-social-ads": [
+    [
+      "Three new ads for a campaign you already run.",
+      "Three openings for one offer",
+      "Copy and captions for each",
+      "A note on what each one tests",
+    ],
+    [
+      "One campaign, built and tested on Meta or TikTok.",
+      "Tracking and lead form set up",
+      "Eight ads, including two short videos",
+      "A four-week testing plan",
+      "Fatigue alerts, with changes for you to approve",
+    ],
+    [
+      "Ads across channels, tied to real sales.",
+      "Meta, TikTok and one other channel",
+      "Thirty ads made over three months",
+      "Leads matched to sales in your CRM",
+      "Two landing pages and a monthly review",
+    ],
+  ],
+  "social-media-content": [
+    [
+      "Two weeks of posts from photos you already have.",
+      "Six posts with captions",
+      "Sized for two channels",
+      "Your approval before anything goes up",
+    ],
+    [
+      "A posting system your team feeds by text message.",
+      "Voice guide and content themes",
+      "First month of posts drafted",
+      "Text-a-photo drafting set up",
+      "Approval queue and scheduler connected",
+    ],
+    [
+      "Every channel covered, with video and replies.",
+      "Up to five channels",
+      "Three months of drafted posts",
+      "Twelve short videos cut from your footage",
+      "Comment sorting and drafted replies",
+    ],
+  ],
+  "email-marketing": [
+    [
+      "One email, written and ready to send.",
+      "Newsletter or offer, your choice",
+      "Three subject lines to test",
+      "Built in the email tool you use",
+    ],
+    [
+      "The three automatic emails that matter most.",
+      "List cleaned and opt-outs checked",
+      "Welcome, cart or enquiry, and win-back emails",
+      "Domain records fixed so you miss spam folders",
+      "One newsletter template",
+    ],
+    [
+      "Your whole email programme, run with an agent.",
+      "Up to ten automatic sequences",
+      "Groups based on what people bought or asked",
+      "Three months of newsletters drafted",
+      "Store or CRM connected, with sales reported",
+    ],
+  ],
+
+  // Make things
+  "ai-ugc-video-ads": [
+    [
+      "One finished product video.",
+      "One product, up to 15 seconds",
+      "Script from your reviews or product page",
+      "Vertical, with captions, and one round of changes",
+    ],
+    [
+      "Ten videos to test for one product.",
+      "Five openings, two presenters",
+      "Every product shot checked for accuracy",
+      "Cuts for Reels, TikTok and Shorts",
+      "A testing plan so you can read the results",
+    ],
+    [
+      "A three-month supply across your range.",
+      "Sixty videos for up to ten products",
+      "Your own presenters and settings, kept consistent",
+      "New batch each month, based on what sold",
+      "Loaded into your ad accounts as drafts",
+    ],
+  ],
+  "ai-video-production": [
+    ["A script and storyboard for one video.", "Up to 60 seconds", "Eight storyboard frames", "One round of changes"],
+    [
+      "One finished video, up to 90 seconds.",
+      "Script, storyboard and voice-over",
+      "AI scenes mixed with your own footage",
+      "Two rounds of changes",
+      "Wide and vertical versions with captions",
+    ],
+    [
+      "A series, or one major film.",
+      "Up to eight videos in one consistent look",
+      "A half-day of real filming in Brisbane",
+      "Two extra languages, checked by a native speaker",
+      "Files set up for easy updates",
+    ],
+  ],
+  "ai-product-photography": [
+    [
+      "Five products, photographed and written up.",
+      "Two images each from your phone photos",
+      "Title, description and alt text",
+      "Checked against the real thing with you",
+    ],
+    [
+      "Fifty products, loaded as drafts.",
+      "Three images each, in one style",
+      "Titles, descriptions, sizes and tags",
+      "Art direction guide for your store",
+      "Loaded into Shopify, WooCommerce or similar",
+    ],
+    [
+      "Your catalogue, and a system for new stock.",
+      "Up to 400 products",
+      "Photo-to-listing agent your staff can use",
+      "Old listings fixed",
+      "Supplier spreadsheets connected",
+    ],
+  ],
+  "web-design": [
+    [
+      "A review of your site, and the worst problem fixed.",
+      "Speed, phones, forms and search checked",
+      "Fix list in order of lost enquiries",
+      "One small fix made for you",
+    ],
+    [
+      "A new website of up to five pages.",
+      "Designed for your business, not a theme",
+      "Copy drafted from what customers ask",
+      "Search basics, sitemap and redirects",
+      "Editing set up, with a lesson for your team",
+    ],
+    [
+      "A larger site, connected to how you work.",
+      "Up to 25 pages",
+      "Booking, store or CRM connected",
+      "AI chat trained on your own content",
+      "Speed, accessibility and search checks after launch",
+    ],
+  ],
+  "app-development": [
+    [
+      "A clickable sketch of your idea.",
+      "One main screen, on a phone or desktop",
+      "A list of what the first version needs",
+      "An honest view on build or buy",
+    ],
+    [
+      "A small internal tool that does one job.",
+      "Up to three screens",
+      "Staff logins",
+      "One system connected",
+      "Two weeks of fixes after handover",
+    ],
+    [
+      "A first full version for staff or customers.",
+      "Portal, dashboard or approvals queue",
+      "Up to three systems connected",
+      "Logins with different permissions",
+      "Automated tests and a month of fixes",
+    ],
+  ],
+
+  // Answer and sell
+  "ai-voice-receptionist": [
+    [
+      "A working demo that answers as your business.",
+      "A test number you can ring",
+      "Your hours, services and ten common questions",
+      "A summary by text or email after each call",
+    ],
+    [
+      "Your phone answered after hours, or when you’re busy.",
+      "Forwarding from your existing number",
+      "Bookings into one calendar",
+      "Urgent calls passed to a person",
+      "Fifty test calls before it goes live",
+    ],
+    [
+      "Every line covered, across locations and teams.",
+      "Several numbers, locations or departments",
+      "Your job, booking or CRM system connected",
+      "Up to 40 types of call handled",
+      "Call reviews and tuning for three months",
+    ],
+  ],
+  "lead-management": [
+    [
+      "Reply drafts for your five most common enquiries.",
+      "Written from emails you’ve sent before",
+      "Rules for what’s urgent and what isn’t",
+      "Ready to use in your inbox today",
+    ],
+    [
+      "Every web enquiry read, sorted and drafted.",
+      "One inbox or form connected",
+      "Reply drafts waiting for approval",
+      "Two follow-up emails for people who go quiet",
+      "Meeting times offered from your calendar",
+    ],
+    [
+      "One system for every lead, from first contact to sale.",
+      "Forms, email, phone and social connected",
+      "CRM set up or cleaned up",
+      "Follow-up for up to eight types of enquiry",
+      "Reporting on which leads became customers",
+    ],
+  ],
+  "ai-chatbots": [
+    [
+      "A test chatbot trained on your website.",
+      "Up to 20 pages of your content",
+      "A private link to try it",
+      "A list of questions it couldn’t answer",
+    ],
+    [
+      "A live chatbot on your website.",
+      "Trained on your site, policies and prices",
+      "Takes details and passes chats to a person",
+      "Limits on what it can offer",
+      "Tested with 50 awkward questions",
+    ],
+    [
+      "One assistant across every channel.",
+      "Website, WhatsApp, Messenger and Instagram",
+      "Order, booking or account lookups",
+      "Quotes and bookings within your limits",
+      "Three months of reviews and fixes",
+    ],
+  ],
+  "ai-customer-support": [
+    [
+      "A look at 100 of your tickets.",
+      "What people ask, and how often",
+      "Five reply templates from your best answers",
+      "Which topics an agent could safely take",
+    ],
+    [
+      "Drafted replies for your top five topics.",
+      "One helpdesk or inbox connected",
+      "Order or account lookups from one system",
+      "Rules for refunds and upset customers",
+      "Tested on 100 past tickets",
+    ],
+    [
+      "The whole support inbox, sorted and drafted.",
+      "Up to 25 topics",
+      "Store, delivery and helpdesk connected",
+      "Safe topics answered without waiting, if you want",
+      "Weekly pattern report and team training",
+    ],
+  ],
+  "ai-outbound-calls": [
+    [
+      "A test call script you can listen to.",
+      "One type of call, such as confirmations",
+      "A demo that rings your own phone",
+      "A check on whether the rules allow it",
+    ],
+    [
+      "One type of call, running in your business.",
+      "Confirmations, reminders or call-backs",
+      "One calendar or CRM connected",
+      "Opt-outs recorded straight away",
+      "Fifty test calls, then a small first batch",
+    ],
+    [
+      "Several types of call, working together.",
+      "Up to five types of call",
+      "Waitlist filling and live transfers",
+      "CRM and booking system connected",
+      "Do Not Call checks and call records built in",
+    ],
+  ],
+  "ai-sales-outreach": [
+    [
+      "Ten researched prospects, with a message for each.",
+      "Ten companies that match your best customer",
+      "The right person and a reason to write",
+      "Ten drafts for you to send",
+    ],
+    [
+      "A weekly outreach system.",
+      "One hundred researched companies",
+      "Sending address set up properly",
+      "Drafts for first messages and one follow-up",
+      "Consent and unsubscribe checks",
+    ],
+    [
+      "A full prospecting desk for your sales team.",
+      "Five hundred researched companies over three months",
+      "New reasons to write, spotted weekly",
+      "CRM connected, replies sorted",
+      "Training for up to five salespeople",
+    ],
+  ],
+  "database-reactivation": [
+    [
+      "A health check on your old list.",
+      "Up to 500 contacts reviewed",
+      "Who you can contact, and who to leave alone",
+      "One message drafted",
+    ],
+    [
+      "One campaign to people who went quiet.",
+      "Up to 2,000 contacts cleaned and grouped",
+      "Messages for three groups",
+      "First 50 sent, read and adjusted",
+      "Replies sorted with drafted answers",
+    ],
+    [
+      "Your whole database, and a system to keep it warm.",
+      "Up to 20,000 contacts",
+      "Email and SMS, with your sender name registered",
+      "Bookings straight into your calendar",
+      "Automatic check-ins for future quiet customers",
+    ],
+  ],
+  "review-management": [
+    [
+      "Your last ten reviews answered.",
+      "Ten replies drafted for approval",
+      "A review request you can text or email",
+      "Google profile checked for mistakes",
+    ],
+    [
+      "Every customer asked, every review answered.",
+      "Requests sent when a job or order finishes",
+      "New reviews watched on two sites",
+      "Replies drafted, bad ones flagged to you",
+      "Google Business Profile tidied up",
+    ],
+    [
+      "Reviews handled across every location.",
+      "Up to ten locations",
+      "Job, store or booking system connected",
+      "Monthly report on what people praise and complain about",
+      "Escalation steps and team training",
+    ],
+  ],
+
+  // Run the office
+  "invoice-processing": [
+    [
+      "A test on 20 of your own bills.",
+      "Twenty bills read and coded",
+      "Error rate against what your bookkeeper did",
+      "A view on whether it’s worth setting up",
+    ],
+    [
+      "Bills read and drafted in your accounts.",
+      "One inbox connected to Xero, MYOB or QuickBooks",
+      "Coding learned from your history",
+      "Duplicates and changed bank details flagged",
+      "Tested on 100 past bills",
+    ],
+    [
+      "Bills, orders and approvals in one flow.",
+      "Purchase orders and deliveries matched",
+      "Approval steps by amount and team",
+      "Several entities or locations",
+      "Price-rise alerts and staff training",
+    ],
+  ],
+  "workflow-automation": [
+    ["One small automation, working.", "Two tools connected", "One trigger, up to three steps", "A short note on how to change it"],
+    [
+      "One whole process, from start to finish.",
+      "Process mapped with the people who do it",
+      "Up to five tools connected",
+      "One approval step for a person",
+      "Error alerts and handover notes",
+    ],
+    [
+      "The main admin of your business, joined up.",
+      "Up to six connected processes",
+      "CRM set up or cleaned up",
+      "One screen showing what’s running and what’s stuck",
+      "Training, documentation and a month of fixes",
+    ],
+  ],
+  "document-processing": [
+    [
+      "A test on 25 of your documents.",
+      "Five details pulled from each",
+      "Results in a spreadsheet with page links",
+      "Error rate checked by a person",
+    ],
+    [
+      "One type of document, read automatically.",
+      "Up to 25 details from each document",
+      "Missing or odd items flagged",
+      "Results sent to a spreadsheet or one system",
+      "Tested on 100 past documents",
+    ],
+    [
+      "Mixed documents, sorted and checked at volume.",
+      "Up to eight types of document",
+      "Review screen for flagged items",
+      "Two systems connected",
+      "Access, storage and deletion rules set up",
+    ],
+  ],
+  "ai-knowledge-base": [
+    [
+      "A test assistant for ten documents.",
+      "Ten policies, manuals or guides",
+      "Answers with links to the source",
+      "A list of gaps and contradictions",
+    ],
+    [
+      "One team’s knowledge, searchable.",
+      "Up to 150 documents",
+      "Works in Teams, Slack or a web page",
+      "Out-of-date documents marked",
+      "Tested with 50 real questions",
+    ],
+    [
+      "The whole company’s knowledge, with permissions.",
+      "SharePoint, Google Drive or several sources",
+      "Follows who’s allowed to see what",
+      "Updates itself as documents change",
+      "Question log, training and a named owner on your team",
+    ],
+  ],
+  "ai-reporting": [
+    ["One report, explained.", "One spreadsheet or export", "What changed and what might be behind it", "Five numbers worth watching"],
+    [
+      "A weekly report that writes itself.",
+      "Two systems connected",
+      "Up to eight numbers, defined with you",
+      "Totals checked against each other",
+      "Short summary by email every Monday",
+    ],
+    [
+      "One dashboard for the business.",
+      "Up to six systems connected",
+      "Views for owners, managers and teams",
+      "Alerts when something moves",
+      "Ask-a-question feature with links to the records",
+    ],
+  ],
+  "ai-executive-assistant": [
+    [
+      "Your inbox rules, set up in one session.",
+      "One hour together, online",
+      "Sorting rules for your own inbox",
+      "Three reply templates in your voice",
+    ],
+    [
+      "An assistant for one person.",
+      "Inbox sorted, easy replies drafted",
+      "Half-page meeting briefs",
+      "Meeting notes turned into tasks",
+      "Can’t send, delete or pay without you",
+    ],
+    [
+      "Assistants for a leadership team.",
+      "Up to five people",
+      "Shared tasks, follow-ups and meeting packs",
+      "CRM and project tools connected",
+      "Security review and training for assistants",
+    ],
+  ],
+  "ai-recruitment": [
+    [
+      "One job ad and a fair screening checklist.",
+      "Job ad drafted from a short chat",
+      "Must-haves agreed before it goes up",
+      "Three reply templates for applicants",
+    ],
+    [
+      "The admin for one role, handled.",
+      "Applications checked against must-haves",
+      "Interview times offered and booked",
+      "A reply drafted for every applicant",
+      "Fairness check before you use it",
+    ],
+    [
+      "A hiring system for regular recruiting.",
+      "Up to ten types of role",
+      "Job boards and HR system connected",
+      "Onboarding packs prepared",
+      "Privacy policy wording drafted for your lawyer",
+    ],
+  ],
+  "tender-writing": [
+    [
+      "A go or no-go sheet for one tender.",
+      "Every requirement and deadline listed",
+      "What you meet and what you don’t",
+      "One page to decide from",
+    ],
+    [
+      "A first draft of one tender.",
+      "Up to 15 answers drafted from past bids",
+      "Gap list on day one",
+      "Word limits and attachments checked",
+      "Final check against every requirement",
+    ],
+    [
+      "A bid library and drafting system.",
+      "Up to 30 past bids sorted and searchable",
+      "Drafting agent for tenders and proposals",
+      "Three live tenders supported",
+      "Training for your bid team",
+    ],
+  ],
+
+  // Agents and advice
+  "ai-agents": [
+    [
+      "One job mapped, with a small working demo.",
+      "One hour with the person who does it",
+      "Every step written down",
+      "Demo on three real examples",
+    ],
+    [
+      "One agent doing one job.",
+      "Up to three tools connected",
+      "Approval points you choose",
+      "Tested on 50 past examples",
+      "Full log and handover notes",
+    ],
+    [
+      "An agent for a bigger job, or several working together.",
+      "Up to three connected agents",
+      "Your main systems connected",
+      "Approval screen for your team",
+      "Nightly tests and three months of tuning",
+    ],
+  ],
+  "ai-consulting": [
+    [
+      "A one-hour call and a one-page plan.",
+      "Your three most annoying jobs discussed",
+      "Which one to automate first",
+      "Which one to leave alone",
+    ],
+    [
+      "An audit of one team.",
+      "Up to four interviews",
+      "Hours and costs for each job",
+      "Ranked list with prices and risks",
+      "Two-page AI policy for staff",
+    ],
+    [
+      "A plan for the whole business, and help starting it.",
+      "Up to 20 interviews across teams",
+      "Privacy, security and vendor review",
+      "Twelve-month plan with costs",
+      "First automation built, and monthly check-ins for six months",
+    ],
+  ],
+  "ai-training": [
+    [
+      "A one-hour online session for up to ten people.",
+      "Two exercises on everyday work",
+      "What’s safe to paste in, and what isn’t",
+      "A one-page guide to keep",
+    ],
+    [
+      "A half-day workshop on your team’s own tasks.",
+      "Up to 15 people, in Brisbane or online",
+      "Exercises built from your real work",
+      "A shared library of prompts",
+      "Follow-up session a month later",
+    ],
+    [
+      "Training for the whole company, by role.",
+      "Up to 100 people across eight sessions",
+      "Separate sessions for each type of role",
+      "Two in-house champions trained",
+      "AI policy and a check after three months",
+    ],
+  ],
+  "managed-ai": [
+    [
+      "A health check on one agent or automation.",
+      "What it does, what it costs and what’s broken",
+      "Twenty test questions run",
+      "Fix list in order",
+    ],
+    [
+      "Proper testing for one agent.",
+      "Test set of 100 real cases",
+      "Nightly checks with alerts",
+      "Cost tracking",
+      "Two AI models compared on your work",
+    ],
+    [
+      "Everything you run, watched in one place.",
+      "Up to ten agents or automations",
+      "Alerts, off switches and backup steps",
+      "Models compared every quarter for a year",
+      "Monthly one-page report for a year",
+    ],
+  ],
+  "competitor-research": [
+    [
+      "A one-off look at three competitors.",
+      "Prices, offers and recent reviews",
+      "What they do better, and worse",
+      "A link for every claim",
+    ],
+    [
+      "A weekly watch on up to eight competitors.",
+      "Prices, offers, ads and reviews checked",
+      "One page a week, changes only",
+      "Set up in email, Slack or Teams",
+      "Three months of reports",
+    ],
+    [
+      "A full market study, and a year of watching.",
+      "Up to 25 competitors",
+      "Customer survey or interviews",
+      "Pricing and positioning recommendations",
+      "Weekly reports for 12 months",
+    ],
+  ],
+};

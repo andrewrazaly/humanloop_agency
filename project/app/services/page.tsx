@@ -5,7 +5,7 @@ import { services } from "@/lib/services";
 export const metadata: Metadata = {
   title: "AI agency services",
   description:
-    "Every AI service we offer, from UGC video ads and web design to voice receptionists, invoice collection and custom agents. A person signs off the work.",
+    "Every AI service we offer, from UGC video ads and web design to voice receptionists, workflow automation and custom agents. From $249.",
   alternates: { canonical: "/services" },
 };
 

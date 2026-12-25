@@ -4,7 +4,7 @@ export const groups: { id: GroupId; name: string; intro: string }[] = [
   { id: "found", name: "Get found", intro: "Search, ads and social, so people who need you can find you." },
   { id: "make", name: "Make things", intro: "Video, photos, websites and apps." },
   { id: "sell", name: "Answer and sell", intro: "Calls, chats and enquiries, from first contact to booked." },
-  { id: "office", name: "Run the office", intro: "Invoices, documents, reports and the admin between them." },
+  { id: "office", name: "Run the office", intro: "Bills, documents, reports and the admin between them." },
   { id: "advise", name: "Agents and advice", intro: "Working out what to automate, building it and keeping it working." },
 ];
 
@@ -36,8 +36,6 @@ export type Service = {
   /** Australian rules that affect the job, with the source. */
   rules?: { title: string; points: string[]; sources: { label: string; href: string }[] };
   related: string[];
-  /** True when the monthly plans on /pricing cover it. Everything else is quoted. */
-  inPlans?: boolean;
   metaTitle: string;
   metaDescription: string;
   /** Date the words on the page last changed. Used in the sitemap, so keep it true. */

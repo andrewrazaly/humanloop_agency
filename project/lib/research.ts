@@ -71,12 +71,6 @@ export const studies: Study[] = [
 /** Change the status here when a test starts or finishes. Never list a result that isn't published. */
 export const ourTests: { title: string; question: string; measure: string; status: "Planned" | "Running" | "Finished" }[] = [
   {
-    title: "The invoice test",
-    question: "Which model gets the most overdue invoices paid, without upsetting anyone?",
-    measure: "Dollars collected, less AI cost and staff time. Complaints count against it.",
-    status: "Planned",
-  },
-  {
     title: "The phone test",
     question: "Which one turns the most calls into booked jobs?",
     measure: "Bookings that go ahead, per 100 calls. Wrong promises count against it.",

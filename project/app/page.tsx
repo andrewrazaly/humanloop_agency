@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { CostSum } from "@/components/site/cost-sum";
 import { FirstScreen } from "@/components/site/first-screen";
 import { Loop } from "@/components/site/loop";
-import { PricingTable } from "@/components/site/pricing-table";
+import { LevelTable } from "@/components/site/packages";
 import { RunDemo } from "@/components/site/run-demo";
 import { ContactSection, Faq, ServiceLedger } from "@/components/site/sections";
 import { industries } from "@/lib/industries";
@@ -35,7 +35,7 @@ export default function Home() {
           </p>
         </div>
         <ServiceLedger
-          slugs={["ai-voice-receptionist", "ai-ugc-video-ads", "invoice-collection", "web-design", "ai-search-ads", "ai-agents"]}
+          slugs={["ai-voice-receptionist", "ai-ugc-video-ads", "workflow-automation", "web-design", "ai-search-ads", "ai-agents"]}
         />
         <Link href="/services" className="group mt-9 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold">
           <span className="link">See all {services.length} services</span>
@@ -111,8 +111,13 @@ export default function Home() {
 
       <section id="pricing" className="wrap scroll-mt-16 pt-24 lg:pt-32">
         <h2 className="title-2">Pricing you can read.</h2>
-        <p className="lede mb-9 mt-5 max-w-xl text-white/75">Three plans, in Australian dollars. Bigger builds are quoted up front.</p>
-        <PricingTable />
+        <p className="lede mb-9 mt-5 max-w-xl text-white/75">
+          Every service comes in three sizes. You pay once, in Australian dollars, and you know what you’re getting before we start.
+        </p>
+        <LevelTable />
+        <Link href="/pricing" className="link mt-9 inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
+          What each service gets at each price
+        </Link>
       </section>
 
       <Faq />

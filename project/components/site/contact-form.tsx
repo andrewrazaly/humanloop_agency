@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { plans } from "@/lib/pricing";
+import { levels } from "@/lib/services/levels";
 import { site } from "@/lib/site";
 import { PenTick } from "./pen";
 
@@ -22,11 +23,16 @@ export function ContactForm({ services, idPrefix = "contact" }: { services: Opti
     const q = new URLSearchParams(window.location.search);
     const service = services.find((s) => s.slug === q.get("service"));
     const plan = plans.find((p) => p.id === q.get("plan"));
-    if (!service && !plan) return;
+    const level = levels.find((l) => l.id === q.get("level"));
+    if (!service && !plan && !level) return;
     setForm((f) => ({
       ...f,
       service: service?.label ?? f.service,
-      message: plan ? `I'm interested in the ${plan.name} plan.\n\n` : f.message,
+      message: plan
+        ? `I'm interested in the ${plan.name} plan.\n\n`
+        : level
+          ? `I'm interested in "${level.name}" ($${level.price.toLocaleString("en-AU")}).\n\n`
+          : f.message,
     }));
   }, [services]);
 

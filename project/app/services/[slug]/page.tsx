@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { RunSheet } from "@/components/site/run-sheet";
+import { PackageTable } from "@/components/site/packages";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
-import { getService, pickServices, services } from "@/lib/services";
+import { getPackages, getService, pickServices, services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
+  const packages = getPackages(s.slug);
   const related = pickServices(s.related);
 
   return (
@@ -40,15 +42,9 @@ export default async function ServicePage({ params }: Props) {
             <Link href={`/contact?service=${s.slug}`} className="btn-sage">
               Book a call
             </Link>
-            {s.inPlans ? (
-              <Link href="/pricing" className="btn-line">
-                See pricing
-              </Link>
-            ) : (
-              <a href="#example" className="btn-line">
-                See an example
-              </a>
-            )}
+            <a href="#pricing" className="btn-line">
+              From $249
+            </a>
           </>
         }
       >
@@ -83,7 +79,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="on-light bg-paper text-black">
         <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
-            <h2 className="title-2">What&rsquo;s included</h2>
+            <h2 className="title-2">How we do it</h2>
             <p className="mt-6 max-w-sm text-[1.0625rem] leading-relaxed text-black/75">
               <span className="font-semibold text-black">Works with: </span>
               {s.worksWith}
@@ -110,6 +106,11 @@ export default async function ServicePage({ params }: Props) {
           </Link>
         </div>
         <RunSheet example={s.run} className="lg:col-span-8" />
+      </section>
+
+      <section id="pricing" className="wrap scroll-mt-20 pb-20 lg:pb-28">
+        <h2 className="title-2 mb-10 max-w-[18ch] lg:mb-12">Three ways to start</h2>
+        <PackageTable slug={s.slug} packages={packages} />
       </section>
 
       {s.rules && (
@@ -172,6 +173,7 @@ export default async function ServicePage({ params }: Props) {
             description: s.metaDescription,
             url: `${site.url}/services/${s.slug}`,
             areaServed: "AU",
+            offers: packages.map((p) => ({ "@type": "Offer", name: p.name, description: p.summary, price: p.price, priceCurrency: "AUD" })),
             provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
           }),
         }}

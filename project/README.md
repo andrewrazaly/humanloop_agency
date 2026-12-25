@@ -17,7 +17,9 @@ npm run build
 | Services | `lib/services/`, one file per group. `index.ts` sets the order |
 | Research page results and our own tests | `lib/research.ts` |
 | Industries | `lib/industries.ts` |
-| Prices | `lib/pricing.ts` |
+| The $249, $1,999 and $10,000 prices | `lib/services/levels.ts` |
+| What each service gets at each price | `lib/services/packages.ts` |
+| Monthly plans | `lib/pricing.ts` |
 | Worked examples and the homepage demo | `lib/examples.ts` |
 | Common questions | `lib/faqs.ts` |
 | Articles | `lib/posts.ts` |
@@ -26,7 +28,8 @@ npm run build
 | Look and tone | `BRAND.md` |
 
 A service, industry or article added to its file gets its own page and sitemap entry. A new service also
-goes in the order list in `lib/services/index.ts`, which puts it in the menu. A new industry needs a line in
+goes in the order list in `lib/services/index.ts`, which puts it in the menu, and needs its three packages in
+`lib/services/packages.ts`. A new industry needs a line in
 `lib/site.ts`.
 
 ## Google

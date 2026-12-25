@@ -4,7 +4,7 @@ export const process = [
     short: "We sit with the person who does the job and write down every step, odd ones included.",
     long: "We sit with the person who does the job today and write down every step, including the ones that only happen on the last Friday of the month. Then we mark which steps an agent could do, which need a person, and which could just stop.",
     you: "An hour or so with whoever does the job now",
-    get: "A written map of the job and a fixed quote",
+    get: "A written map of the job and a fixed price",
   },
   {
     title: "Build",

@@ -17,7 +17,7 @@ const company = [
 const popular = [
   { title: "AI voice receptionist", href: "/services/ai-voice-receptionist" },
   { title: "UGC video ads", href: "/services/ai-ugc-video-ads" },
-  { title: "Invoice collection", href: "/services/invoice-collection" },
+  { title: "Workflow automation", href: "/services/workflow-automation" },
   { title: "Web design", href: "/services/web-design" },
   { title: "AI search visibility", href: "/services/ai-search-visibility" },
   { title: "AI chatbots", href: "/services/ai-chatbots" },

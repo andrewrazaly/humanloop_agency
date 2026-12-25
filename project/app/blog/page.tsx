@@ -5,7 +5,7 @@ import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Articles on AI for business",
-  description: "What AI receptionists cost, what the rules say about chasing invoices and AI people in ads, and where a person should sign off.",
+  description: "What AI receptionists cost, what the rules say about AI people in ads, and where a person should sign off.",
   alternates: { canonical: "/blog" },
 };
 

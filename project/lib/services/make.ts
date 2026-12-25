@@ -228,7 +228,7 @@ export const make: Service[] = [
     faqs: [
       {
         q: "How much does a website cost?",
-        a: "It depends on the number of different page designs and what it has to connect to. We quote a fixed price once we’ve agreed the page list, so you know before you start.",
+        a: "A new site of up to five pages is $1,999. A larger one, up to 25 pages and connected to your booking, store or CRM system, is $10,000. If you only need the current one fixed, start with the $249 review.",
       },
       {
         q: "Will I lose my Google rankings?",
@@ -239,8 +239,7 @@ export const make: Service[] = [
     ],
     related: ["app-development", "ai-search-visibility", "content-generation"],
     metaTitle: "Web design in Brisbane, built to get enquiries",
-    metaDescription:
-      "Websites and landing pages for Australian businesses. Fast, easy to find on Google and yours to keep. Fixed quote before we start.",
+    metaDescription: "Websites and landing pages for Australian businesses. Fast, easy to find on Google and yours to keep. From $249.",
     updated: "2026-12-25",
   },
 ];

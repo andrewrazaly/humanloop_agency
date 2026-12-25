@@ -1,8 +1,10 @@
 import { advise } from "./advise";
 import { core } from "./core";
 import { found } from "./found";
+import { levels } from "./levels";
 import { make } from "./make";
 import { office } from "./office";
+import { packages } from "./packages";
 import { sell } from "./sell";
 import { groups, type GroupId, type Service } from "./types";
 
@@ -24,7 +26,6 @@ const order: Record<GroupId, string[]> = {
     "review-management",
   ],
   office: [
-    "invoice-collection",
     "invoice-processing",
     "workflow-automation",
     "document-processing",
@@ -51,9 +52,16 @@ export const serviceGroups = groups.map((g) => ({ ...g, services: order[g.id].ma
 export const services: Service[] = serviceGroups.flatMap((g) => g.services);
 export const pickServices = (slugs: string[]) => slugs.map(mustGet);
 
+/** The three one-off packages for a service, with prices. */
+export const getPackages = (slug: string) =>
+  levels.map((l, i) => {
+    const [summary, ...items] = packages[slug][i];
+    return { ...l, summary, items };
+  });
+
 // Catch a service that was written but never given a place, or a link to nothing.
 if (services.length !== all.length) throw new Error("A service is missing from the order list");
 for (const s of services) {
-  mustGet(s.slug);
+  if (!packages[s.slug]) throw new Error(`No packages for ${s.slug}`);
   s.related.forEach(mustGet);
 }

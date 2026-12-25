@@ -41,7 +41,7 @@ export const sell: Service[] = [
     faqs: [
       {
         q: "How much does an AI receptionist cost in Australia?",
-        a: "In late 2026, published prices run from about $50 to $500 a month for ready-made services, and some charge $500 to $2,500 to set up. Ours is quoted once we know your call volume and what it has to connect to.",
+        a: "In late 2026, published prices run from about $50 to $500 a month for ready-made services, and some charge $500 to $2,500 to set up. Our set-up is $249 for a demo, $1,999 for one line and $10,000 for several. Call charges are extra, paid to the phone provider.",
       },
       {
         q: "Does it sound like a robot?",
@@ -127,7 +127,7 @@ export const sell: Service[] = [
       title: "AI voices and telemarketing",
       points: [
         "The ACMA treats commercial calls that use pre-recorded or AI voices as telemarketing calls.",
-        "Calls a customer asked for, and calls about appointments, payments, faults or recalls, generally aren’t.",
+        "Calls a customer asked for, and calls about appointments, faults or recalls, generally aren’t.",
         "The current telemarketing standard is being remade before it expires on 1 April 2027, so the details may change.",
       ],
       sources: [
@@ -137,7 +137,7 @@ export const sell: Service[] = [
         },
       ],
     },
-    related: ["ai-voice-receptionist", "database-reactivation", "invoice-collection"],
+    related: ["ai-voice-receptionist", "database-reactivation", "lead-management"],
     metaTitle: "AI outbound calls: confirmations and call-backs",
     metaDescription:
       "An AI agent that rings new enquiries back in minutes, confirms bookings and fills gaps. Built around Australian calling rules, with your approval.",

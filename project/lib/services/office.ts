@@ -2,82 +2,6 @@ import { run, type Service } from "./types";
 
 export const office: Service[] = [
   {
-    slug: "invoice-collection",
-    group: "office",
-    name: "Invoice collection",
-    note: "Overdue invoices chased, politely",
-    formLabel: "Invoice collection",
-    headline: "Get paid without being the bad guy.",
-    intro:
-      "Chasing money is awkward, so it gets left until it’s urgent. An agent watches your unpaid invoices, sends the right nudge at the right time, reads the replies and tells you who needs a call. It never threatens and never forgets.",
-    agent: "Watches due dates, sends reminders, reads replies and records promises to pay.",
-    you: "Payment plans, disputes, and anything firmer than a reminder.",
-    agentJobs: [
-      "Sends a friendly reminder before the due date, then after it",
-      "Changes the tone for a regular who’s a day late and a stranger who’s 60",
-      "Reads replies: paid, promised, disputed or lost the invoice",
-      "Gives you a short list each Monday of who to ring, and why",
-    ],
-    yourJobs: ["Approve the wording and timing", "Decide on payment plans", "Make the hard calls"],
-    included: [
-      { title: "Rules by customer", body: "Your biggest client doesn’t get the same email as a first-timer who’s vanished." },
-      { title: "Pay-now links", body: "Every reminder has the invoice and a way to pay it on the spot." },
-      { title: "Disputes stop the clock", body: "The moment someone questions an invoice, reminders stop and a person takes over." },
-      {
-        title: "Phone reminders, if you want them",
-        body: "A polite AI call for invoices that emails haven’t shifted, within the contact limits below.",
-      },
-    ],
-    worksWith: "Xero, MYOB, QuickBooks, Stripe, GoCardless, Gmail and Outlook.",
-    run: run("Monday’s overdue list", "Fourteen late invoices. Three need a person.", [
-      "07:00 Checks Xero: 14 invoices overdue, $18,420 in all",
-      "07:02 Drafts 11 reminders in three different tones",
-      "07:03 One customer replied “wrong amount”. Stops their reminders",
-      "*08:15 Bookkeeper approves ten and holds one: she’s seeing him today",
-      "08:16 Sends ten with pay-now links",
-      "13:40 Four paid. Records two promises to pay on Friday",
-    ]),
-    faqs: [
-      {
-        q: "Doesn’t Xero already send reminders?",
-        a: "It does, and if that’s enough, use it. Xero’s reminders go out on a timer. This reads the replies, changes tone, records promises, spots disputes and tells you who to call.",
-      },
-      {
-        q: "Are you a debt collection agency?",
-        a: "No. The reminders come from your business, about your own invoices. If something needs a collector or a lawyer, we hand you the full history to give them.",
-      },
-      {
-        q: "Can AI call people about money they owe?",
-        a: "Yes, with care. The same limits apply as if you rang them yourself, and some people who owe money are in real trouble. The agent listens for that and passes them to a person.",
-      },
-      {
-        q: "Will it upset good customers?",
-        a: "It’s politer than most of us are at 60 days overdue. You approve the wording, and you can leave anyone off the list.",
-      },
-    ],
-    rules: {
-      title: "How often you can chase",
-      points: [
-        "The ACCC and ASIC guideline covers businesses collecting their own debts, not only collectors.",
-        "Phone contact: 7:30am to 9pm on weekdays, 9am to 9pm on weekends, never on national public holidays.",
-        "No more than three contacts a week or ten a month, and only when there’s a reason.",
-        "It’s guidance and not law in itself, but it’s how the regulators read the law.",
-      ],
-      sources: [
-        {
-          label: "ASIC RG 96: debt collection guideline",
-          href: "https://download.asic.gov.au/media/hw4nf11g/rg96-published-13-april-2021.pdf",
-        },
-        { label: "Moneysmart: dealing with debt collectors", href: "https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors" },
-      ],
-    },
-    related: ["invoice-processing", "ai-outbound-calls", "workflow-automation"],
-    metaTitle: "AI invoice collection for Xero and MYOB",
-    metaDescription:
-      "An AI agent chases overdue invoices politely, reads the replies and records promises to pay. You handle disputes and payment plans. Works with Xero.",
-    updated: "2026-12-25",
-  },
-  {
     slug: "invoice-processing",
     group: "office",
     name: "Bills and receipts",
@@ -124,7 +48,7 @@ export const office: Service[] = [
       },
       { q: "Does it pay the bills?", a: "No. It prepares them. A person approves every payment in your bank or accounting system." },
     ],
-    related: ["invoice-collection", "document-processing", "ai-reporting"],
+    related: ["workflow-automation", "document-processing", "ai-reporting"],
     metaTitle: "AI bill and receipt processing for Xero",
     metaDescription:
       "An AI agent collects bills, reads and codes them, matches purchase orders and blocks changed bank details. Your bookkeeper approves.",
@@ -132,7 +56,6 @@ export const office: Service[] = [
   },
   {
     slug: "workflow-automation",
-    inPlans: true,
     group: "office",
     name: "Workflow and CRM automation",
     note: "Your tools, finally talking to each other",
@@ -175,7 +98,7 @@ export const office: Service[] = [
       },
       {
         q: "How long does one workflow take?",
-        a: "A small one is usually days, not months. We’ll give you a date and a price after mapping it.",
+        a: "A small one is usually days, not months. You’ll have a date in writing before we start.",
       },
     ],
     related: ["document-processing", "ai-agents", "managed-ai"],
@@ -464,7 +387,7 @@ export const office: Service[] = [
     headline: "Start the day with a short list.",
     intro:
       "For owners who are also the bottleneck. An agent sorts the inbox, drafts the easy replies, prepares you for each meeting and turns what was said into tasks. You begin with ten things that need you, not two hundred that don’t.",
-    agent: "Sorts mail, drafts replies, prepares briefs, writes up meetings and chases tasks.",
+    agent: "Sorts mail, drafts replies, prepares briefs, writes up meetings and follows up tasks.",
     you: "What gets sent, and what you say yes to.",
     agentJobs: [
       "Sorts overnight email into “needs you”, “drafted” and “for later”",

@@ -176,63 +176,6 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: "ai-invoice-reminders-australia-rules",
-    title: "Chasing late invoices with AI: what’s allowed in Australia",
-    summary: "The regulators’ guideline covers your own invoices too. Here are the hours, the limits and where a person should take over.",
-    updated: "2026-12-25",
-    service: { label: "Our invoice collection service", href: "/services/invoice-collection" },
-    blocks: [
-      {
-        p: "You can use AI to chase your own unpaid invoices. The same limits apply as if you did it yourself. The ACCC and ASIC publish a debt collection guideline, and it covers a business collecting its own debts, not only debt collectors.",
-      },
-      {
-        p: "It’s guidance and doesn’t have the force of law. But it explains how the two regulators read the laws they enforce, so it’s a sensible line to stay behind.",
-      },
-      { h: "When you can call" },
-      { list: ["Monday to Friday: 7:30am to 9pm", "Weekends: 9am to 9pm", "National public holidays: don’t"] },
-      { p: "Go by the customer’s time, not yours. In summer, Perth is three hours behind Sydney." },
-      { h: "How often" },
-      {
-        p: "No more than three times a week or ten times a month, and only when there’s a reason to. That’s a ceiling and not a target. Three reminders a week about a $90 invoice isn’t reasonable just because it fits under the limit.",
-      },
-      {
-        p: "This is where automatic reminders get people into trouble. If your accounting software, your email tool and an AI caller are all chasing the same person, the contacts add up. Something has to keep one count.",
-      },
-      { h: "When the AI should stop" },
-      {
-        list: [
-          "They say the invoice is wrong. Stop the reminders until a person has looked at it.",
-          "They say they can’t pay. A person should talk about a plan.",
-          "They mention illness, a death, family violence or being unable to cope. A person, straight away and gently.",
-          "They ask you to contact someone else, such as an accountant or a financial counsellor.",
-        ],
-      },
-      { h: "What it should never say" },
-      {
-        p: "Nothing false. That includes threats you don’t mean, made-up fees, or suggesting that court action has started when it hasn’t. Keep a written list of phrases it isn’t allowed to use, and check the log.",
-      },
-      { h: "A sequence that works for most" },
-      {
-        list: [
-          "Three days before it’s due: a friendly note with the invoice attached",
-          "One day after: “Just in case this slipped through”, with a way to pay",
-          "Seven days after: a short, plain reminder",
-          "Fourteen days after: a person rings",
-          "Thirty days after: a person decides what happens next",
-        ],
-      },
-      { p: "This is general information, not legal advice. If you’re thinking of going further than a reminder, talk to a lawyer first." },
-    ],
-    sources: [
-      {
-        label: "ASIC RG 96: debt collection guideline for collectors and creditors",
-        href: "https://download.asic.gov.au/media/hw4nf11g/rg96-published-13-april-2021.pdf",
-      },
-      { label: "Moneysmart: dealing with debt collectors", href: "https://moneysmart.gov.au/managing-debt/dealing-with-debt-collectors" },
-      { label: "ACCC: debt collection rules", href: "https://www.accc.gov.au/business/debt/debt-collection-rules" },
-    ],
-  },
-  {
     slug: "ai-ugc-ads-australia-rules",
     title: "Can you use AI people in your ads?",
     summary: "Yes, until one of them pretends to be a customer. How to use AI presenters without making a fake testimonial.",

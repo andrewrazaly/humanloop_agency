@@ -9,7 +9,7 @@ export const site = {
   abn: "59 323 806 467",
   abnHref: "https://abr.business.gov.au/ABN/View?abn=59323806467",
   description:
-    "Brisbane AI and automation agency. AI video, websites, voice receptionists, invoice collection, ads and custom agents. Your team signs off the work.",
+    "Brisbane AI and automation agency. AI video, websites, voice receptionists, ads and custom agents. Your team signs off the work.",
 };
 
 export type NavItem = { title: string; href: string; note: string };
