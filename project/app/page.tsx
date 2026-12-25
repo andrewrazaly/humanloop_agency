@@ -5,8 +5,9 @@ import { PriceSlide } from "@/components/home/price-slide";
 import { RunDemo } from "@/components/home/run-demo";
 import { AdminSlide, AdsSlide, ModelsSlide, PhoneSlide, SplitSlide, VideoSlide } from "@/components/home/slides";
 import { SumSlide } from "@/components/home/year-sum";
+import { Faq } from "@/components/site/faq";
 import { FirstScreen } from "@/components/site/first-screen";
-import { ContactSection, Faq } from "@/components/site/sections";
+import { ContactSection } from "@/components/site/sections";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 

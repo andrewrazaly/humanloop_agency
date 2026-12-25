@@ -62,7 +62,7 @@ export function CalendarPicture({ decision }: Props) {
                 <span
                   key={s.at}
                   className={cn(
-                    "absolute inset-x-0 z-[1] flex items-center justify-center rounded-md border-2 text-sm font-semibold sm:text-lg lg:rounded-lg lg:text-xl",
+                    "absolute inset-x-0 z-[1] flex items-center justify-center rounded border text-[0.6875rem] font-semibold leading-none sm:rounded-md sm:border-2 sm:text-lg lg:rounded-lg lg:text-xl",
                     ease,
                     decision === "waiting" && "border-dashed border-white bg-ink text-white",
                     decision === "approved" && "scale-x-110 border-white bg-white text-black",

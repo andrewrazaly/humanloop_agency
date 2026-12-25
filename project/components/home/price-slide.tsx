@@ -47,8 +47,8 @@ export function PriceSlide() {
   const kind = kinds[index];
 
   return (
-    <div className="flex h-full flex-col gap-5 lg:gap-7">
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+    <div className="flex h-full flex-col gap-1.5 sm:gap-5 lg:gap-[clamp(0.75rem,3svh,1.75rem)]">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-1 sm:gap-y-3">
         <h2 className="title-2">Three prices. Pay once.</h2>
         <div role="group" aria-label="Show what each price gets for" className="flex flex-wrap gap-x-6">
           {kinds.map((k, i) => (
@@ -75,19 +75,24 @@ export function PriceSlide() {
             <div
               key={l.id}
               className={cn(
-                "flex items-start justify-between gap-4 border-t border-white/20 py-5 lg:flex-col lg:border-t-0 lg:px-8 lg:pb-0 lg:pt-6",
+                "flex items-start justify-between gap-4 border-t border-white/20 py-2.5 sm:py-5 lg:flex-col lg:border-t-0 lg:px-8 lg:pb-0 lg:pt-6",
                 i === 0 && "lg:pl-0",
                 i > 0 && "lg:border-l",
                 i === 2 && "lg:pr-0",
               )}
             >
               <div>
-                <h3 className="font-semibold lg:text-lg">{l.name}</h3>
-                <p className="mt-1 font-display text-[2rem] font-semibold tabular-nums leading-none tracking-[-0.04em] lg:text-6xl">
+                <h3 className="font-semibold leading-snug lg:text-lg">
+                  {l.name}
+                  <span className="font-normal text-white/80 sm:hidden">
+                    , {count === 400 ? "up to 400" : count} {kind.unit[count === 1 ? 0 : 1]}
+                  </span>
+                </h3>
+                <p className="mt-0.5 font-display text-[1.75rem] sm:mt-1 sm:text-[2rem] font-semibold tabular-nums leading-none tracking-[-0.04em] lg:text-6xl">
                   ${l.price.toLocaleString("en-AU")}
                 </p>
-                <p className="mt-1.5 text-sm text-white/70 lg:text-base">once, including GST</p>
-                <p className="mt-2 font-semibold lg:mt-3 lg:text-xl">
+                <p className="mt-1 text-sm text-white/70 sm:mt-1.5 lg:text-base">once, including GST</p>
+                <p className="mt-2 hidden font-semibold sm:block lg:mt-3 lg:text-xl">
                   {count === 400 ? "Up to 400" : count} {kind.unit[count === 1 ? 0 : 1]}
                 </p>
               </div>
@@ -116,13 +121,15 @@ export function PriceSlide() {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1 border-t border-white/20 pt-4">
-        <p className="max-w-2xl text-sm leading-relaxed text-white/65">{notIncluded}</p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/pricing" className="link inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
-            Prices for every service
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1 border-t border-white/20 pt-2.5 sm:pt-4">
+        <p className="max-w-2xl text-[0.8125rem] leading-snug text-white/65 sm:text-sm sm:leading-relaxed">{notIncluded}</p>
+        <div className="flex items-center gap-x-6 max-sm:w-full max-sm:justify-between">
+          <Link href="/pricing" className="link inline-flex min-h-[2.75rem] items-center font-semibold sm:text-lg">
+            <span>
+              All prices<span className="max-sm:hidden">, for every service</span>
+            </span>
           </Link>
-          <Link href="/contact" className="btn-sage">
+          <Link href="/contact" className="btn-sage whitespace-nowrap">
             Book a call
           </Link>
         </div>

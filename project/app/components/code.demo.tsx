@@ -1,23 +1,12 @@
 "use client";
 
 /**
- * The homepage hero, exactly as it runs on www.humanloop.com.au.
- * Recovered from the live build. Please leave the markup and timings alone:
- * everything new on the site sits below it.
+ * The homepage hero's animation: the typed line, the beam and the sparkles.
+ * Recovered from the original live build. Please leave the beam, the sparkles
+ * and the timings alone. The buttons are in components/site/first-screen.tsx.
  */
 import React from "react";
 import { SparklesCore } from "@/components/ui/sparkles";
-import { NavBar } from "@/components/ui/tubelight-navbar";
-import { BookOpen, Brain, ChartColumn, Lightbulb, Mail } from "lucide-react";
-
-// Same labels as before. The links used to point at sections that did not exist.
-const heroNav = [
-  { name: "Solutions", url: "/services", icon: Brain },
-  { name: "Research", url: "/blog/project-buffet-ai-agents-autonomous-trading", icon: ChartColumn },
-  { name: "Insights", url: "/blog", icon: Lightbulb },
-  { name: "Company", url: "/about", icon: BookOpen },
-  { name: "Contact", url: "/contact", icon: Mail },
-];
 
 function Typewriter({ text }: { text: string }) {
   const [shown, setShown] = React.useState("");
@@ -47,16 +36,28 @@ function Typewriter({ text }: { text: string }) {
   );
 }
 
-export function SparklesPreview() {
+export function SparklesPreview({ title }: { title: string[] }) {
+  const typed = "Great AI agents are better managed together.";
   return (
-    <div className="h-[40rem] relative w-full bg-black flex flex-col items-center justify-center overflow-hidden rounded-md">
-      <h1 className="md:text-5xl text-4xl lg:text-6xl font-bold text-center text-white relative z-20 max-w-4xl mx-auto leading-tight">
-        Human in the loop Productivity
-      </h1>
-      <h1 className="md:text-3xl text-2xl lg:text-3xl font-bold text-center text-white relative z-20 mt-4">
-        <Typewriter text="Great AI agents are better managed together." />
-      </h1>
-      <div className="w-[40rem] h-40 relative">
+    <>
+      <div className="relative z-20 flex h-[52%] w-full flex-col items-center justify-end px-4 pb-5 text-center text-white sm:h-[54%] sm:pb-7">
+        <h1 className="hero-title">
+          {title.map((line) => (
+            <span key={line} className="block [text-wrap:balance]">
+              {line}{" "}
+            </span>
+          ))}
+        </h1>
+        {/* The full line holds its space, so nothing below moves while it's being typed. */}
+        <p className="mt-5 grid text-xl font-semibold sm:text-3xl lg:mt-7">
+          <span className="invisible col-start-1 row-start-1 px-2">{typed}</span>
+          <span className="sr-only">{typed}</span>
+          <span aria-hidden className="col-start-1 row-start-1 px-2">
+            <Typewriter text={typed} />
+          </span>
+        </p>
+      </div>
+      <div className="w-[40rem] h-40 shrink-0 relative">
         {/* Gradients */}
         <div className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-blue-500 to-transparent h-[2px] w-3/4 blur-sm" />
         <div className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-blue-500 to-transparent h-px w-3/4" />
@@ -96,8 +97,6 @@ export function SparklesPreview() {
         {/* Radial Gradient to prevent sharp edges */}
         <div className="absolute inset-0 w-full h-full bg-black [mask-image:radial-gradient(350px_200px_at_top,transparent_20%,white)]" />
       </div>
-
-      <NavBar items={heroNav} />
-    </div>
+    </>
   );
 }

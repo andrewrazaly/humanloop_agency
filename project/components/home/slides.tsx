@@ -13,7 +13,7 @@ function Aside({ children, href, link, className }: AsideProps) {
     <div className={className}>
       {children && <p className="lede max-w-md opacity-80">{children}</p>}
       {href && (
-        <Link href={href} className="group mt-2 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-semibold">
+        <Link href={href} className="group inline-flex min-h-[2.75rem] items-center gap-2 font-semibold sm:mt-2 sm:text-lg">
           <span className="link">{link}</span>
           <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
         </Link>
@@ -26,7 +26,7 @@ function Say({ title, className, ...rest }: AsideProps & { title: string }) {
   return (
     <div className={className}>
       <h2 className="title-2">{title}</h2>
-      <Aside {...rest} className={rest.children ? "mt-4" : undefined} />
+      <Aside {...rest} className={rest.children ? "mt-2.5 sm:mt-4" : undefined} />
     </div>
   );
 }
@@ -51,15 +51,15 @@ const wave = Array.from({ length: 120 }, (_, i) => {
 
 export function PhoneSlide() {
   return (
-    <div className="flex h-full flex-col justify-between gap-8">
-      <div className="grid items-end gap-x-14 gap-y-3 lg:grid-cols-12">
+    <div className="flex h-full flex-col justify-between gap-3 sm:gap-8">
+      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
         <h2 className="title-2 lg:col-span-7">9:40pm. Burst pipe. Someone picks up.</h2>
         <Aside href="/services/ai-voice-receptionist" link="AI voice receptionist" className="lg:col-span-5">
           An example call. The agent gets the water off, then gets a person moving.
         </Aside>
       </div>
       <div>
-        <div aria-hidden className="flex h-20 items-center sm:h-44 gap-[2px] sm:gap-1 lg:h-[clamp(5.5rem,calc(62svh-19.5rem),17rem)]">
+        <div aria-hidden className="flex h-10 items-center sm:h-44 gap-[2px] sm:gap-1 lg:h-[clamp(5.5rem,calc(62svh-19.5rem),17rem)]">
           {wave.map((h, i) => (
             <span
               key={i}
@@ -68,23 +68,23 @@ export function PhoneSlide() {
             />
           ))}
         </div>
-        <ol className="mt-5 grid gap-x-3 gap-y-3 lg:grid-cols-5">
+        <ol className="mt-3 grid gap-x-3 gap-y-1.5 sm:mt-5 sm:gap-y-3 lg:grid-cols-5">
           {call.map((c, i) => (
             <li
               key={c.time}
               className="rise grid grid-cols-[3.25rem_1fr] items-start lg:block"
               style={{ "--d": `${200 + i * 330}ms` } as React.CSSProperties}
             >
-              <span className="pt-2.5 font-mono text-sm lg:block lg:pb-2 lg:pt-0">{c.time}</span>
+              <span className="pt-1.5 font-mono text-sm sm:pt-2.5 lg:block lg:pb-2 lg:pt-0">{c.time}</span>
               <p
                 className={cn(
-                  "rounded-2xl px-4 py-2.5 leading-snug lg:min-h-[8.25rem] lg:py-3.5 lg:text-[1.0625rem]",
+                  "rounded-2xl px-3.5 py-1.5 text-[0.9375rem] leading-snug sm:px-4 sm:py-2.5 sm:text-base lg:min-h-[8.25rem] lg:py-3.5 lg:text-[1.0625rem]",
                   c.who === "caller" && "border-2 border-black",
                   c.who === "agent" && "bg-black text-white",
                   c.who === "you" && "bg-sage",
                 )}
               >
-                <span className="block text-sm font-semibold opacity-80">{c.label}</span>
+                <span className="mr-1.5 text-sm font-semibold opacity-80 sm:mr-0 sm:block">{c.label}</span>
                 {c.text}
               </p>
             </li>
@@ -107,7 +107,7 @@ const cuts: { scene: SceneName; hook: string; pick?: boolean }[] = [
 
 export function VideoSlide() {
   return (
-    <div className="grid h-full gap-8 lg:grid-cols-12">
+    <div className="grid h-full gap-3 max-lg:grid-rows-[auto_1fr] sm:gap-8 lg:grid-cols-12">
       <Say
         title="One bottle. Five ads by lunch."
         href="/services/ai-ugc-video-ads"
@@ -159,14 +159,14 @@ export function AdsSlide() {
   const wasted = terms.filter((t) => t.block).reduce((n, t) => n + t.spend, 0);
   const total = terms.reduce((n, t) => n + t.spend, 0);
   return (
-    <div className="flex h-full flex-col justify-between gap-7">
-      <div className="grid items-end gap-x-14 gap-y-3 lg:grid-cols-12">
+    <div className="flex h-full flex-col justify-between gap-3 sm:gap-7 lg:gap-[clamp(0.75rem,3svh,1.75rem)]">
+      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
         <h2 className="title-2 lg:col-span-7">Stop paying for the wrong clicks.</h2>
         <Aside href="/services/ai-search-ads" link="Search ads" className="lg:col-span-5">
           An agent reads every search your ads paid for and lines up the ones to block.
         </Aside>
       </div>
-      <ul className="space-y-3 lg:space-y-[clamp(0.4rem,1.3svh,0.9rem)]">
+      <ul className="space-y-2 sm:space-y-3 lg:space-y-[clamp(0.4rem,1.3svh,0.9rem)]">
         {terms.map((t, i) => (
           <li
             key={t.term}
@@ -189,10 +189,10 @@ export function AdsSlide() {
           </li>
         ))}
       </ul>
-      <p className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl bg-sage px-5 py-3 lg:px-7 lg:py-4">
+      <p className="flex items-center gap-x-4 rounded-xl bg-sage px-4 py-2.5 sm:gap-x-6 sm:px-5 sm:py-3 lg:px-7 lg:py-[clamp(0.5rem,1.7svh,1rem)]">
         <span className="font-display text-4xl font-semibold tabular-nums tracking-tight lg:text-6xl">${wasted}</span>
-        <span className="max-w-md leading-snug lg:text-xl lg:leading-snug">
-          of this example ${total} week went to people who’ll never book. Blocked, once you say so.
+        <span className="max-w-md text-[0.9375rem] leading-snug sm:text-base lg:text-xl lg:leading-snug">
+          of this example ${total} week went to people who’ll never book.<span className="max-sm:hidden"> Blocked, once you say so.</span>
         </span>
       </p>
     </div>
@@ -225,22 +225,22 @@ const wide: { box: string; nodes: Node[]; lines: string[] } = {
 };
 
 const tall: typeof wide = {
-  box: "0 0 340 476",
+  box: "0 0 340 330",
   nodes: [
-    { x: 70, y: 0, w: 200, h: 68, t: ["Customer accepts", "the quote"], kind: "start", d: 0 },
-    { x: 0, y: 130, w: 160, h: 68, t: ["Job created"], kind: "agent", d: 1 },
-    { x: 180, y: 130, w: 160, h: 68, t: ["Deposit invoice", "drafted"], kind: "agent", d: 2 },
-    { x: 0, y: 266, w: 160, h: 68, t: ["Crew booked"], kind: "agent", d: 3 },
-    { x: 180, y: 266, w: 160, h: 68, t: ["You check", "the amount"], kind: "you", d: 4 },
-    { x: 70, y: 408, w: 200, h: 68, t: ["Customer gets", "one clear email"], kind: "agent", d: 5 },
+    { x: 70, y: 0, w: 200, h: 54, t: ["Customer accepts", "the quote"], kind: "start", d: 0 },
+    { x: 0, y: 92, w: 160, h: 54, t: ["Job created"], kind: "agent", d: 1 },
+    { x: 180, y: 92, w: 160, h: 54, t: ["Deposit invoice", "drafted"], kind: "agent", d: 2 },
+    { x: 0, y: 184, w: 160, h: 54, t: ["Crew booked"], kind: "agent", d: 3 },
+    { x: 180, y: 184, w: 160, h: 54, t: ["You check", "the amount"], kind: "you", d: 4 },
+    { x: 70, y: 276, w: 200, h: 54, t: ["Customer gets", "one clear email"], kind: "agent", d: 5 },
   ],
   lines: [
-    "M170 68C170 105 80 92 80 130",
-    "M170 68C170 105 260 92 260 130",
-    "M80 198V266",
-    "M260 198V266",
-    "M80 334C80 372 170 370 170 408",
-    "M260 334C260 372 170 370 170 408",
+    "M170 54C170 80 80 66 80 92",
+    "M170 54C170 80 260 66 260 92",
+    "M80 146V184",
+    "M260 146V184",
+    "M80 238C80 264 170 250 170 276",
+    "M260 238C260 264 170 250 170 276",
   ],
 };
 
@@ -302,11 +302,11 @@ function Map({ map, size, className }: { map: typeof wide; size: number; classNa
 
 export function AdminSlide() {
   return (
-    <div className="flex h-full flex-col justify-between gap-8">
-      <div className="grid items-end gap-x-14 gap-y-3 lg:grid-cols-12">
+    <div className="flex h-full flex-col justify-between gap-3 sm:gap-8">
+      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
         <h2 className="title-2 lg:col-span-7">They say yes. The paperwork does itself.</h2>
         <Aside href="/services/workflow-automation" link="Workflow automation" className="lg:col-span-5">
-          An example for a trade business. The only thing left for you is checking the invoice.
+          An example for a tradie. The only thing left for you is checking the invoice.
         </Aside>
       </div>
       <Map map={wide} size={21} className="mx-auto hidden max-h-[47svh] w-full md:block" />
@@ -326,24 +326,28 @@ const split = [
 
 export function SplitSlide() {
   return (
-    <div className="grid h-full gap-x-12 gap-y-7 lg:grid-cols-12">
+    <div className="grid h-full gap-x-12 gap-y-2 max-lg:grid-rows-[auto_1fr] sm:gap-y-7 lg:grid-cols-12">
       <Say title="You hand it over a bit at a time." href="/how-it-works" link="How it works" className="lg:col-span-4">
-        Nothing runs alone until you’re bored of approving it. You can take any step back.
+        Nothing runs alone until you say so. You can take any step back.
       </Say>
-      <ol className="flex flex-col gap-4 lg:col-span-8 lg:h-full lg:min-h-[24rem] lg:flex-row lg:gap-3">
+      <ol className="flex flex-col gap-2.5 sm:gap-4 lg:col-span-8 lg:h-full lg:min-h-[24rem] lg:flex-row lg:gap-3">
         {split.map((s, i) => (
           <li key={s.step} className="flex flex-1 flex-col">
-            <h3 className="mb-2 font-display text-lg font-semibold tracking-tight lg:text-2xl">{s.step}</h3>
-            <div className="split flex min-h-[5.25rem] flex-1 overflow-hidden rounded-xl leading-snug text-black lg:flex-col">
+            <h3 className="mb-1 font-display text-lg font-semibold leading-tight tracking-tight sm:mb-2 lg:text-2xl">{s.step}</h3>
+            <div className="split flex min-h-[3.25rem] flex-1 sm:min-h-[5.25rem] overflow-hidden rounded-xl leading-snug text-black lg:flex-col">
               <div
                 className="split-part order-2 bg-sage max-lg:min-w-[5.75rem]"
                 style={{ "--s": s.you, "--d": `${i * 180}ms` } as React.CSSProperties}
               >
-                <p className="p-3 text-[0.9375rem] lg:p-4 lg:text-[1.0625rem]">{s.yours}</p>
+                <p className="px-3 py-2 text-sm leading-[1.25] sm:p-3 sm:text-[0.9375rem] sm:leading-snug lg:p-4 lg:text-[1.0625rem]">
+                  {s.yours}
+                </p>
               </div>
               {s.agents && (
                 <div className="split-part order-1 bg-white" style={{ "--s": 100 - s.you, "--d": `${i * 180}ms` } as React.CSSProperties}>
-                  <p className="p-3 text-[0.9375rem] lg:p-4 lg:text-[1.0625rem]">{s.agents}</p>
+                  <p className="px-3 py-2 text-sm leading-[1.25] sm:p-3 sm:text-[0.9375rem] sm:leading-snug lg:p-4 lg:text-[1.0625rem]">
+                    {s.agents}
+                  </p>
                 </div>
               )}
             </div>
@@ -361,27 +365,37 @@ export function ModelsSlide() {
   const study = studies.find((s) => s.id === "vending")!;
   const max = Math.max(...study.rows.map((r) => r.end));
   return (
-    <div className="grid h-full gap-x-14 gap-y-7 lg:grid-cols-12">
+    <div className="grid h-full gap-x-14 gap-y-2 max-lg:grid-rows-[auto_1fr] sm:gap-y-7 lg:grid-cols-12">
       <Say title="Which AI makes the most money?" href="/research" link="See the tests" className="lg:col-span-5">
         Each one got $500 and a pretend vending machine for a year. This is what was left in the bank.
       </Say>
       <div className="flex flex-col justify-end lg:col-span-7">
-        <ol className="space-y-2.5 lg:space-y-[clamp(0.5rem,1.5svh,1.1rem)]">
+        <ol className="max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:gap-1.5 sm:space-y-2.5 lg:space-y-[clamp(0.5rem,1.5svh,1.1rem)]">
           {study.rows.map((r, i) => (
-            <li key={r.model} className="grid grid-cols-[1fr_auto] items-center gap-x-4 lg:grid-cols-[11rem_1fr]">
-              <span className="font-medium lg:text-lg">{r.model}</span>
-              <span className="font-display text-lg font-semibold tabular-nums lg:hidden">${r.end.toLocaleString("en-AU")}</span>
-              <span className="col-span-2 flex items-center gap-3 lg:col-span-1">
+            <li
+              key={r.model}
+              className="relative flex min-h-[1.875rem] flex-1 items-center sm:grid sm:grid-cols-[1fr_auto] sm:gap-x-4 lg:grid-cols-[11rem_1fr]"
+            >
+              {/* On a phone the name sits inside its bar. */}
+              <span className="pointer-events-none z-10 font-medium max-sm:absolute max-sm:left-2.5 max-sm:text-sm max-sm:text-white lg:text-lg">
+                {r.model}
+              </span>
+              <span className="hidden font-display text-lg font-semibold tabular-nums sm:block lg:hidden">
+                ${r.end.toLocaleString("en-AU")}
+              </span>
+              <span className="col-span-2 flex w-full items-center gap-3 max-sm:h-full lg:col-span-1">
                 <span
-                  className="grow-x block h-3 shrink-0 rounded-r sm:h-7 bg-black lg:h-[clamp(1.5rem,4.6svh,2.75rem)]"
+                  className="grow-x block h-full shrink-0 rounded-r bg-black sm:h-7 lg:h-[clamp(1.5rem,4.6svh,2.75rem)]"
                   style={{ width: `calc((100% - 6rem) * ${r.end / max})`, "--d": `${i * 90}ms` } as React.CSSProperties}
                 />
-                <span className="hidden font-display text-xl font-semibold tabular-nums lg:inline">${r.end.toLocaleString("en-AU")}</span>
+                <span className="font-display text-lg font-semibold tabular-nums sm:hidden lg:inline lg:text-xl">
+                  ${r.end.toLocaleString("en-AU")}
+                </span>
               </span>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-sm leading-relaxed text-black/70">
+        <p className="mt-3 text-[0.8125rem] leading-snug text-black/70 sm:mt-5 sm:text-sm sm:leading-relaxed">
           A simulation, not our test:{" "}
           <a href={study.sources[0].href} className="link">
             Vending-Bench 2 by Andon Labs

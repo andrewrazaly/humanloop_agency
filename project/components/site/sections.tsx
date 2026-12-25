@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { faqs } from "@/lib/faqs";
 import { pickServices, serviceGroups, services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ContactForm } from "./contact-form";
+import { TextUs } from "./text-us";
 
 /** Top of every inner page. */
 export function PageIntro({
@@ -62,8 +62,7 @@ export function ServiceIndex() {
   );
 }
 
-export const Faq = () => <FaqList items={faqs} title="Fair questions" />;
-
+/** Plain list, for pages with their own questions. The illustrated one is in faq.tsx. */
 export function FaqList({ items, title }: { items: { q: string; a: string }[]; title: string }) {
   return (
     <section className="wrap grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
@@ -86,7 +85,7 @@ export function FaqList({ items, title }: { items: { q: string; a: string }[]; t
   );
 }
 
-/** The form only appears once email sending is set up. Until then people get the phone and email. */
+/** The form only appears once email sending is set up. Until then people get a text or email written for them. */
 const formReady = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM);
 
 export function ContactSection({
@@ -100,14 +99,14 @@ export function ContactSection({
 }) {
   return (
     <section id="contact" className={cn("on-light scroll-mt-20 bg-sage text-black", className)}>
-      <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
-        <div className="lg:col-span-5">
-          <Heading className="title-1">{title}</Heading>
-          <p className="lede mt-6 max-w-md">
-            Tell us about one job you&rsquo;d like off your plate. We&rsquo;ll call, ask how it&rsquo;s done now, and tell you whether
-            it&rsquo;s worth automating.
-          </p>
-          {formReady && (
+      {formReady ? (
+        <div className="wrap grid gap-x-16 gap-y-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-5">
+            <Heading className="title-1">{title}</Heading>
+            <p className="lede mt-6 max-w-md">
+              Tell us about one job you&rsquo;d like off your plate. We&rsquo;ll call, ask how it&rsquo;s done now, and tell you whether
+              it&rsquo;s worth automating.
+            </p>
             <address className="mt-8 text-lg not-italic">
               <a href={site.phoneHref} className="link flex min-h-[2.75rem] w-fit items-center font-semibold">
                 {site.phone}
@@ -119,30 +118,14 @@ export function ContactSection({
                 {site.address.street}, {site.address.city}
               </p>
             </address>
-          )}
-        </div>
-        <div className="relative lg:col-span-7">
-          {formReady ? (
+          </div>
+          <div className="relative lg:col-span-7">
             <ContactForm services={services.map((s) => ({ slug: s.slug, label: s.formLabel }))} />
-          ) : (
-            <address className="border-b-2 border-black not-italic">
-              <a href={site.phoneHref} className="group block border-t-2 border-black py-7">
-                <span className="text-lg">Call or text</span>
-                <span className="title-2 mt-1 block decoration-2 underline-offset-8 group-hover:underline">{site.phone}</span>
-              </a>
-              <a href={`mailto:${site.email}`} className="group block border-t-2 border-black py-7">
-                <span className="text-lg">Email</span>
-                <span className="mt-1 block break-words font-display text-[clamp(1.5rem,6.2vw,3rem)] font-semibold leading-tight tracking-tight decoration-2 underline-offset-8 group-hover:underline">
-                  {site.email}
-                </span>
-              </a>
-              <p className="border-t-2 border-black py-7 text-lg">
-                {site.address.street}, {site.address.city}
-              </p>
-            </address>
-          )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <TextUs title={title} heading={Heading} />
+      )}
     </section>
   );
 }

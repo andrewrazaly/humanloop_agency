@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { LevelTable } from "@/components/site/packages";
-import { Faq, NextStep, PageIntro } from "@/components/site/sections";
+import { Faq } from "@/components/site/faq";
+import { NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, serviceGroups } from "@/lib/services";
 
 export const metadata: Metadata = {

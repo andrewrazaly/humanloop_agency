@@ -14,10 +14,10 @@ export function SumSlide() {
   const days = Math.round((hours * WEEKS) / DAY);
 
   return (
-    <div className="grid h-full gap-x-14 gap-y-7 lg:grid-cols-12">
-      <div className="flex flex-col justify-between gap-7 lg:col-span-5">
+    <div className="grid h-full grid-cols-1 gap-x-14 gap-y-4 sm:gap-y-7 lg:grid-cols-12">
+      <div className="flex flex-col justify-between gap-4 sm:gap-7 lg:col-span-5">
         <h2 className="title-2">What’s one job costing you?</h2>
-        <div className="space-y-5 lg:space-y-7">
+        <div className="space-y-2 sm:space-y-5 lg:space-y-7">
           <Slider
             id="sum-hours"
             label="Hours a week it takes"
@@ -40,7 +40,7 @@ export function SumSlide() {
           />
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-6 lg:col-span-7">
+      <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:col-span-7">
         <output htmlFor="sum-hours sum-rate" className="block">
           <span
             className="block font-display font-semibold tabular-nums leading-[0.85] tracking-[-0.05em]"
@@ -48,12 +48,15 @@ export function SumSlide() {
           >
             {money.format(hours * rate * WEEKS)}
           </span>
-          <span className="lede mt-4 block">
+          <span className="lede mt-3 block sm:mt-4">
             a year, and <strong>{days} full working days</strong> of someone’s time.
           </span>
         </output>
         <div>
-          <div aria-hidden className="grid grid-flow-col grid-rows-10 gap-[3px] lg:max-w-[min(100%,88svh)] lg:gap-[5px]">
+          <div
+            aria-hidden
+            className="grid grid-flow-col grid-rows-[repeat(8,minmax(0,1fr))] gap-[3px] sm:grid-rows-10 lg:max-w-[min(100%,88svh)] lg:gap-[5px]"
+          >
             {Array.from({ length: WEEKS * 5 }, (_, i) => (
               <span
                 key={i}
@@ -61,7 +64,7 @@ export function SumSlide() {
               />
             ))}
           </div>
-          <p className="mt-3 text-sm">Each square is one working day. There are 240 in a 48-week year.</p>
+          <p className="mt-2 text-[0.8125rem] sm:mt-3 sm:text-sm">Each square is a working day. A 48-week year has 240.</p>
         </div>
       </div>
     </div>
@@ -83,10 +86,10 @@ function Slider({ id, label, display, value, onChange, ...range }: SliderProps) 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-lg">
+        <label htmlFor={id} className="sm:text-lg">
           {label}
         </label>
-        <span className="font-display text-3xl font-semibold tabular-nums">{display}</span>
+        <span className="font-display text-2xl font-semibold tabular-nums sm:text-3xl">{display}</span>
       </div>
       <input
         id={id}
@@ -94,7 +97,7 @@ function Slider({ id, label, display, value, onChange, ...range }: SliderProps) 
         value={value}
         aria-valuetext={display}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="sum-range mt-1"
+        className="sum-range sm:mt-1"
         {...range}
       />
     </div>

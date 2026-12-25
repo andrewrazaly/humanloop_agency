@@ -35,6 +35,13 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     const marks = Array.from(deck.querySelectorAll<HTMLElement>("[data-mark]"));
     const cards = Array.from(deck.querySelectorAll<HTMLElement>("[data-slide]"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const parts = cards.map((card, i) => ({
+      sheet: card.querySelector<HTMLElement>(".slide-sheet")!,
+      shade: card.querySelector<HTMLElement>(".slide-shade")!,
+      inner: card.querySelector<HTMLElement>(".slide-inner")!,
+      tilt: i % 2 ? -2.2 : 2.2,
+      was: "",
+    }));
     let pins: number[] = [];
     let rests: number[][] = [];
     let frame = 0;
@@ -53,15 +60,21 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
       let top = -1;
       cards.forEach((card, i) => {
         const out = arrived[i + 1] ?? 0;
-        card.style.setProperty("--in", arrived[i].toFixed(3));
-        card.style.setProperty("--out", out.toFixed(3));
-        if (arrived[i] > 0.55) {
-          card.dataset.seen = "";
-          top = i;
-        }
+        const { sheet, shade, inner, tilt, was } = parts[i];
+        const now = `${arrived[i].toFixed(4)} ${out.toFixed(4)}`;
+        if (now === was) return; // Only the card that's landing and the one it covers ever change.
+        parts[i].was = now;
+        const turning = arrived[i] > 0 && arrived[i] < 1;
+        sheet.style.transform = arrived[i] < 1 ? `rotate(${(1 - arrived[i]) * tilt}deg)` : "";
+        shade.style.opacity = `${1 - arrived[i]}`;
+        inner.style.transform = out ? `scale(${1 - out * 0.07})` : "";
+        inner.style.opacity = out ? `${1 - out}` : "";
+        card.toggleAttribute("data-moving", turning || (out > 0 && out < 1));
+        if (arrived[i] > 0.55) card.dataset.seen = "";
         card.toggleAttribute("data-covered", out > 0.998);
         card.toggleAttribute("data-live", arrived[i] > 0.4 && out < 0.9);
       });
+      arrived.forEach((a, i) => a > 0.55 && (top = i));
       const gone = deck.getBoundingClientRect().bottom < vh * 0.4;
       light(top < 0 || gone ? undefined : cards[top]);
     };
@@ -81,7 +94,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
       // Where scrolling may rest on each card, as distances below its mark. Tall cards get several.
       rests = pins.map((p) => {
         const extra = pin - p;
-        if (extra <= 60) return [extra];
+        if (extra <= 24) return [extra];
         const steps = Math.ceil(extra / ((vh - pin) * 0.8));
         return Array.from({ length: steps + 1 }, (_, k) => (extra * k) / steps);
       });
@@ -143,14 +156,9 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
       {slides.map((s, i) => (
         <div key={s.id} className="contents">
           <div id={s.id} data-mark className="deck-mark" />
-          <section
-            data-slide
-            data-nav={s.nav}
-            data-tone={s.tone}
-            className="slide"
-            style={{ "--i": i, "--tilt": i % 2 ? "-2.2deg" : "2.2deg" } as React.CSSProperties}
-          >
+          <section data-slide data-nav={s.nav} data-tone={s.tone} className="slide" style={{ "--i": i } as React.CSSProperties}>
             <div className="slide-sheet">
+              <span aria-hidden className="slide-shade" />
               <a href={`#${s.id}`} data-tab className={cn("slide-tab", tones[s.tone])}>
                 <span aria-hidden className="sm:hidden">
                   {i + 1}

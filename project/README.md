@@ -23,10 +23,11 @@ npm run build
 | Homepage cards: words and pictures | `components/home/` |
 | How the homepage snaps when you scroll | `components/home/snap.ts` |
 | Worked examples and the homepage demo | `lib/examples.ts` |
-| Common questions | `lib/faqs.ts` |
+| Common questions | `lib/faqs.ts`, with one drawing each in `components/site/faq-pictures.tsx` |
+| The phone in the contact section | `components/site/text-us.tsx` |
 | Articles | `lib/posts.ts` |
 | Privacy, terms, cookies, GDPR | `content/legal/` |
-| The hero | `components/site/first-screen.tsx`, `app/components/code.demo.tsx`. Leave as is unless asked |
+| The hero | `components/site/first-screen.tsx`, `app/components/code.demo.tsx`. Leave the beam, sparkles and typing as they are |
 | Look and tone | `BRAND.md` |
 
 A service, industry or article added to its file gets its own page and sitemap entry. A new service also
@@ -48,7 +49,7 @@ After the site is live, add it in [Search Console](https://search.google.com/sea
 
 Enquiries are emailed through [Resend](https://resend.com). Copy the names in `.env.example` into the
 hosting settings. Until `RESEND_API_KEY` and `CONTACT_FROM` are set, the site shows
-the phone number and email address in place of the form. Redeploy after setting them.
+the phone that writes a text or email for the visitor in place of the form. Redeploy after setting them.
 
 ## Deploying
 

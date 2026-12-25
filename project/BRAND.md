@@ -8,14 +8,14 @@
 ## The one rule
 
 Black is the machine. **Sage is the human.**
-Anything on a sage background is a person's part: a decision, an approval, a visitor's own numbers, the contact form. Don't use sage as decoration, or the idea stops working.
+Anything on a sage background is a person's part: a decision, an approval, a visitor's own numbers, the contact phone. Don't use sage as decoration, or the idea stops working.
 
 ## Palette
 
 | Name | Hex | Use |
 |---|---|---|
 | Black | `#000000` | Ground. Carries straight on from the hero. |
-| Sage | `#C3D2A8` | The human's part only. Taken from the banner under the hero. |
+| Sage | `#C3D2A8` | The human's part only. Taken from the banner that used to sit under the hero. |
 | Paper | `#F2F3EC` | One lighter section per page, for reading. Every second folder in the homepage deck. |
 | Ink | `#161714` | The dark folders in the homepage deck, so they show against the black page. |
 | Beam | `#0EA5E9` | The hero's light beam. Hairlines and the moving dot. Never a fill. |
@@ -26,8 +26,8 @@ Grey text is white or black at 60 to 75% opacity, not a separate colour.
 
 | Face | Voice | Where |
 |---|---|---|
-| Inter | Hero and body | Hero (don't change), paragraphs, forms |
-| Bricolage Grotesque | Us, talking | Headlines below the hero, big numbers |
+| Inter | Body | The typed line in the hero, paragraphs, forms |
+| Bricolage Grotesque | Us, talking | Headlines, big numbers |
 | DM Mono | The machine | Run sheets and logs only |
 | Nanum Pen Script | The human | Sign-offs only. A few words at most. |
 
