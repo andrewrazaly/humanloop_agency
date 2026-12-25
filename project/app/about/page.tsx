@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Humanloop is a Brisbane AI and automation agency led by Andrew Razaly. We build agents that stop and ask.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMeta("/about");
 
 const beliefs = [
   {

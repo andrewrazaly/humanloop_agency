@@ -14,6 +14,9 @@ npm run build
 | --- | --- |
 | Phone, email, address, Industries and Research menus | `lib/site.ts` |
 | Menu order | `lib/nav.ts` |
+| Page titles and descriptions in Google | `lib/seo.ts` |
+| Facts for search engines (schema) | `lib/schema.ts` |
+| The summary AI tools read | `public/llms.txt` |
 | Services | `lib/services/`, one file per group. `index.ts` sets the order |
 | Research page results and our own tests | `lib/research.ts` |
 | Industries | `lib/industries.ts` |
@@ -34,17 +37,27 @@ npm run build
 A service, industry or article added to its file gets its own page and sitemap entry. A new service also
 goes in the order list in `lib/services/index.ts`, which puts it in the menu, and needs its three packages in
 `lib/services/packages.ts`. A new industry needs a line in
-`lib/site.ts`.
+`lib/site.ts`. Every new page also needs a title and description in `lib/seo.ts` (the build stops without one)
+and a line in `public/llms.txt`.
+
+In articles, industry pages and the extra parts of service pages, write a link as `[words](/address)`.
 
 ## Google
 
-The sitemap is `/sitemap.xml`, built from the files above. Each entry carries the date its words last changed.
-Google ignores those dates if they aren't accurate, so update `updated` (or the list in `app/sitemap.ts`) when
+The sitemap is `/sitemap.xml`. It lists three others, for core pages, services and articles, built from the files
+above by `lib/sitemap.ts`. Each entry carries the date its words last changed.
+Google ignores those dates if they aren't accurate, so update `updated` (or the list in `lib/sitemap.ts`) when
 you edit a page, and leave it alone when you don't.
 
 After the site is live, add it in [Search Console](https://search.google.com/search-console) and submit
 `https://www.humanloop.com.au/sitemap.xml`. To verify with an HTML tag, put its code in
 `GOOGLE_SITE_VERIFICATION`. DNS verification needs nothing here.
+
+Taps on phone, text and email links are sent to Google Analytics as `contact_call`, `contact_text` and
+`contact_email`. Mark them as key events there to count them as leads.
+
+Still to add once the owner confirms them: the postcode and official profile links in `lib/schema.ts`, a named
+author for articles, and first publish dates for the three oldest articles in `lib/posts.ts`.
 
 ## Contact form
 

@@ -77,9 +77,10 @@ export const make: Service[] = [
       ],
     },
     related: ["paid-social-ads", "ai-product-photography", "ai-video-production"],
-    metaTitle: "AI UGC product video ads in Australia",
-    metaDescription:
-      "Creator-style product videos made with Higgsfield and other AI tools from your product photos. Many versions to test, every claim approved by you.",
+    more: [
+      "Before you publish one, read [the Australian rules on AI people in ads](/blog/ai-ugc-ads-australia-rules).",
+      "Selling online? See [AI automation for online stores](/industries/online-stores).",
+    ],
     updated: "2026-12-25",
   },
   {
@@ -134,9 +135,6 @@ export const make: Service[] = [
       },
     ],
     related: ["ai-ugc-video-ads", "social-media-content", "ai-training"],
-    metaTitle: "AI video production in Brisbane",
-    metaDescription:
-      "Explainers, brand films and training videos made with AI and directed by people. Storyboard first, your approval before the final cut.",
     updated: "2026-12-25",
   },
   {
@@ -187,9 +185,7 @@ export const make: Service[] = [
       },
     ],
     related: ["ai-ugc-video-ads", "web-design", "content-generation"],
-    metaTitle: "AI product photography and listings",
-    metaDescription:
-      "Phone photos and a supplier sheet become product images, titles and descriptions, loaded as drafts. You check them against the real thing.",
+    more: ["For the rest of the shop, see [AI automation for online stores](/industries/online-stores)."],
     updated: "2026-12-25",
   },
   {
@@ -237,9 +233,28 @@ export const make: Service[] = [
       { q: "Can I update it myself?", a: "Yes. We’ll set up editing for the parts you change often and show whoever will be doing it." },
       { q: "Is it just AI-generated?", a: "No. AI helps us draft and test faster. A person designs it, and you approve every page." },
     ],
+    extra: {
+      title: "Web design in Brisbane",
+      points: [
+        {
+          title: "First, the plan",
+          body: "Who your best customers are, what they ask before they buy, and what the page should get them to do.",
+        },
+        {
+          title: "Then a site you can click",
+          body: "You see it working on your own phone before it’s public, and change the words and the design until it sounds like you.",
+        },
+        {
+          title: "Then it goes live",
+          body: "Old addresses are redirected, forms are tested with real messages, and your team gets a lesson in editing it.",
+        },
+        {
+          title: "What it costs",
+          body: "$249 for a review and one fix, $1,999 for up to five pages, $10,000 for up to 25 with your booking system, store or CRM connected. Including GST.",
+        },
+      ],
+    },
     related: ["app-development", "ai-search-visibility", "content-generation"],
-    metaTitle: "Web design in Brisbane, built to get enquiries",
-    metaDescription: "Websites and landing pages for Australian businesses. Fast, easy to find on Google and yours to keep. From $249.",
     updated: "2026-12-25",
   },
 ];

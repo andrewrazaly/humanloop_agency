@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { legal, type LegalBlock, type LegalPart } from "@/lib/legal";
+import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ doc: string }> };
 
@@ -10,7 +11,7 @@ export const generateStaticParams = () => Object.keys(legal).map((doc) => ({ doc
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { doc } = await params;
   if (!legal[doc]) return {};
-  return { title: legal[doc].title, description: `${legal[doc].title} for Humanloop Australia Pty Ltd.`, alternates: { canonical: `/${doc}` } };
+  return pageMeta(`/${doc}`);
 }
 
 const Text = ({ parts }: { parts: LegalPart[] }) => (

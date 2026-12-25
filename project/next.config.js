@@ -4,19 +4,21 @@ const nextConfig = {
   images: { unoptimized: true },
   eslint: { ignoreDuringBuilds: true },
   async redirects() {
-    // Old pages that made claims nobody could check, or described products that
-    // don't exist. Temporary (307), so any of them can come back.
+    // Old pages Google still knows about. Permanent, so it moves on to the new one.
+    // Browsers remember these, so don't reuse the old addresses.
+    const moved = (source, destination) => ({ source, destination, statusCode: 301 });
+    // Old pages that described products that don't exist. Temporary (307), so any can come back.
     const to = (source, destination) => ({ source, destination, permanent: false });
     return [
-      to('/case-studies', '/examples'),
-      to('/testimonials', '/examples'),
-      to('/projects', '/examples'),
-      to('/careers', '/about'),
-      to('/docs', '/how-it-works'),
-      to('/knowledge-base', '/how-it-works'),
-      to('/api', '/services/app-development'),
-      to('/blog/admin', '/blog'),
-      to('/blog/automation', '/blog'),
+      moved("/case-studies", "/examples"),
+      moved("/testimonials", "/examples"),
+      moved("/careers", "/about"),
+      to("/projects", "/examples"),
+      to("/docs", "/how-it-works"),
+      to("/knowledge-base", "/how-it-works"),
+      to("/api", "/services/app-development"),
+      to("/blog/admin", "/blog"),
+      to("/blog/automation", "/blog"),
     ];
   },
 };

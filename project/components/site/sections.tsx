@@ -1,19 +1,24 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { pickServices, serviceGroups, services } from "@/lib/services";
+import { faqSchema } from "@/lib/schema";
+import { serviceGroups, services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ContactForm } from "./contact-form";
+import { JsonLd } from "./json-ld";
 import { TextUs } from "./text-us";
 
 /** Top of every inner page. */
 export function PageIntro({
   title,
+  keyline,
   above,
   children,
   actions,
 }: {
   title: string;
+  /** Says plainly what the page is about, under the headline and inside the H1. From lib/seo.ts. */
+  keyline?: string;
   above?: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
@@ -21,7 +26,10 @@ export function PageIntro({
   return (
     <header className={cn("wrap pb-16 sm:pb-20", above ? "pt-24 sm:pt-32" : "pt-32 sm:pt-44")}>
       {above}
-      <h1 className="title-1 max-w-[17ch] md:max-w-[19ch]">{title}</h1>
+      <h1>
+        <span className="title-1 block max-w-[17ch] md:max-w-[19ch]">{title}</span>
+        {keyline && <span className="title-3 mt-6 block max-w-2xl"> {keyline}</span>}
+      </h1>
       {children && <div className="lede mt-7 max-w-2xl text-white/75">{children}</div>}
       {actions && <div className="mt-9 flex flex-wrap items-center gap-3">{actions}</div>}
     </header>
@@ -81,6 +89,7 @@ export function FaqList({ items, title }: { items: { q: string; a: string }[]; t
           </details>
         ))}
       </div>
+      <JsonLd data={faqSchema(items)} />
     </section>
   );
 }

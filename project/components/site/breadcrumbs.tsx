@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "./json-ld";
 
 type Crumb = { name: string; href: string };
 
@@ -27,21 +28,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
           </li>
         ))}
       </ol>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: all.map((c, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              name: c.name,
-              item: `${site.url}${c.href === "/" ? "" : c.href}`,
-            })),
-          }),
-        }}
-      />
+      <JsonLd data={breadcrumbSchema(all)} />
     </nav>
   );
 }

@@ -36,12 +36,14 @@ function Typewriter({ text }: { text: string }) {
   );
 }
 
-export function SparklesPreview({ title }: { title: string[] }) {
+export function SparklesPreview({ title, keyline }: { title: string[]; keyline: string }) {
   const typed = "Great AI agents are better managed together.";
   return (
     <>
-      <div className="relative z-20 flex h-[52%] w-full flex-col items-center justify-end px-4 pb-5 text-center text-white sm:h-[54%] sm:pb-7">
+      {/* The top padding only matters on short screens, where it keeps the headline out from under the menu. */}
+      <div className="relative z-20 flex h-[52%] min-h-fit w-full shrink-0 flex-col items-center justify-end px-4 pb-5 pt-[4.5rem] text-center text-white sm:h-[54%] sm:pb-7 sm:pt-20">
         <h1 className="hero-title">
+          <span className="hero-key">{keyline} </span>
           {title.map((line) => (
             <span key={line} className="block [text-wrap:balance]">
               {line}{" "}

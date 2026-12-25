@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { LevelTable } from "@/components/site/packages";
 import { Faq } from "@/components/site/faq";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, serviceGroups } from "@/lib/services";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pricing: $249, $1,999 or $10,000",
-  description:
-    "Every AI service comes in three one-off sizes: $249 to try it, $1,999 to set it up and $10,000 to build it out, including GST. See what each one gets.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata = pageMeta("/pricing");
 
 export default function PricingPage() {
   return (

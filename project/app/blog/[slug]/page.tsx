@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { CompareTable } from "@/components/site/compare-table";
+import { JsonLd } from "@/components/site/json-ld";
+import { Rich } from "@/components/site/rich";
 import { NextStep } from "@/components/site/sections";
 import { getPost, postDate, posts } from "@/lib/posts";
-import { site } from "@/lib/site";
+import { articleSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,12 +18,7 @@ export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return {
-    title: p.title,
-    description: p.summary,
-    alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", title: p.title, description: p.summary, modifiedTime: p.updated, images: ["/og.png"] },
-  };
+  return pageMeta(`/blog/${p.slug}`, p);
 }
 
 export default async function PostPage({ params }: Props) {
@@ -49,13 +48,17 @@ export default async function PostPage({ params }: Props) {
                 <ul key={i} className="my-6 border-b border-white/20">
                   {b.list.map((l) => (
                     <li key={l} className="border-t border-white/20 py-3.5 leading-snug">
-                      {l}
+                      <Rich text={l} />
                     </li>
                   ))}
                 </ul>
+              ) : "table" in b ? (
+                <div key={i} className="my-8">
+                  <CompareTable {...b.table} />
+                </div>
               ) : (
                 <p key={i} className="mt-5 first:mt-0">
-                  {b.p}
+                  <Rich text={b.p} />
                 </p>
               ),
             )}
@@ -102,22 +105,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </article>
       <NextStep title="Got a job in mind already?" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: post.title,
-            description: post.summary,
-            dateModified: post.updated,
-            image: `${site.url}/og.png`,
-            author: { "@type": "Organization", name: site.name, url: site.url },
-            mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-            publisher: { "@type": "Organization", name: site.name, url: site.url },
-          }),
-        }}
-      />
+      <JsonLd data={articleSchema({ ...post, path: `/blog/${post.slug}` })} />
     </>
   );
 }

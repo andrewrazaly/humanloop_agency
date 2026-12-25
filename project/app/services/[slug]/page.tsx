@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { CompareTable } from "@/components/site/compare-table";
+import { JsonLd } from "@/components/site/json-ld";
+import { Rich } from "@/components/site/rich";
 import { RunSheet } from "@/components/site/run-sheet";
 import { PackageTable } from "@/components/site/packages";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, getService, pickServices, services } from "@/lib/services";
-import { site } from "@/lib/site";
+import { serviceSchema } from "@/lib/schema";
+import { getSeo, pageMeta } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +21,7 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
-  return { title: s.metaTitle, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` } };
+  return pageMeta(`/services/${s.slug}`);
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -24,11 +29,14 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound();
   const packages = getPackages(s.slug);
   const related = pickServices(s.related);
+  const path = `/services/${s.slug}`;
+  const seo = getSeo(path);
 
   return (
     <>
       <PageIntro
         title={s.headline}
+        keyline={seo.keyline}
         above={
           <Breadcrumbs
             trail={[
@@ -113,6 +121,34 @@ export default async function ServicePage({ params }: Props) {
         <PackageTable slug={s.slug} packages={packages} />
       </section>
 
+      {s.compare && (
+        <section className="on-light bg-paper text-black">
+          <div className="wrap py-20 lg:py-28">
+            <h2 className="title-2 mb-10 max-w-[18ch] lg:mb-12">{s.compare.title}</h2>
+            <CompareTable {...s.compare} />
+            <p className="lede mt-8 max-w-2xl text-black/75">
+              <Rich text={s.compare.note} />
+            </p>
+          </div>
+        </section>
+      )}
+
+      {s.extra && (
+        <section className={cn("wrap grid gap-x-16 gap-y-10 pb-20 lg:grid-cols-12 lg:pb-28", s.compare && "pt-20 lg:pt-28")}>
+          <h2 className="title-2 lg:col-span-4 lg:text-4xl xl:text-[2.75rem]">{s.extra.title}</h2>
+          <dl className="border-b border-white/20 lg:col-span-8">
+            {s.extra.points.map((p) => (
+              <div key={p.title} className="grid gap-x-8 gap-y-1.5 border-t border-white/20 py-6 sm:grid-cols-[13rem_1fr]">
+                <dt className="title-3">{p.title}</dt>
+                <dd className="text-lg leading-relaxed text-white/80">
+                  <Rich text={p.body} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {s.rules && (
         <section className="wrap grid gap-x-16 gap-y-8 border-white/20 pb-20 lg:grid-cols-12 lg:pb-28">
           <h2 className="title-2 lg:col-span-4 lg:text-4xl xl:text-[2.75rem]">{s.rules.title}</h2>
@@ -159,30 +195,19 @@ export default async function ServicePage({ params }: Props) {
         <Link href="/services" className="link mt-6 inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
           All {services.length} services
         </Link>
+        {s.more && (
+          <ul className="mt-6 space-y-2.5 text-lg text-white/80">
+            {s.more.map((m) => (
+              <li key={m}>
+                <Rich text={m} />
+              </li>
+            ))}
+          </ul>
+        )}
       </nav>
 
       <NextStep title="Tell us how you do it now." href={`/contact?service=${s.slug}`} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: s.name,
-            serviceType: s.name,
-            description: s.metaDescription,
-            url: `${site.url}/services/${s.slug}`,
-            areaServed: "AU",
-            offers: packages.map((p) => ({
-              "@type": "Offer",
-              name: p.name,
-              description: p.summary,
-              priceSpecification: { "@type": "PriceSpecification", price: p.price, priceCurrency: "AUD", valueAddedTaxIncluded: true },
-            })),
-            provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
-          }),
-        }}
-      />
+      <JsonLd data={serviceSchema({ path, name: s.name, description: seo.description, offers: packages })} />
     </>
   );
 }

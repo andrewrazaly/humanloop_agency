@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { posts } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Articles on AI for business",
-  description: "What AI receptionists cost, what the rules say about AI people in ads, and where a person should sign off.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = pageMeta("/blog");
 
 export default function BlogPage() {
   return (
@@ -19,7 +15,9 @@ export default function BlogPage() {
         {posts.map((p) => (
           <li key={p.slug} className="border-t border-white/20 last:border-b">
             <Link href={`/blog/${p.slug}`} className="group grid gap-x-12 gap-y-3 py-9 lg:grid-cols-12 lg:py-12">
-              <h2 className="title-3 decoration-1 underline-offset-[6px] group-hover:underline lg:col-span-6 lg:text-[2.25rem]">{p.title}</h2>
+              <h2 className="title-3 decoration-1 underline-offset-[6px] group-hover:underline lg:col-span-6 lg:text-[2.25rem]">
+                {p.title}
+              </h2>
               <p className="lede text-white/75 lg:col-span-6">{p.summary}</p>
             </Link>
           </li>

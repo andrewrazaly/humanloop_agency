@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Deck, type SlideDef } from "@/components/home/deck";
 import { FileBoxes } from "@/components/home/file-boxes";
 import { FirstYes } from "@/components/home/first-yes";
@@ -7,9 +6,13 @@ import { AdminSlide, AdsSlide, ModelsSlide, PhoneSlide, SplitSlide, VideoSlide }
 import { SumSlide } from "@/components/home/year-sum";
 import { Faq } from "@/components/site/faq";
 import { FirstScreen } from "@/components/site/first-screen";
+import { JsonLd } from "@/components/site/json-ld";
 import { ContactSection } from "@/components/site/sections";
+import { faqs } from "@/lib/faqs";
+import { faqSchema } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMeta("/");
 
 const slides: SlideDef[] = [
   { id: "demo", tab: "Try it", nav: "Examples", tone: "ink", node: <FirstYes /> },
@@ -35,6 +38,7 @@ export default function Home() {
 
       <Faq />
       <ContactSection />
+      <JsonLd data={faqSchema(faqs)} />
     </>
   );
 }

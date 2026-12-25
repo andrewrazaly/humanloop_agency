@@ -9,7 +9,7 @@ export const sell: Service[] = [
     formLabel: "AI voice receptionist",
     headline: "Someone always picks up.",
     intro:
-      "A caller who gets voicemail rings the next business on the list. An AI receptionist answers in a natural voice, day or night, handles the common questions, books the job and texts you a summary. If it’s urgent or odd, it puts the call through to a person.",
+      "An AI receptionist answers your business phone in a natural voice, day or night. It handles the common questions, books the job into your calendar and texts you a summary. If a call is urgent or odd, it puts it through to a person.",
     agent: "Answers every call, takes the details, books a time and texts you the summary.",
     you: "What it may promise, and every call it isn’t sure about.",
     agentJobs: [
@@ -71,9 +71,41 @@ export const sell: Service[] = [
       ],
     },
     related: ["lead-management", "ai-chatbots", "ai-outbound-calls"],
-    metaTitle: "AI voice receptionist for Australian business",
-    metaDescription:
-      "An AI receptionist that answers every call, books jobs into your calendar and passes urgent callers to a person. Set up in Brisbane, tested on hard calls.",
+    compare: {
+      title: "Voicemail, a person or an AI?",
+      note: "For a handful of calls a week, a human answering service can cost less. Here’s [what each one costs](/blog/ai-receptionist-cost-australia).",
+      caption: "Voicemail, an answering service and an AI receptionist compared",
+      head: ["", "Voicemail", "Answering service", "AI receptionist"],
+      rows: [
+        ["At 2am", "Records a message", "Answers, if you pay for after hours", "Answers"],
+        ["Common questions", "Can’t help", "Reads from your script", "Answers from facts you’ve approved"],
+        ["Bookings", "No", "Some do", "Straight into your calendar"],
+        ["Urgent calls", "Wait until you listen", "Passed on by a person", "Put through to whoever is on call"],
+        ["How you pay", "Usually part of your phone plan", "Monthly, plus a charge for each call", "Set-up once, then call charges"],
+        ["Best for", "A few calls that can wait", "Callers who need a person every time", "Lots of calls, or calls after hours"],
+      ],
+    },
+    extra: {
+      title: "Who it suits",
+      points: [
+        {
+          title: "Tradies",
+          body: "You’re under a house and the phone’s in the ute. It takes the address and the problem, books the visit, and rings you only if water is coming through the ceiling.",
+        },
+        {
+          title: "Clinics",
+          body: "It books, moves and cancels appointments while the front desk looks after the person standing there. Questions about symptoms or results go to your team.",
+        },
+        {
+          title: "Law firms",
+          body: "It takes the name, the matter and the best time to call, and gives no advice. More on [AI for law firms](/industries/law-firms).",
+        },
+      ],
+    },
+    more: [
+      "Comparing quotes? Read [what an AI receptionist costs in Australia](/blog/ai-receptionist-cost-australia).",
+      "Run a practice? See [AI automation for law firms](/industries/law-firms).",
+    ],
     updated: "2026-12-25",
   },
   {
@@ -138,9 +170,7 @@ export const sell: Service[] = [
       ],
     },
     related: ["ai-voice-receptionist", "database-reactivation", "lead-management"],
-    metaTitle: "AI outbound calls: confirmations and call-backs",
-    metaDescription:
-      "An AI agent that rings new enquiries back in minutes, confirms bookings and fills gaps. Built around Australian calling rules, with your approval.",
+    more: ["Need someone to answer the phone as well? Read [what an AI receptionist costs](/blog/ai-receptionist-cost-australia)."],
     updated: "2026-12-25",
   },
   {
@@ -191,9 +221,6 @@ export const sell: Service[] = [
       },
     ],
     related: ["ai-customer-support", "ai-voice-receptionist", "ai-knowledge-base"],
-    metaTitle: "AI chatbots for websites and WhatsApp",
-    metaDescription:
-      "A chatbot that answers from your own approved information, books and quotes within your limits, and hands over to a person when it should.",
     updated: "2026-12-25",
   },
   {
@@ -241,9 +268,7 @@ export const sell: Service[] = [
       { q: "Do we have to change helpdesk?", a: "Almost never. The drafts appear in the one you have." },
     ],
     related: ["ai-chatbots", "ai-knowledge-base", "review-management"],
-    metaTitle: "AI customer support that drafts, you decide",
-    metaDescription:
-      "An AI agent sorts support tickets, looks up orders and drafts replies in your existing helpdesk. Your team decides refunds and complaints.",
+    more: ["Run a shop? See [AI automation for online stores](/industries/online-stores)."],
     updated: "2026-12-25",
   },
   {
@@ -298,9 +323,6 @@ export const sell: Service[] = [
       sources: [{ label: "ACMA: avoid sending spam", href: "https://www.acma.gov.au/avoid-sending-spam" }],
     },
     related: ["lead-management", "database-reactivation", "ai-agents"],
-    metaTitle: "AI sales outreach and B2B prospecting",
-    metaDescription:
-      "An AI agent researches companies that fit, finds a reason to write and drafts each message. You approve every one before it goes.",
     updated: "2026-12-25",
   },
   {
@@ -365,9 +387,6 @@ export const sell: Service[] = [
       ],
     },
     related: ["lead-management", "ai-outbound-calls", "ai-sales-outreach"],
-    metaTitle: "Database reactivation for old leads",
-    metaDescription:
-      "An AI agent reads old quotes and past customers, checks who you can contact and drafts a message that fits. You approve the first 50 before any go.",
     updated: "2026-12-25",
   },
   {
@@ -427,9 +446,6 @@ export const sell: Service[] = [
       ],
     },
     related: ["ai-search-visibility", "ai-customer-support", "social-media-content"],
-    metaTitle: "Google review management with AI",
-    metaDescription:
-      "An AI agent asks every customer for a review, watches for new ones and drafts replies. Unhappy customers reach you first, with the job facts.",
     updated: "2026-12-25",
   },
 ];

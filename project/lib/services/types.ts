@@ -1,3 +1,5 @@
+import type { Compare } from "@/components/site/compare-table";
+
 export type GroupId = "found" | "make" | "sell" | "office" | "advise";
 
 export const groups: { id: GroupId; name: string; intro: string }[] = [
@@ -36,8 +38,12 @@ export type Service = {
   /** Australian rules that affect the job, with the source. */
   rules?: { title: string; points: string[]; sources: { label: string; href: string }[] };
   related: string[];
-  metaTitle: string;
-  metaDescription: string;
+  /** Links to our own articles and industry pages. Write them as [words](/address). */
+  more?: string[];
+  /** A side-by-side table, with a line under it. */
+  compare?: { title: string; note: string } & Compare;
+  /** An extra section in plain paragraphs. Can hold links. */
+  extra?: { title: string; points: { title: string; body: string }[] };
   /** Date the words on the page last changed. Used in the sitemap, so keep it true. */
   updated: string;
 };

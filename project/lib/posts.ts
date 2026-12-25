@@ -1,8 +1,14 @@
-export type PostBlock = { h: string } | { p: string } | { list: string[] };
+import type { Compare } from "@/components/site/compare-table";
+
+/** Paragraphs and lists can hold links, written as [words](/address). */
+export type PostBlock = { h: string } | { p: string } | { list: string[] } | { table: Compare };
 export type Post = {
   slug: string;
   title: string;
   summary: string;
+  /** The day it first went live. Leave it out if you aren’t sure. */
+  published?: string;
+  /** The day its words last changed. Shown on the page and to Google. */
   updated: string;
   blocks: PostBlock[];
   sources?: { label: string; href: string }[];
@@ -48,7 +54,7 @@ export const posts: Post[] = [
         p: "Profit after all costs, compared with the savings account, across several runs. And a count of how many times a person had to step in, with the reason each time.",
       },
       {
-        p: "That second number is the one we care about. An agent that makes $100 and needs ten hours of rescuing hasn’t made any money. The useful question for most businesses isn’t whether an agent can work alone. It’s how little help it needs to do good work.",
+        p: "That second number is the one we care about. An agent that makes $100 and needs ten hours of rescuing hasn’t made any money. The useful question for most businesses isn’t whether an agent can work alone. It’s how little help it needs to do good work. That’s how we build [AI agents for a business](/services/ai-agents), and you can read [the tests other people have published](/research) while you wait for ours.",
       },
     ],
   },
@@ -63,7 +69,7 @@ export const posts: Post[] = [
       },
       { h: "Start with one" },
       {
-        p: "One agent is easier to test, cheaper to run and simpler to fix. When something goes wrong there’s one place to look. For most small-business jobs, such as answering enquiries, checking ads or drafting an article, one is enough.",
+        p: "One agent is easier to test, cheaper to run and simpler to fix. When something goes wrong there’s one place to look. For most small-business jobs, such as answering enquiries, checking ads or drafting an article, one is enough. It’s how we start every [custom AI agent](/services/ai-agents).",
       },
       { h: "When to split the job" },
       {
@@ -80,7 +86,7 @@ export const posts: Post[] = [
       },
       { h: "Someone has to be in charge" },
       {
-        p: "When two agents disagree, a person should decide, at least until you know which one tends to be right. Put that decision in front of someone who knows the business, show them both answers, and keep a record of what they chose. After a few weeks you’ll have a rule.",
+        p: "When two agents disagree, a person should decide, at least until you know which one tends to be right. Put that decision in front of someone who knows the business, show them both answers, and keep a record of what they chose. After a few weeks you’ll have a rule. If nobody has time to watch for that, it’s a job you can [hand to someone](/services/managed-ai).",
       },
     ],
   },
@@ -112,7 +118,10 @@ export const posts: Post[] = [
       },
       { h: "Then loosen it" },
       {
-        p: "Count how often you change what the agent wrote. If it’s been weeks since you edited a certain kind of reply, let that kind go out alone and keep reading the log. If you start finding mistakes again, take it back.",
+        p: "Count how often you change what the agent wrote. If it’s been weeks since you edited a certain kind of reply, let that kind go out alone and keep reading the log. If you start finding mistakes again, take it back. That’s step four of [how we work](/how-it-works).",
+      },
+      {
+        p: "Not sure which of the five apply to you? Working that out is the first thing we do in an [AI audit](/services/ai-consulting).",
       },
     ],
   },
@@ -120,21 +129,47 @@ export const posts: Post[] = [
     slug: "ai-receptionist-cost-australia",
     title: "What does an AI receptionist cost in Australia?",
     summary: "Published prices run from about $50 to $500 a month. Here’s what moves the number, and when a person is still cheaper.",
+    published: "2026-12-25",
     updated: "2026-12-25",
     service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
     blocks: [
       {
         p: "Most small businesses will pay between $50 and $500 a month for an AI that answers the phone. That comes from price guides published in Australia in 2026. Nearly all of them are written by companies that sell one, so treat the figures as a rough guide and ask for a written quote.",
       },
+      {
+        p: "Ours is priced differently. You pay once: $249 for a demo, $1,999 to set up one line, or $10,000 for several, including GST. Call charges go to the phone provider.",
+      },
       { h: "The going rates" },
       {
-        list: [
-          "Set it up yourself: about $49 to $99 a month, sometimes less with few minutes included",
-          "Someone sets it up and looks after it: about $149 to $497 a month, with $299 in the middle of one survey",
-          "Set-up fee: often nothing, otherwise about $500 to $2,500",
-          "Pay as you go: around 27.5 cents a minute at one provider, with no monthly fee",
-          "Going over your limit: about $2.50 to $3 a call at the ones that charge by the call",
-        ],
+        table: {
+          caption: "What AI receptionists and people cost to answer the phone in Australia, December 2026",
+          head: ["", "Each month", "Set-up", "Watch for"],
+          rows: [
+            ["Set it up yourself", "About $49 to $99", "Often nothing", "Few minutes included on the cheapest plans"],
+            [
+              "Someone runs it for you",
+              "About $149 to $497",
+              "Nothing, or about $500 to $2,500",
+              "About $2.50 to $3 a call over your limit",
+            ],
+            ["Pay as you go", "No monthly fee at one provider", "Ask", "Around 27.5 cents a minute"],
+            [
+              "[Humanloop](/services/ai-voice-receptionist)",
+              "No monthly fee to us",
+              "$1,999 for one line",
+              "Call charges, paid to the phone provider",
+            ],
+            ["Human answering service", "From about $25 to $50, up to $800 or more", "Ask", "A charge for each call"],
+            ["Your own receptionist", "About $5,200 to $6,800, with super and leave", "Hiring and training", "Lunch, holidays and 2am"],
+          ],
+        },
+      },
+      { h: "Pay monthly or pay once?" },
+      {
+        p: "A monthly service is the cheaper way to find out if you like it. You can stop, and someone else keeps it running. Over a couple of years it can cost more than paying once.",
+      },
+      {
+        p: "Say you pay $299 a month. After seven months you’ve spent $2,093, about what we charge to set up one line. After that, the monthly bill keeps coming and ours doesn’t. You’d still pay for calls, and for any changes you want us to make later. If you’d only use it for a season, take the monthly one.",
       },
       { h: "What a person costs" },
       {
@@ -156,6 +191,18 @@ export const posts: Post[] = [
       {
         p: "Count last month’s missed calls. Say it’s 40, and one in ten would have booked a $300 job. That’s $1,200, and it makes a $300 bill easy to justify. If you missed six, leave it for now. Those numbers are an example, so use yours.",
       },
+      {
+        p: "Or take a plumber who misses three calls a week, about 13 a month. If one in five was a $250 job, that’s around $650 a month going to someone else. Again, made-up numbers. The sum is what matters.",
+      },
+      { h: "Costs people forget" },
+      {
+        list: [
+          "Call charges and call forwarding, which your phone company may bill separately",
+          "Connecting it to your job or booking system",
+          "Changing what it says when your prices or hours change",
+          "Someone’s time to read the summaries, above all in the first few weeks",
+        ],
+      },
       { h: "Ask before you sign" },
       {
         list: [
@@ -165,6 +212,9 @@ export const posts: Post[] = [
           "Do I keep my number if I leave?",
           "Where are recordings stored, and for how long?",
         ],
+      },
+      {
+        p: "Want it to ring people back as well? That’s a separate job, with its own rules. See [AI outbound calls](/services/ai-outbound-calls).",
       },
     ],
     sources: [
@@ -179,6 +229,7 @@ export const posts: Post[] = [
     slug: "ai-ugc-ads-australia-rules",
     title: "Can you use AI people in your ads?",
     summary: "Yes, until one of them pretends to be a customer. How to use AI presenters without making a fake testimonial.",
+    published: "2026-12-25",
     updated: "2026-12-25",
     service: { label: "Our UGC product video ads", href: "/services/ai-ugc-video-ads" },
     blocks: [

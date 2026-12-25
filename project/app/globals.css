@@ -102,6 +102,22 @@
     line-height: 0.95;
     letter-spacing: -0.04em;
   }
+  @media (max-width: 359px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* What we are, above the headline. On short screens it sits under the beam, where there's room. */
+  .hero-key {
+    @apply mb-4 block text-base font-medium leading-tight tracking-normal text-white/75 sm:mb-6 sm:text-xl;
+  }
+  @media (max-height: 700px), (min-width: 640px) and (max-height: 840px) {
+    .hero-key {
+      @apply absolute inset-x-0 mb-0 sm:mb-0;
+      top: calc(100% + 3.5rem);
+    }
+  }
 
   .title-2 {
     @apply font-display font-semibold;
@@ -741,5 +757,49 @@
   }
   .file {
     transition: none;
+  }
+}
+
+/* Side-by-side tables. On a phone each row is its own list, with the column name beside each answer. */
+.compare {
+  @apply w-full border-collapse text-left text-[1.0625rem] leading-snug;
+}
+.compare th,
+.compare td {
+  @apply border-b py-4 pr-6 align-top;
+}
+.compare th,
+.compare td {
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+.compare thead th {
+  border-color: currentColor;
+  @apply border-b-2 border-current font-display text-xl font-semibold tracking-tight;
+}
+.compare tbody th {
+  @apply font-semibold;
+}
+@media (max-width: 639px) {
+  .compare thead {
+    @apply sr-only;
+  }
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare tbody th {
+    display: block;
+  }
+  .compare tr {
+    @apply border-t-2 border-current py-5;
+  }
+  .compare tbody th {
+    @apply border-0 pb-2 pt-0 font-display text-xl tracking-tight;
+  }
+  .compare td {
+    @apply grid grid-cols-[8.5rem_1fr] gap-x-4 border-0 py-1.5 pr-0;
+  }
+  .compare td::before {
+    content: attr(data-label);
+    opacity: 0.7;
   }
 }

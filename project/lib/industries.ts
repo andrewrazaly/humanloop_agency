@@ -7,8 +7,14 @@ export type Industry = {
   jobs: { title: string; agent: string; you: string; service: string }[];
   care: { title: string; body: string }[];
   exampleId: string;
-  metaTitle: string;
-  metaDescription: string;
+  /** How the first job goes, start to finish. Can hold links. */
+  first: { title: string; body: string }[];
+  /** The service whose three packages are shown as the price. */
+  priced: { service: string; title: string };
+  faqs: { q: string; a: string }[];
+  more: string[];
+  /** Date the words on the page last changed. Used in the sitemap, so keep it true. */
+  updated: string;
 };
 
 export const industries: Industry[] = [
@@ -17,7 +23,7 @@ export const industries: Industry[] = [
     name: "Law firms",
     headline: "More of the right matters. Less typing at night.",
     intro:
-      "Enquiries arrive when solicitors are in court, in meetings or at dinner. We build agents that get the reply, the article and the follow-up ready, and leave the judgement with the people who hold the practising certificates.",
+      "Enquiries arrive when solicitors are in court, in meetings or at dinner. We build AI agents that sort them, check for conflicts and draft the reply, the follow-up and the article. A solicitor approves anything that goes to a client.",
     queue: [
       "Enquiry forms nobody has opened since Friday",
       "The article you meant to write when the law changed",
@@ -56,16 +62,65 @@ export const industries: Industry[] = [
       { title: "A record", body: "Who approved what, and when, is written down every time." },
     ],
     exampleId: "law",
-    metaTitle: "AI automation for law firms",
-    metaDescription:
-      "AI agents that handle enquiry intake, follow-up, articles and Google Ads for Australian law firms. A lawyer approves everything that goes out.",
+    first: [
+      {
+        title: "We listen first",
+        body: "Whoever opens the enquiries now shows us what they do with them: which matters you take, which you refer on, and what gets asked before anyone books a time.",
+      },
+      {
+        title: "You draw the line",
+        body: "Together we write down what the agent can read, what it can say, and the words that make it stop. “Am I liable?” stops it. So does anyone who sounds distressed.",
+      },
+      {
+        title: "It practises on old ones",
+        body: "It drafts replies to enquiries you’ve already answered. You compare its version with yours, mark what’s wrong, and we fix it before it sees a new one.",
+      },
+      {
+        title: "Then real ones, with approval",
+        body: "Each morning there’s a short queue of drafts to approve, change or bin. Nothing goes out on its own unless you decide it should. Here’s [how that handover works](/how-it-works).",
+      },
+    ],
+    priced: { service: "lead-management", title: "What enquiry intake costs" },
+    faqs: [
+      {
+        q: "Will it give our clients legal advice?",
+        a: "No. It drafts, sorts and schedules. When a question needs legal judgement it stops, and a solicitor answers. Anything about a client’s position is read by a solicitor before it leaves.",
+      },
+      {
+        q: "What happens to confidential information?",
+        a: "Before we build anything, we write down which inboxes, folders and fields the agent can read, where that information goes and how long it’s kept. You approve the list. If your professional rules, a client or your insurer say something can’t go into an outside system, it stays out. Your law society’s guidance on AI is worth reading too, because it keeps changing.",
+      },
+      {
+        q: "Can it check for conflicts?",
+        a: "It can compare the names in a new enquiry with the list you give it and flag anything close, spelling mistakes included. A person decides whether it’s a real conflict.",
+      },
+      {
+        q: "Does it work with our practice management system?",
+        a: "Tell us which one you use and we’ll check before you pay for anything. If it has a way for other software to connect, we can usually use it. If it doesn’t, we can start with your website form and your inbox.",
+      },
+      {
+        q: "We’re a small firm. Is it worth it?",
+        a: "It depends how many enquiries go cold. Count the ones from last month that waited more than a day for a reply. If it’s one or two, keep doing it by hand. We’ll say so if you ask us.",
+      },
+      {
+        q: "How do we know what it did?",
+        a: "Every run leaves a log: what came in, what it drafted, who approved it and when. You choose how long it’s kept.",
+      },
+    ],
+    more: [
+      "Phones ringing out while you’re in court? See the [AI voice receptionist](/services/ai-voice-receptionist).",
+      "Contracts and briefs piling up? See [document processing](/services/document-processing).",
+      "Not sure where to start? An [AI audit](/services/ai-consulting) ranks the jobs for you.",
+      "Watch more jobs run, step by step, on the [examples page](/examples).",
+    ],
+    updated: "2026-12-25",
   },
   {
     slug: "online-stores",
     name: "Online stores",
     headline: "Run the store. Not the inbox.",
     intro:
-      "In a small store the same few people do ads, email, support and product listings. We build agents that take the repeat work from each role, so the people who know the product can spend their day on it.",
+      "In a small store the same few people do ads, email, support and product listings. We build AI agents that take the repeat work: drafting support replies, checking ad spend, writing listings and watching competitors. You approve the refunds, discounts and budgets.",
     queue: [
       "“Where’s my order?” for the ninth time today",
       "Forty new products with no descriptions",
@@ -104,9 +159,58 @@ export const industries: Industry[] = [
       { title: "Busy season", body: "You can turn any step back to manual in the middle of a sale." },
     ],
     exampleId: "refund",
-    metaTitle: "AI automation for online stores",
-    metaDescription:
-      "AI agents for ecommerce support, ads, product listings and competitor tracking. Your team approves refunds, budgets and creative.",
+    first: [
+      {
+        title: "We read your inbox",
+        body: "We start with about 100 past tickets and count what people ask. In most shops a few questions come up again and again, and those are the ones to hand over first.",
+      },
+      {
+        title: "You set the limits",
+        body: "What it can promise, when a refund needs you, and which customers always get a person. Faulty items and anyone upset go straight to your team.",
+      },
+      {
+        title: "It learns how you talk",
+        body: "It drafts answers to old tickets, and you compare them with what you really sent. Too stiff, too chirpy, wrong about shipping: you tell us, and it becomes a rule.",
+      },
+      {
+        title: "Then live, one topic at a time",
+        body: "“Where’s my order?” first, because the answer is a fact. The harder topics follow once you trust it. Here’s [how that handover works](/how-it-works).",
+      },
+    ],
+    priced: { service: "ai-customer-support", title: "What support costs" },
+    faqs: [
+      {
+        q: "Can AI answer customer emails by itself?",
+        a: "It can, but don’t start there. At first it drafts and you press send. When you’ve stopped changing a certain kind of reply, let that kind go out alone. You can take it back at any time.",
+      },
+      {
+        q: "Will it give refunds without asking?",
+        a: "Not unless you set a limit. It looks up the order, checks your returns policy and tells you what it suggests. Customers have rights under Australian consumer law whatever a store’s policy says, so anything about a faulty item goes to a person.",
+      },
+      {
+        q: "Does it work with our store software?",
+        a: "Tell us what your store, helpdesk and email run on, and we’ll check before you pay for anything. If other software can connect to it, we can usually use it.",
+      },
+      {
+        q: "Will the product descriptions sound like us?",
+        a: "They’ll be close, then you edit them. We give it writing you already like and a list of words you’d never use. It works from your supplier’s facts, and it leaves a gap where it doesn’t know a size or a material.",
+      },
+      {
+        q: "What happens in a big sale?",
+        a: "You choose. Some stores want it doing more when the inbox fills up. Others switch everything back to approval because a mistake costs more that week. Either way takes a minute to change.",
+      },
+      {
+        q: "We only have a few orders a day. Is it worth it?",
+        a: "Maybe not for support yet. Listings or product photos might save you more time. If nothing would pay for itself, we’ll tell you.",
+      },
+    ],
+    more: [
+      "Need photos and listings for new stock? See [AI product photography](/services/ai-product-photography).",
+      "Need videos for your ads? See [UGC product video ads](/services/ai-ugc-video-ads).",
+      "Carts left behind? See [AI email marketing](/services/email-marketing).",
+      "Watch more jobs run, step by step, on the [examples page](/examples).",
+    ],
+    updated: "2026-12-25",
   },
 ];
 

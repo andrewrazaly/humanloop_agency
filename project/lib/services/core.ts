@@ -43,10 +43,8 @@ export const core: Service[] = [
       { q: "Who owns the ad account?", a: "You do. We work inside your account and you keep it, with its history, if we part ways." },
     ],
     related: ["paid-social-ads", "web-design", "content-generation"],
+    more: ["Run a practice? See [AI automation for law firms](/industries/law-firms)."],
     updated: "2026-12-25",
-    metaTitle: "AI search ads management in Brisbane",
-    metaDescription:
-      "An AI agent checks your Google Ads every day, finds wasted spend and drafts the fix. You approve every budget change and every new ad.",
   },
   {
     slug: "content-generation",
@@ -86,9 +84,11 @@ export const core: Service[] = [
       { q: "How many articles a month?", a: "As many as someone on your side can check properly. For most businesses that’s two to four." },
     ],
     related: ["ai-search-visibility", "social-media-content", "email-marketing"],
+    more: [
+      "Writing about legal changes? See [AI automation for law firms](/industries/law-firms).",
+      "Want to be quoted by ChatGPT as well? That’s [AI search visibility](/services/ai-search-visibility).",
+    ],
     updated: "2026-12-25",
-    metaTitle: "AI SEO content with a human editor",
-    metaDescription: "An AI agent researches topics and drafts articles in your tone of voice, with sources. You check, edit and publish.",
   },
   {
     slug: "lead-management",
@@ -131,9 +131,8 @@ export const core: Service[] = [
       },
     ],
     related: ["ai-voice-receptionist", "database-reactivation", "workflow-automation"],
+    more: ["Enquiries from people who need a lawyer? See [AI automation for law firms](/industries/law-firms)."],
     updated: "2026-12-25",
-    metaTitle: "AI lead management and follow-up",
-    metaDescription: "An AI agent reads every enquiry, drafts the reply, follows up and books meetings. You approve what gets sent.",
   },
   {
     slug: "ai-agents",
@@ -176,10 +175,11 @@ export const core: Service[] = [
       { q: "Can several agents work together?", a: "Yes, when the job needs it. One agent is easier to test and fix, so we start there." },
     ],
     related: ["ai-consulting", "managed-ai", "workflow-automation"],
+    more: [
+      "Thinking about more than one? Read [one agent or several](/blog/ai-agent-collaboration-multi-agent-orchestration).",
+      "Curious which model earns most? Read [our research page](/research).",
+    ],
     updated: "2026-12-25",
-    metaTitle: "Custom AI agents, built in Brisbane",
-    metaDescription:
-      "We build AI agents around one job in your business, connect them to your tools and mark the points where a person has to approve.",
   },
   {
     slug: "app-development",
@@ -227,7 +227,5 @@ export const core: Service[] = [
     ],
     related: ["web-design", "ai-reporting", "workflow-automation"],
     updated: "2026-12-25",
-    metaTitle: "App development with AI built in",
-    metaDescription: "Customer portals, dashboards and internal tools with automation wired in. Designed and built in Brisbane.",
   },
 ];

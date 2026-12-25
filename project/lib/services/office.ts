@@ -49,9 +49,6 @@ export const office: Service[] = [
       { q: "Does it pay the bills?", a: "No. It prepares them. A person approves every payment in your bank or accounting system." },
     ],
     related: ["workflow-automation", "document-processing", "ai-reporting"],
-    metaTitle: "AI bill and receipt processing for Xero",
-    metaDescription:
-      "An AI agent collects bills, reads and codes them, matches purchase orders and blocks changed bank details. Your bookkeeper approves.",
     updated: "2026-12-25",
   },
   {
@@ -102,9 +99,6 @@ export const office: Service[] = [
       },
     ],
     related: ["document-processing", "ai-agents", "managed-ai"],
-    metaTitle: "Workflow and CRM automation in Brisbane",
-    metaDescription:
-      "We connect the tools you already use so jobs, invoices, folders and CRM records update themselves. Simple rules first, AI where it helps.",
     updated: "2026-12-25",
   },
   {
@@ -152,9 +146,6 @@ export const office: Service[] = [
       { q: "Is this legal advice?", a: "No. It finds and lists. What a clause means for you is a question for your lawyer." },
     ],
     related: ["ai-knowledge-base", "invoice-processing", "tender-writing"],
-    metaTitle: "AI document processing and data extraction",
-    metaDescription:
-      "An AI agent reads contracts, forms and scans, pulls out the details and flags what’s missing, with a link to the exact page. You make the call.",
     updated: "2026-12-25",
   },
   {
@@ -207,9 +198,6 @@ export const office: Service[] = [
       },
     ],
     related: ["ai-chatbots", "document-processing", "ai-training"],
-    metaTitle: "AI knowledge base for your company documents",
-    metaDescription:
-      "One search box over your policies, manuals and past jobs. Answers in plain words, shows the source and respects who’s allowed to see what.",
     updated: "2026-12-25",
   },
   {
@@ -273,9 +261,6 @@ export const office: Service[] = [
       ],
     },
     related: ["workflow-automation", "document-processing", "ai-training"],
-    metaTitle: "AI recruitment admin and applicant sorting",
-    metaDescription:
-      "An AI agent checks applications against your must-haves, books interviews and drafts a reply to everyone. People make every hiring decision.",
     updated: "2026-12-25",
   },
   {
@@ -323,9 +308,6 @@ export const office: Service[] = [
       },
     ],
     related: ["document-processing", "ai-knowledge-base", "ai-agents"],
-    metaTitle: "AI tender and proposal writing help",
-    metaDescription:
-      "An AI agent lists every tender requirement, finds your best past answers and drafts each section. You set the price and check every claim.",
     updated: "2026-12-25",
   },
   {
@@ -373,9 +355,6 @@ export const office: Service[] = [
       { q: "Who can see it?", a: "Whoever you choose, by page. Payroll and margins can stay with two people." },
     ],
     related: ["invoice-processing", "workflow-automation", "app-development"],
-    metaTitle: "AI reporting and business dashboards",
-    metaDescription:
-      "An AI agent pulls your sales, ads, jobs and cash figures, checks they agree and explains what changed in three sentences every Monday.",
     updated: "2026-12-25",
   },
   {
@@ -422,9 +401,6 @@ export const office: Service[] = [
       { q: "Does it replace my EA?", a: "No. Give it to your EA. They’ll get more out of it than you will." },
     ],
     related: ["ai-agents", "workflow-automation", "ai-training"],
-    metaTitle: "AI executive assistant for business owners",
-    metaDescription:
-      "An AI agent that sorts your inbox, drafts replies, briefs you before meetings and turns notes into tasks. Nothing is sent until you approve it.",
     updated: "2026-12-25",
   },
 ];

@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
 import { NextStep, PageIntro, ServiceIndex } from "@/components/site/sections";
 import { services } from "@/lib/services";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI agency services",
-  description:
-    "Every AI service we offer, from UGC video ads and web design to voice receptionists, workflow automation and custom agents. From $249.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = pageMeta("/services");
 
 export default function ServicesPage() {
   return (
     <>
-      <PageIntro title={`${services.length} services. One rule.`}>
+      <PageIntro title={`${services.length} AI services. One rule.`}>
         <p>The agent does the work and a person signs it off. Pick the job that&rsquo;s taking up the most time.</p>
       </PageIntro>
       <div className="wrap pb-24 lg:pb-32">

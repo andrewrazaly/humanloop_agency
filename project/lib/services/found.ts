@@ -9,7 +9,7 @@ export const found: Service[] = [
     formLabel: "AI search visibility",
     headline: "Be the answer, not the tenth link.",
     intro:
-      "People now ask ChatGPT, Gemini, Perplexity and Google’s AI answers who to call. We check what those tools say about you, fix what’s wrong or missing, and give them something worth quoting.",
+      "People now ask ChatGPT, Gemini, Perplexity and Google’s AI answers who to call. We check what those tools say about you, fix what’s wrong or missing, and give them something worth quoting. You’ll see it called generative engine optimisation (GEO) or answer engine optimisation (AEO). It’s the same job.",
     agent: "Asks the AI tools your customers’ questions every week. Records who gets named and which pages get quoted.",
     you: "The facts about your business, and every page before it changes.",
     agentJobs: [
@@ -49,9 +49,7 @@ export const found: Service[] = [
       },
     ],
     related: ["content-generation", "web-design", "review-management"],
-    metaTitle: "AI search visibility (GEO) in Australia",
-    metaDescription:
-      "Find out what ChatGPT, Gemini and Google’s AI answers say about your business, fix what’s wrong and give them something worth quoting.",
+    more: ["See the kind of page AI tools can quote: [our research](/research), with every source listed."],
     updated: "2026-12-25",
   },
   {
@@ -106,9 +104,6 @@ export const found: Service[] = [
       },
     ],
     related: ["ai-ugc-video-ads", "ai-search-ads", "lead-management"],
-    metaTitle: "AI-run Facebook, Instagram and TikTok ads",
-    metaDescription:
-      "An AI agent watches your paid social ads daily, spots the tired ones and drafts the next test. You approve every ad and every budget change.",
     updated: "2026-12-25",
   },
   {
@@ -155,9 +150,6 @@ export const found: Service[] = [
       { q: "How many posts a week?", a: "As many as you have something to say about. Two honest posts beat ten filler ones." },
     ],
     related: ["ai-video-production", "content-generation", "review-management"],
-    metaTitle: "AI social media content, approved by you",
-    metaDescription:
-      "An AI agent turns your week’s photos, jobs and questions into social posts in your own voice. Your team approves the lot in one sitting.",
     updated: "2026-12-25",
   },
   {
@@ -217,9 +209,7 @@ export const found: Service[] = [
       sources: [{ label: "ACMA: avoid sending spam", href: "https://www.acma.gov.au/avoid-sending-spam" }],
     },
     related: ["database-reactivation", "content-generation", "ai-product-photography"],
-    metaTitle: "AI email marketing for stores and services",
-    metaDescription:
-      "An AI agent groups your list and drafts newsletters, cart reminders and win-back emails. You choose the offers and approve each one.",
+    more: ["Selling online? See [AI automation for online stores](/industries/online-stores)."],
     updated: "2026-12-25",
   },
 ];

@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
 import { ourTests, proofs, studies, type Study } from "@/lib/research";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Which AI model makes the most money?",
-  description:
-    "What happened when AI models were given money and a goal: published results, what they prove, and the tests Humanloop plans to run.",
-  alternates: { canonical: "/research" },
-};
+export const metadata = pageMeta("/research");
 
 const faqs = [
   {

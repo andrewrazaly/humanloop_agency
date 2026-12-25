@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Rich } from "@/components/site/rich";
 import { serviceGroups, services } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,9 @@ export function FileBoxes() {
           ))}
         </ul>
       </div>
+      <p className="lede mx-auto max-w-[44rem] px-4 pt-12 text-center text-white/75 sm:px-6 lg:pt-16">
+        <Rich text="Run a [law firm](/industries/law-firms) or an [online store](/industries/online-stores)? Start there. Not sure what to hand over? We’ll [rank the jobs for you](/services/ai-consulting). Only here about the phones? See [what an AI receptionist costs](/blog/ai-receptionist-cost-australia)." />
+      </p>
     </section>
   );
 }

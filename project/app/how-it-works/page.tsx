@@ -1,18 +1,14 @@
-import type { Metadata } from "next";
 import { Loop } from "@/components/site/loop";
 import { NextStep, PageIntro } from "@/components/site/sections";
 import { control, process } from "@/lib/process";
+import { getSeo, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How it works",
-  description: "How we map a job, build an agent for it, run it beside your team and let you decide what it can do alone.",
-  alternates: { canonical: "/how-it-works" },
-};
+export const metadata = pageMeta("/how-it-works");
 
 export default function HowItWorksPage() {
   return (
     <>
-      <PageIntro title="We automate the job. You keep the say.">
+      <PageIntro title="We automate the job. You keep the say." keyline={getSeo("/how-it-works").keyline}>
         <p>One job at a time, in four steps. You approve everything at the start and hand over more only when you&rsquo;re ready.</p>
       </PageIntro>
       <div className="wrap">
@@ -43,7 +39,9 @@ export default function HowItWorksPage() {
       <section className="on-light bg-paper text-black">
         <div className="wrap py-20 lg:py-28">
           <h2 className="title-2 max-w-[20ch]">Three settings for every step</h2>
-          <p className="lede mt-5 max-w-2xl text-black/75">You choose one for each step of the job, not for the whole thing. Change it any day you like.</p>
+          <p className="lede mt-5 max-w-2xl text-black/75">
+            You choose one for each step of the job, not for the whole thing. Change it any day you like.
+          </p>
           {/* Subgrid keeps the sage row level when the text above it wraps. */}
           <div className="mt-12 grid gap-y-10 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-0">
             {control.map((c) => (
@@ -73,8 +71,14 @@ export default function HowItWorksPage() {
         <h2 className="title-2 lg:col-span-5">When it gets something wrong</h2>
         <div className="lede space-y-5 text-white/80 lg:col-span-7">
           <p>It will, sometimes. That&rsquo;s why a person sees the work before your customer does.</p>
-          <p>When you reject a draft, we ask why and write the answer down as a rule. If a step you&rsquo;d let run alone starts slipping, it goes back to asking first.</p>
-          <p>Every run keeps a log: what the agent read, what it wrote, who approved it and when. If you ever need to explain a decision, the record is there.</p>
+          <p>
+            When you reject a draft, we ask why and write the answer down as a rule. If a step you&rsquo;d let run alone starts slipping, it
+            goes back to asking first.
+          </p>
+          <p>
+            Every run keeps a log: what the agent read, what it wrote, who approved it and when. If you ever need to explain a decision, the
+            record is there.
+          </p>
         </div>
       </section>
 

@@ -9,7 +9,7 @@ export const advise: Service[] = [
     formLabel: "AI consulting",
     headline: "Find out what’s worth automating.",
     intro:
-      "Most AI projects fail before they start, by picking the wrong job. We spend time with the people who do the work, count the hours, and give you a short list in order: do this, wait on that, don’t touch this one.",
+      "Looking for an AI consultant in Brisbane? Ask them what they’d leave alone. We spend time with the people who do the work, count the hours, and give you a short list in order: do this, wait on that, don’t touch this one.",
     agent: "Times the steps, reads the process documents and works out the costs.",
     you: "Where the business is going, and what stays human.",
     agentJobs: [
@@ -62,9 +62,10 @@ export const advise: Service[] = [
       ],
     },
     related: ["ai-training", "workflow-automation", "ai-agents"],
-    metaTitle: "AI consulting and audits in Brisbane",
-    metaDescription:
-      "We find the jobs worth automating, cost them and put them in order, including the ones to leave alone. Privacy and risk review included.",
+    more: [
+      "Read [where to put the person: five places an agent should stop](/blog/building-ethical-ai-responsible-automation-framework).",
+      "See [how we take one job from map to handover](/how-it-works).",
+    ],
     updated: "2026-12-25",
   },
   {
@@ -109,9 +110,6 @@ export const advise: Service[] = [
       },
     ],
     related: ["ai-consulting", "ai-knowledge-base", "ai-executive-assistant"],
-    metaTitle: "AI training for staff in Brisbane and online",
-    metaDescription:
-      "Practical AI training using your team’s own tasks. How to get useful work out of it, how to catch its mistakes and what never to paste in.",
     updated: "2026-12-25",
   },
   {
@@ -158,9 +156,7 @@ export const advise: Service[] = [
       { q: "Can we do this ourselves?", a: "Yes. We can set up the tests and train someone on your team to run them." },
     ],
     related: ["ai-agents", "ai-consulting", "workflow-automation"],
-    metaTitle: "AI agent monitoring and maintenance",
-    metaDescription:
-      "We test your AI agents against known answers, watch the running costs and try new models on your work before you switch. For agents anyone built.",
+    more: ["Read [where a person should approve an agent’s work](/blog/building-ethical-ai-responsible-automation-framework)."],
     updated: "2026-12-25",
   },
   {
@@ -207,9 +203,7 @@ export const advise: Service[] = [
       { q: "Should we match every price change?", a: "Usually not. The point is to choose, instead of finding out from a customer." },
     ],
     related: ["ai-consulting", "ai-reporting", "ai-search-visibility"],
-    metaTitle: "AI competitor and market research",
-    metaDescription:
-      "An AI agent checks your competitors’ prices, offers, ads and reviews every week and reports only what changed, with a source for every claim.",
+    more: ["Watching other shops’ prices? See [AI automation for online stores](/industries/online-stores)."],
     updated: "2026-12-25",
   },
 ];
