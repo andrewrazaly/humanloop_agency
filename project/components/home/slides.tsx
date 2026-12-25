@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { RunDemo } from "@/components/site/run-demo";
 import { studies } from "@/lib/research";
 import { cn } from "@/lib/utils";
 import { Bottle, Scene, type SceneName } from "./scenes";
@@ -29,15 +28,6 @@ function Say({ title, className, ...rest }: AsideProps & { title: string }) {
       <h2 className="title-2">{title}</h2>
       <Aside {...rest} className={rest.children ? "mt-4" : undefined} />
     </div>
-  );
-}
-
-export function DemoSlide() {
-  return (
-    <>
-      <Say title="This one’s waiting on you." className="mb-5" />
-      <RunDemo />
-    </>
   );
 }
 
@@ -345,7 +335,10 @@ export function SplitSlide() {
           <li key={s.step} className="flex flex-1 flex-col">
             <h3 className="mb-2 font-display text-lg font-semibold tracking-tight lg:text-2xl">{s.step}</h3>
             <div className="split flex min-h-[5.25rem] flex-1 overflow-hidden rounded-xl leading-snug text-black lg:flex-col">
-              <div className="split-part order-2 bg-sage lg:order-2" style={{ "--s": s.you, "--d": `${i * 180}ms` } as React.CSSProperties}>
+              <div
+                className="split-part order-2 bg-sage max-lg:min-w-[5.75rem]"
+                style={{ "--s": s.you, "--d": `${i * 180}ms` } as React.CSSProperties}
+              >
                 <p className="p-3 text-[0.9375rem] lg:p-4 lg:text-[1.0625rem]">{s.yours}</p>
               </div>
               {s.agents && (

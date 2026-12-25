@@ -293,6 +293,39 @@
   }
 }
 
+/* Service folders standing in their boxes: see components/home/file-boxes.tsx */
+.file {
+  --pitch: 2.875rem;
+  position: relative;
+  height: var(--pitch);
+  filter: drop-shadow(0 -2px 3px rgb(0 0 0 / 0.28));
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 1024px) {
+  .file {
+    --pitch: clamp(3.125rem, 6.4svh, 3.75rem);
+  }
+}
+/* Runs on behind the next folder, so there's no gap when this one is lifted. */
+.file-sheet {
+  height: calc(var(--pitch) + 1rem);
+}
+.file-tab {
+  display: block;
+  height: 0.5rem;
+  width: 30%;
+  margin-left: calc(4% + var(--at) * 31%);
+  border-radius: 0.375rem 0.375rem 0 0;
+}
+.file:hover,
+.file:focus-visible {
+  transform: translateY(-0.75rem);
+}
+.file:hover > *,
+.file:focus-visible > * {
+  background-color: #fff;
+}
+
 /* Pictures draw themselves once, when their card lands. Without the deck they're simply there. */
 .grow-x {
   transform-origin: 0 50%;
@@ -351,6 +384,11 @@
   }
   .split-part.bg-white {
     flex-grow: 0.001;
+  }
+  /* Squeezed shut, its words would wrap and make the card taller than it ends up. */
+  .split-part.bg-white > * {
+    position: absolute;
+    opacity: 0;
   }
   .reveal-pen .pen-stroke {
     stroke-dashoffset: var(--len);
@@ -475,5 +513,8 @@
   .slide[data-live] .play,
   .units > span {
     animation: none;
+  }
+  .file {
+    transition: none;
   }
 }

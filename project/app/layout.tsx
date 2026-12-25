@@ -46,12 +46,12 @@ const organisation = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className="scroll-smooth">
-      <body className={`${inter.className} ${display.variable} ${mono.variable} ${pen.variable} antialiased`}>
+      <body className={`bg-black ${inter.className} ${display.variable} ${mono.variable} ${pen.variable} antialiased`}>
         <a href="#main" className="sr-only z-[60] bg-sage px-5 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
         <Header nav={mainNav} />
-        <main id="main" className="on-dark min-h-screen bg-black text-white relative overflow-x-clip">
+        <main id="main" className="on-dark min-h-screen bg-black text-white relative flow-root overflow-x-clip">
           {children}
         </main>
         <Footer />

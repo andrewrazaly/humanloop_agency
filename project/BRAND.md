@@ -37,9 +37,11 @@ Grey text is white or black at 60 to 75% opacity, not a separate colour.
 2. **The pen.** Hand-drawn rings, ticks and underlines, in `components/site/pen.tsx`. Only on something a person has decided.
 3. **The loop.** One continuous line, half white (agent) and half sage (you). It comes from the logo.
 
-4. **The folder deck.** The homepage is a pile of job folders. Each slides up, lands a little crooked and straightens, and its tab stays in view. One idea per folder: a picture first, one headline, one link. In `components/home/`.
+4. **The folder deck.** The homepage is a pile of job folders. Each slides up, lands a little crooked and straightens, and its tab stays in view. Scrolling always comes to rest on a whole folder. One idea per folder: a picture first, one headline, one link. In `components/home/`.
 
 The drink bottle and its bright scenes are pretend client work. Those colours only appear inside pictures of videos and photos.
+
+5. **The lamp.** A glass bar with a white pill and a glow above it, from the hero. The top menu uses the same one, and on the homepage it follows the folder you're reading.
 
 ## Logo
 
