@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { LevelTable } from "@/components/site/packages";
-import { PricingTable } from "@/components/site/pricing-table";
 import { Faq, NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, serviceGroups } from "@/lib/services";
 
@@ -57,14 +56,6 @@ export default function PricingPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section id="monthly" className="wrap scroll-mt-20 pt-24 lg:pt-32">
-        <h2 className="title-2 max-w-[18ch]">Monthly plans</h2>
-        <p className="lede mb-9 mt-5 max-w-xl text-white/75">
-          For automation, SEO content and email that keep running after they&rsquo;re set up.
-        </p>
-        <PricingTable />
       </section>
 
       <Faq />
