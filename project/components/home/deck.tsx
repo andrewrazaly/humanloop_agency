@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { snapScroll } from "./snap";
 
 export type Tone = "ink" | "paper" | "sage";
-/** `nav` is the item the top menu lights up while this card is showing. */
+/** `nav` is the item the top menu lights up while this card is showing. Its tone tints the glass. */
 export type SlideDef = { id: string; tab: string; nav?: string; tone: Tone; node: React.ReactNode };
 
 const tones: Record<Tone, string> = {
@@ -38,12 +38,12 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     let pins: number[] = [];
     let rests: number[][] = [];
     let frame = 0;
-    let lit: string | undefined;
+    let lit: HTMLElement | undefined;
 
-    const light = (name: string | undefined) => {
-      if (name === lit) return;
-      lit = name;
-      window.dispatchEvent(new CustomEvent("deck:nav", { detail: name }));
+    const light = (card: HTMLElement | undefined) => {
+      if (card === lit) return;
+      lit = card;
+      window.dispatchEvent(new CustomEvent("deck:nav", { detail: card && { nav: card.dataset.nav, tone: card.dataset.tone } }));
     };
 
     const draw = () => {
@@ -63,7 +63,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         card.toggleAttribute("data-live", arrived[i] > 0.4 && out < 0.9);
       });
       const gone = deck.getBoundingClientRect().bottom < vh * 0.4;
-      light(top < 0 || gone ? undefined : cards[top].dataset.nav);
+      light(top < 0 || gone ? undefined : cards[top]);
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(draw);
@@ -146,6 +146,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
           <section
             data-slide
             data-nav={s.nav}
+            data-tone={s.tone}
             className="slide"
             style={{ "--i": i, "--tilt": i % 2 ? "-2.2deg" : "2.2deg" } as React.CSSProperties}
           >

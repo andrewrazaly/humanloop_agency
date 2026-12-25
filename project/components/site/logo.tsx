@@ -13,17 +13,17 @@ export function Logo() {
         transition={{ type: "spring", stiffness: 400, damping: 10 }}
       >
         <Image
-          src="/images/infinity-loop.gif"
+          src="/images/infinity-loop.webp"
           alt=""
           width={32}
           height={32}
-          className="relative w-full h-full object-contain"
+          className="glass-mark relative w-full h-full object-contain"
           priority
           unoptimized
         />
       </motion.div>
       <motion.span
-        className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/70"
+        className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-[rgb(var(--fg))] via-[rgb(var(--fg))] to-[rgb(var(--fg)/0.7)]"
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.2 }}

@@ -41,7 +41,7 @@ Grey text is white or black at 60 to 75% opacity, not a separate colour.
 
 The drink bottle and its bright scenes are pretend client work. Those colours only appear inside pictures of videos and photos.
 
-5. **The lamp.** A glass bar with a white pill and a glow above it, from the hero. The top menu uses the same one, and on the homepage it follows the folder you're reading.
+5. **The lamp.** A glass bar with a white pill and a glow above it, from the hero. The top menu is the same glass: one floating piece that blurs what's behind it, never a filled strip. It turns to light glass with black words over light sections, and on the homepage the lamp follows the folder you're reading.
 
 ## Logo
 
