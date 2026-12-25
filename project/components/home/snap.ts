@@ -209,6 +209,11 @@ export function snapScroll(getStops: () => number[], isOn: () => boolean) {
   };
 
   const onClick = (e: MouseEvent) => {
+    if (skip(e.target, "[data-cue]") && isOn() && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      if (!frame) move(1);
+      return;
+    }
     if (!skip(e.target, "a")) return;
     gesture = false;
     stop();

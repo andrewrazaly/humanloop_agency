@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const WEEKS = 48;
@@ -10,27 +10,55 @@ const money = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD
 /** The visitor's own numbers, drawn as days off the calendar. We don't claim a saving. */
 export function SumSlide() {
   const [hours, setHours] = useState(6);
+  const touched = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
   const [rate, setRate] = useState(45);
   const days = Math.round((hours * WEEKS) / DAY);
 
+  // When the card lands, the hours slide up from one, so it's clear they move.
+  useEffect(() => {
+    const card = root.current?.closest("[data-slide]");
+    if (!card) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const watch = new MutationObserver(() => {
+      if (!card.hasAttribute("data-play")) return;
+      watch.disconnect();
+      if (touched.current || !card.closest("[data-on]")) return;
+      let n = 1;
+      setHours(n);
+      timer = setInterval(() => {
+        if (touched.current || ++n > 6) return clearInterval(timer);
+        setHours(n);
+      }, 220);
+    });
+    watch.observe(card, { attributes: true, attributeFilter: ["data-play"] });
+    return () => {
+      watch.disconnect();
+      clearInterval(timer);
+    };
+  }, []);
+
   return (
-    <div className="grid h-full grid-cols-1 gap-x-14 gap-y-4 sm:gap-y-7 lg:grid-cols-12">
+    <div ref={root} className="grid h-full grid-cols-1 gap-x-14 gap-y-4 sm:gap-y-7 lg:grid-cols-12">
       <div className="flex flex-col justify-between gap-4 sm:gap-7 lg:col-span-5">
         <h2 className="title-2">What’s one job costing you?</h2>
         <div className="space-y-2 sm:space-y-5 lg:space-y-7">
           <Slider
             id="sum-hours"
-            label="Hours a week it takes"
+            label="Hours a week"
             value={hours}
             min={1}
             max={38}
             step={1}
-            onChange={setHours}
+            onChange={(n) => {
+              touched.current = true;
+              setHours(n);
+            }}
             display={`${hours}`}
           />
           <Slider
             id="sum-rate"
-            label="What that person costs an hour"
+            label="Cost an hour"
             value={rate}
             min={25}
             max={200}
@@ -49,7 +77,7 @@ export function SumSlide() {
             {money.format(hours * rate * WEEKS)}
           </span>
           <span className="lede mt-3 block sm:mt-4">
-            a year, and <strong>{days} full working days</strong> of someone’s time.
+            a year. That’s <strong>{days} working days</strong> gone.
           </span>
         </output>
         <div>
@@ -64,7 +92,7 @@ export function SumSlide() {
               />
             ))}
           </div>
-          <p className="mt-2 text-[0.8125rem] sm:mt-3 sm:text-sm">Each square is a working day. A 48-week year has 240.</p>
+          <p className="mt-2 text-[0.8125rem] sm:mt-3 sm:text-sm">One square is one working day.</p>
         </div>
       </div>
     </div>

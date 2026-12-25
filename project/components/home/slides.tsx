@@ -1,101 +1,138 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { studies } from "@/lib/research";
 import { cn } from "@/lib/utils";
 import { Bottle, Scene, type SceneName } from "./scenes";
+import { Agent, Move, Picture, Pop, Story, Track } from "./story";
 
-/** Everything pictured on these slides is a made-up example, except the research chart. */
+/** Everything pictured on these cards is a made-up example, except the research chart. */
 
-type AsideProps = { children?: React.ReactNode; href?: string; link?: string; className?: string };
+const SAGE = "#c3d2a8";
+const PAPER = "#f2f3ec";
+const WATER = "#5bb4dc";
+const GOLD = "#f2c14e";
 
-function Aside({ children, href, link, className }: AsideProps) {
+/** A word or two in a speech bubble. */
+function Bubble({ x, y, w, text, you }: { x: number; y: number; w: number; text: string; you?: boolean }) {
   return (
-    <div className={className}>
-      {children && <p className="lede max-w-md opacity-80">{children}</p>}
-      {href && (
-        <Link href={href} className="group inline-flex min-h-[2.75rem] items-center gap-2 font-semibold sm:mt-2 sm:text-lg">
-          <span className="link">{link}</span>
-          <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1" />
-        </Link>
-      )}
-    </div>
+    <>
+      <rect x={x} y={y} width={w} height="36" rx="18" fill={you ? SAGE : "#000"} stroke="#000" strokeWidth={you ? 3 : 0} />
+      <text x={x + w / 2} y={y + 24} textAnchor="middle" fontSize="16" fill={you ? "#000" : "#fff"}>
+        {text}
+      </text>
+    </>
   );
 }
 
-function Say({ title, className, ...rest }: AsideProps & { title: string }) {
-  return (
-    <div className={className}>
-      <h2 className="title-2">{title}</h2>
-      <Aside {...rest} className={rest.children ? "mt-2.5 sm:mt-4" : undefined} />
-    </div>
-  );
-}
-
-/* ---------- The phone: one call, drawn from left to right ---------- */
-
-const call: { time: string; who: "caller" | "agent" | "you"; label: string; text: string }[] = [
-  { time: "21:40", who: "caller", label: "Caller", text: "There’s water coming through the ceiling!" },
-  { time: "21:41", who: "agent", label: "Agent", text: "I’m the AI on the night phone. Find your water meter and turn the tap off." },
-  { time: "21:42", who: "agent", label: "Agent", text: "Rings the plumber who’s on call tonight" },
-  { time: "21:43", who: "you", label: "Your plumber", text: "Got it. I’m 40 minutes away." },
-  { time: "21:44", who: "agent", label: "Agent", text: "Texts the caller a name and a time" },
-];
-
-// Loud at the start, calm by the end.
-const wave = Array.from({ length: 120 }, (_, i) => {
-  const calm = 1 - (i / 120) * 0.72;
-  const speech = Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21) + Math.sin(i * 1.7) * 0.35);
-  const gap = i % 24 > 21 ? 0.12 : 1;
-  return Math.max(0.05, Math.min(1, speech * calm * gap));
-});
+/* ---------- The phone: a burst pipe, start to finish ---------- */
 
 export function PhoneSlide() {
   return (
-    <div className="flex h-full flex-col justify-between gap-3 sm:gap-8">
-      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
-        <h2 className="title-2 lg:col-span-7">9:40pm. Burst pipe. Someone picks up.</h2>
-        <Aside href="/services/ai-voice-receptionist" link="AI voice receptionist" className="lg:col-span-5">
-          An example call. The agent gets the water off, then gets a person moving.
-        </Aside>
-      </div>
-      <div>
-        <div aria-hidden className="flex h-10 items-center sm:h-44 gap-[2px] sm:gap-1 lg:h-[clamp(5.5rem,calc(62svh-19.5rem),17rem)]">
-          {wave.map((h, i) => (
-            <span
-              key={i}
-              className={cn("wave flex-1 rounded-full", i >= 72 && i < 96 ? "bg-[#7d9150]" : "bg-black", i % 2 === 1 && "hidden sm:block")}
-              style={{ height: `${h * 100}%`, "--d": `${i * 14}ms` } as React.CSSProperties}
+    <Story
+      title="9:40pm. Burst pipe. Someone picks up."
+      line="The AI answers, gets the water off and wakes your plumber."
+      href="/services/ai-voice-receptionist"
+      link="AI voice receptionist"
+    >
+      <Picture
+        seconds={9}
+        label="Water pours through a ceiling. The person inside rings for help. The agent answers and tells them to turn the tap off. The water stops, and the plumber’s van pulls up."
+      >
+        <path d="M42 20a25 25 0 1 0 14 42 21 21 0 0 1-14-42z" />
+        <rect x="28" y="206" width="216" height="166" fill="#fff" />
+        {/* Water, until the tap is turned */}
+        <Move id="ph-pour" at={44} lasts={3} from="opacity:1" to="opacity:0">
+          {[52, 66, 80, 94].map((x, i) => (
+            <rect
+              key={x}
+              x={x}
+              y="208"
+              width="7"
+              height="24"
+              rx="3.5"
+              fill={WATER}
+              className="film-drip"
+              style={{ animationDelay: `${i * -0.17}s` }}
             />
           ))}
-        </div>
-        <ol className="mt-3 grid gap-x-3 gap-y-1.5 sm:mt-5 sm:gap-y-3 lg:grid-cols-5">
-          {call.map((c, i) => (
-            <li
-              key={c.time}
-              className="rise grid grid-cols-[3.25rem_1fr] items-start lg:block"
-              style={{ "--d": `${200 + i * 330}ms` } as React.CSSProperties}
-            >
-              <span className="pt-1.5 font-mono text-sm sm:pt-2.5 lg:block lg:pb-2 lg:pt-0">{c.time}</span>
-              <p
-                className={cn(
-                  "rounded-2xl px-3.5 py-1.5 text-[0.9375rem] leading-snug sm:px-4 sm:py-2.5 sm:text-base lg:min-h-[8.25rem] lg:py-3.5 lg:text-[1.0625rem]",
-                  c.who === "caller" && "border-2 border-black",
-                  c.who === "agent" && "bg-black text-white",
-                  c.who === "you" && "bg-sage",
-                )}
-              >
-                <span className="mr-1.5 text-sm font-semibold opacity-80 sm:mr-0 sm:block">{c.label}</span>
-                {c.text}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
+        </Move>
+        {/* The caller */}
+        <g stroke="#000" strokeWidth="4" fill={SAGE}>
+          <rect x="128" y="294" width="46" height="78" rx="20" />
+          <circle cx="151" cy="272" r="18" />
+          <rect x="166" y="256" width="10" height="26" rx="4" fill="#000" stroke="none" transform="rotate(14 171 269)" />
+        </g>
+        <Track
+          id="ph-flood"
+          origin="0px 370px"
+          stops={[
+            [4, "transform:scaleY(.06)"],
+            [44, "transform:scaleY(1)"],
+            [48, "transform:scaleY(1)", "ease-in-out"],
+            [74, "transform:scaleY(.1)"],
+          ]}
+        >
+          <rect x="30" y="312" width="212" height="58" fill={WATER} opacity=".85" />
+        </Track>
+        <path d="M0 372h400M28 160v212M244 160v212M28 206h216" fill="none" stroke="#000" strokeWidth="6" />
+        <path d="M8 178L136 84l128 94" fill="none" stroke="#000" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <Track
+          id="ph-help"
+          stops={[
+            [4, "transform:scale(.3);opacity:0"],
+            [8, "transform:scale(1.2);opacity:1"],
+            [11, "transform:none;opacity:1"],
+            [18, "transform:none;opacity:1"],
+            [20, "transform:none;opacity:0"],
+          ]}
+        >
+          <text x="182" y="246" fontSize="21" fontWeight="700">
+            Help!
+          </text>
+        </Track>
+        {/* The agent */}
+        <Move id="ph-line" at={18} lasts={5} from="opacity:0" to="opacity:1">
+          <path d="M182 258C196 170 226 84 286 64" fill="none" stroke="#000" strokeWidth="4" strokeDasharray="1 10" strokeLinecap="round" />
+        </Move>
+        <Pop id="ph-agent" at={20}>
+          <Agent x={328} y={56} r={38} />
+        </Pop>
+        <Pop id="ph-say" at={29}>
+          <Bubble x={262} y={106} w={138} text="Turn the tap off" />
+        </Pop>
+        {/* The tap by the front door */}
+        <path d="M246 318h24v14" fill="none" stroke="#000" strokeWidth="7" strokeLinejoin="round" />
+        <Move
+          id="ph-tap"
+          at={36}
+          lasts={9}
+          from="transform:rotate(0deg)"
+          to="transform:rotate(270deg)"
+          origin="270px 300px"
+          ease="ease-in-out"
+        >
+          <circle cx="270" cy="300" r="15" fill={PAPER} stroke="#000" strokeWidth="5" />
+          <path d="M270 285v30M255 300h30" stroke="#000" strokeWidth="5" />
+        </Move>
+        {/* The plumber */}
+        <Pop id="ph-reply" at={52}>
+          <Bubble x={284} y={222} w={116} text="On my way" you />
+        </Pop>
+        <Move id="ph-van" at={58} lasts={16} from="transform:translateX(200px);opacity:0" ease="cubic-bezier(.2,.7,.3,1)">
+          <g stroke="#000" strokeWidth="4" fill={SAGE} strokeLinejoin="round">
+            <path d="M298 352v-28l14-26h22v54z" />
+            <path d="M307 322l8-15h12v15z" fill="#fff" strokeWidth="3" />
+            <rect x="334" y="280" width="64" height="72" rx="6" />
+            <circle cx="318" cy="354" r="15" fill="#000" />
+            <circle cx="376" cy="354" r="15" fill="#000" />
+          </g>
+          <circle cx="318" cy="354" r="5" fill={PAPER} />
+          <circle cx="376" cy="354" r="5" fill={PAPER} />
+        </Move>
+      </Picture>
+    </Story>
   );
 }
 
-/* ---------- Video: a hand of cards ---------- */
+/* ---------- Video: one photo becomes a hand of ads ---------- */
 
 const cuts: { scene: SceneName; hook: string; pick?: boolean }[] = [
   { scene: "beach", hook: "Sand. Salt. Shut lid." },
@@ -107,255 +144,334 @@ const cuts: { scene: SceneName; hook: string; pick?: boolean }[] = [
 
 export function VideoSlide() {
   return (
-    <div className="grid h-full gap-3 max-lg:grid-rows-[auto_1fr] sm:gap-8 lg:grid-cols-12">
-      <Say
-        title="One bottle. Five ads by lunch."
-        href="/services/ai-ugc-video-ads"
-        link="UGC product video ads"
-        className="lg:col-span-4 lg:self-end"
-      >
-        Made with AI from photos of your product. You pick the ones worth paying to run. (We drew these. The bottle isn’t real.)
-      </Say>
+    <Story
+      title="One bottle. Five ads by lunch."
+      line="Send one photo. Pick the ads worth running."
+      href="/services/ai-ugc-video-ads"
+      link="UGC product video ads"
+    >
       <div
-        className="fan lg:col-span-8"
+        className="fan absolute inset-0"
+        style={{ "--D": "8s" } as React.CSSProperties}
         role="img"
-        aria-label="Five vertical video ads for the same drink bottle, each with a different opening line. One is marked as the pick."
+        aria-label="One photo of a drink bottle turns into five video ads, each in a different place. One is marked as the pick."
       >
         {cuts.map((c, i) => (
-          <div
+          <Track
             key={c.scene}
-            className="fan-card"
-            style={{ "--k": i - 2, "--lift": c.pick ? "-7%" : "0%", zIndex: c.pick ? 1 : undefined } as React.CSSProperties}
+            as="div"
+            id={`vd-${c.scene}`}
+            className={cn("fan-card", `fan-${i}`, c.pick && "z-[1]")}
+            stops={[
+              [4, "translate:0 -50%;transform:rotate(0deg) scale(.5);opacity:0"],
+              [24 + i * 4, "translate:0 -50%;transform:rotate(0deg) scale(.5);opacity:0", "cubic-bezier(.2,.9,.25,1.15)"],
+              [34 + i * 4, `translate:calc(${i - 2} * var(--w) * var(--gap)) -50%;transform:rotate(${(i - 2) * 4.5}deg);opacity:1`],
+              [56, `translate:calc(${i - 2} * var(--w) * var(--gap)) -50%;transform:rotate(${(i - 2) * 4.5}deg);opacity:1`, "ease-out"],
+              [
+                61,
+                c.pick
+                  ? "translate:calc(var(--w) * var(--gap)) -56%;transform:rotate(3deg) scale(1.1);opacity:1"
+                  : `translate:calc(${i - 2} * var(--w) * var(--gap)) -50%;transform:rotate(${(i - 2) * 4.5}deg);opacity:1`,
+              ],
+            ]}
           >
             <Scene name={c.scene} />
             <Bottle className="absolute bottom-[14%] left-1/2 h-[46%] -translate-x-1/2" upsideDown={c.scene === "gym"} />
-            <p className="absolute inset-x-[7%] top-[8%] text-center">
-              <span className="box-decoration-clone bg-white px-1.5 py-0.5 text-[clamp(0.75rem,1.25vw,1.125rem)] font-bold leading-[1.55] text-black">
+            <p className={cn("absolute inset-x-[7%] top-[8%] text-center", !c.pick && "max-sm:hidden")}>
+              <span className="box-decoration-clone bg-white px-1.5 py-0.5 text-[clamp(0.8125rem,1.25vw,1.125rem)] font-bold leading-[1.55] text-black">
                 {c.hook}
               </span>
             </p>
             <span aria-hidden className="absolute inset-x-[7%] bottom-[5%] h-1 overflow-hidden rounded-full bg-white/40">
               <span className="play block h-full bg-white" style={{ "--d": `${i * 500}ms` } as React.CSSProperties} />
             </span>
-          </div>
+          </Track>
         ))}
-        <p className="fan-pick bg-sage px-4 pb-1 pt-2 font-pen text-black">run this one</p>
+        {/* The photo it all starts from */}
+        <Track
+          as="div"
+          id="vd-photo"
+          className="absolute left-1/2 top-1/2 z-[2] -ml-20 -mt-24 w-40 bg-white p-2.5 pb-9 shadow-[0_14px_34px_rgb(0_0_0/0.5)] lg:-ml-28 lg:-mt-36 lg:w-56"
+          stops={[
+            [4, "transform:rotate(-4deg);opacity:1"],
+            [20, "transform:rotate(-4deg);opacity:1", "ease-in"],
+            [26, "transform:rotate(2deg) scale(1.25);opacity:0"],
+          ]}
+        >
+          <span className="relative block aspect-square bg-[#d5d8cd]">
+            <Bottle className="absolute bottom-[8%] left-1/2 h-[84%] -translate-x-1/2" />
+          </span>
+          <span className="absolute inset-x-0 bottom-1.5 text-center font-pen text-[1.375rem] leading-none text-black">your photo</span>
+        </Track>
+        <Move
+          as="div"
+          id="vd-note"
+          at={63}
+          lasts={5}
+          from="transform:scale(1.8) rotate(8deg);opacity:0"
+          to="transform:rotate(-5deg);opacity:1"
+          className="fan-pick bg-sage px-4 pb-1 pt-2 font-pen text-black"
+        >
+          run this one
+        </Move>
       </div>
-    </div>
+    </Story>
   );
 }
 
-/* ---------- Ads: where the money went ---------- */
+/* ---------- Ads: a leaky bucket ---------- */
 
-const terms = [
-  { term: "emergency plumber brisbane", spend: 412 },
-  { term: "hot water repair near me", spend: 236 },
-  { term: "plumber salary qld", spend: 118, block: true },
-  { term: "how to fix a tap yourself", spend: 96, block: true },
-  { term: "plumbing apprenticeship", spend: 74, block: true },
+const leaks = [
+  { who: "Job hunters", x: 121, y: 250, tag: 0, side: -1, at: 36 },
+  { who: "DIYers", x: 282, y: 226, tag: 318, side: 1, at: 44 },
+  { who: "Students", x: 271, y: 314, tag: 318, side: 1, at: 52 },
 ];
 
+function Coin({ x, y, r = 14 }: { x: number; y: number; r?: number }) {
+  return (
+    <>
+      <circle cx={x} cy={y} r={r} fill={GOLD} stroke="#000" strokeWidth="3" />
+      <path d={`M${x} ${y - r * 0.5}v${r}`} stroke="#000" strokeWidth="3" strokeLinecap="round" />
+    </>
+  );
+}
+
 export function AdsSlide() {
-  const wasted = terms.filter((t) => t.block).reduce((n, t) => n + t.spend, 0);
-  const total = terms.reduce((n, t) => n + t.spend, 0);
   return (
-    <div className="flex h-full flex-col justify-between gap-3 sm:gap-7 lg:gap-[clamp(0.75rem,3svh,1.75rem)]">
-      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
-        <h2 className="title-2 lg:col-span-7">Stop paying for the wrong clicks.</h2>
-        <Aside href="/services/ai-search-ads" link="Search ads" className="lg:col-span-5">
-          An agent reads every search your ads paid for and lines up the ones to block.
-        </Aside>
-      </div>
-      <ul className="space-y-2 sm:space-y-3 lg:space-y-[clamp(0.4rem,1.3svh,0.9rem)]">
-        {terms.map((t, i) => (
-          <li
-            key={t.term}
-            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 lg:grid-cols-[23rem_1fr] xl:grid-cols-[27rem_1fr]"
-          >
-            <span className="justify-self-start font-medium tracking-tight sm:text-xl lg:text-[1.625rem]">
-              <span className="relative">
-                {t.term}
-                {t.block && <span aria-hidden className="strike" style={{ "--d": `${900 + i * 220}ms` } as React.CSSProperties} />}
-              </span>
-            </span>
-            <span className="font-display text-xl font-semibold tabular-nums lg:hidden">${t.spend}</span>
-            <span className="col-span-2 flex items-center gap-4 lg:col-span-1">
-              <span
-                className={cn("grow-x block h-4 shrink-0 sm:h-8 lg:h-[clamp(1.75rem,6.4svh,4rem)]", t.block ? "hatch" : "bg-black")}
-                style={{ width: `calc((100% - 5rem) * ${t.spend / terms[0].spend})`, "--d": `${i * 110}ms` } as React.CSSProperties}
-              />
-              <span className="hidden font-display text-2xl font-semibold tabular-nums lg:inline">${t.spend}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="flex items-center gap-x-4 rounded-xl bg-sage px-4 py-2.5 sm:gap-x-6 sm:px-5 sm:py-3 lg:px-7 lg:py-[clamp(0.5rem,1.7svh,1rem)]">
-        <span className="font-display text-4xl font-semibold tabular-nums tracking-tight lg:text-6xl">${wasted}</span>
-        <span className="max-w-md text-[0.9375rem] leading-snug sm:text-base lg:text-xl lg:leading-snug">
-          of this example ${total} week went to people who’ll never book.<span className="max-sm:hidden"> Blocked, once you say so.</span>
-        </span>
-      </p>
-    </div>
-  );
-}
-
-/* ---------- Admin: one yes sets off the rest ---------- */
-
-type Node = { x: number; y: number; w: number; h: number; t: string[]; kind: "start" | "agent" | "you"; d: number };
-
-const wide: { box: string; nodes: Node[]; lines: string[] } = {
-  box: "0 0 1160 400",
-  nodes: [
-    { x: 0, y: 150, w: 210, h: 100, t: ["Customer accepts", "the quote"], kind: "start", d: 0 },
-    { x: 330, y: 0, w: 210, h: 100, t: ["Job created"], kind: "agent", d: 1 },
-    { x: 330, y: 150, w: 210, h: 100, t: ["Crew booked"], kind: "agent", d: 2 },
-    { x: 330, y: 300, w: 210, h: 100, t: ["Deposit invoice", "drafted"], kind: "agent", d: 3 },
-    { x: 640, y: 300, w: 210, h: 100, t: ["You check", "the amount"], kind: "you", d: 4 },
-    { x: 950, y: 150, w: 210, h: 100, t: ["Customer gets", "one clear email"], kind: "agent", d: 5 },
-  ],
-  lines: [
-    "M210 200C270 200 270 50 330 50",
-    "M210 200H330",
-    "M210 200C270 200 270 350 330 350",
-    "M540 350H640",
-    "M540 50H760C860 50 850 200 950 200",
-    "M540 200H950",
-    "M850 350C910 350 890 200 950 200",
-  ],
-};
-
-const tall: typeof wide = {
-  box: "0 0 340 330",
-  nodes: [
-    { x: 70, y: 0, w: 200, h: 54, t: ["Customer accepts", "the quote"], kind: "start", d: 0 },
-    { x: 0, y: 92, w: 160, h: 54, t: ["Job created"], kind: "agent", d: 1 },
-    { x: 180, y: 92, w: 160, h: 54, t: ["Deposit invoice", "drafted"], kind: "agent", d: 2 },
-    { x: 0, y: 184, w: 160, h: 54, t: ["Crew booked"], kind: "agent", d: 3 },
-    { x: 180, y: 184, w: 160, h: 54, t: ["You check", "the amount"], kind: "you", d: 4 },
-    { x: 70, y: 276, w: 200, h: 54, t: ["Customer gets", "one clear email"], kind: "agent", d: 5 },
-  ],
-  lines: [
-    "M170 54C170 80 80 66 80 92",
-    "M170 54C170 80 260 66 260 92",
-    "M80 146V184",
-    "M260 146V184",
-    "M80 238C80 264 170 250 170 276",
-    "M260 238C260 264 170 250 170 276",
-  ],
-};
-
-function Map({ map, size, className }: { map: typeof wide; size: number; className: string }) {
-  return (
-    <svg
-      viewBox={map.box}
-      className={className}
-      role="img"
-      aria-label="A customer accepts a quote. The agent creates the job, books the crew and drafts the deposit invoice. You check the amount. Then the customer gets one clear email."
+    <Story
+      title="Stop paying for the wrong clicks."
+      line="The AI finds the leaks. You say which ones to plug."
+      href="/services/ai-search-ads"
+      link="Search ads"
+      flip
     >
-      {map.lines.map((d) => (
-        <path key={d} d={d} fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="2" />
-      ))}
-      {map.lines.map((d, i) => (
-        <path
-          key={d}
-          d={d}
-          pathLength={100}
-          fill="none"
-          stroke="#0EA5E9"
-          strokeWidth="4"
-          strokeLinecap="round"
-          className="flow"
-          style={{ "--d": `${i * 260}ms` } as React.CSSProperties}
-        />
-      ))}
-      {map.nodes.map((n) => (
-        <g key={n.t.join()} className="pop" style={{ "--d": `${n.d * 200}ms` } as React.CSSProperties}>
-          <rect
-            x={n.x + 1}
-            y={n.y + 1}
-            width={n.w - 2}
-            height={n.h - 2}
-            rx="14"
-            fill={n.kind === "you" ? "#C3D2A8" : n.kind === "start" ? "#fff" : "#161714"}
-            stroke={n.kind === "agent" ? "#fff" : "none"}
-            strokeWidth="2"
-          />
-          <text
-            x={n.x + n.w / 2}
-            y={n.y + n.h / 2}
-            textAnchor="middle"
-            fontSize={size}
-            fontWeight="600"
-            fill={n.kind === "agent" ? "#fff" : "#000"}
+      <Picture
+        seconds={9}
+        label="Your ad money pours into a bucket with three holes: job hunters, DIYers and students. One at a time the holes are plugged, and the bucket fills up."
+      >
+        <clipPath id="bucket">
+          <path d="M110 168h180l-24 190H134z" />
+        </clipPath>
+        <text x="200" y="22" textAnchor="middle" fontSize="18">
+          Your ad money
+        </text>
+        {[176, 204, 230].map((x, i) => (
+          <g key={x} className="film-coin" style={{ animationDelay: `${i * -0.37}s` }}>
+            <Coin x={x} y={52} />
+          </g>
+        ))}
+        <path d="M110 168h180l-24 190H134z" fill="#fff" />
+        <g clipPath="url(#bucket)">
+          <Track
+            id="ad-level"
+            stops={[
+              [4, "transform:translateY(126px)"],
+              [40, "transform:translateY(126px)", "ease-in-out"],
+              [84, "transform:none"],
+            ]}
           >
-            {n.t.map((line, i) => (
-              <tspan key={line} x={n.x + n.w / 2} dy={i === 0 ? (n.t.length > 1 ? -size * 0.25 : size * 0.35) : size * 1.25}>
-                {line}
-              </tspan>
+            {Array.from({ length: 56 }, (_, n) => (
+              <Coin key={n} x={112 + (n % 8) * 27 - (Math.floor(n / 8) % 2) * 13} y={196 + Math.floor(n / 8) * 24} />
             ))}
-          </text>
+          </Track>
         </g>
-      ))}
-    </svg>
+        <path d="M110 168h180l-24 190H134z" fill="none" stroke="#000" strokeWidth="6" strokeLinejoin="round" />
+        <path d="M100 168h200" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+        <path d="M0 384h400" stroke="#000" strokeWidth="4" />
+        {leaks.map((l, i) => (
+          <g key={l.who}>
+            <Move id={`ad-leak${i}`} at={l.at} lasts={1} from="opacity:1" to="opacity:0">
+              <circle cx={l.x} cy={l.y} r="11" />
+              {[0, 1, 2].map((n) => (
+                <g
+                  key={n}
+                  className="film-out"
+                  style={{ "--x": `${l.side * 26}px`, animationDelay: `${n * -0.33 - i * 0.1}s` } as React.CSSProperties}
+                >
+                  <g
+                    className="film-fall"
+                    style={{ "--y": `${366 - l.y}px`, animationDelay: `${n * -0.33 - i * 0.1}s` } as React.CSSProperties}
+                  >
+                    <Coin x={l.x} y={l.y} r={11} />
+                  </g>
+                </g>
+              ))}
+            </Move>
+            <Move id={`ad-tag${i}`} at={l.at} lasts={4} from="opacity:1" to="opacity:.4">
+              <rect x={l.tag} y={l.y - 62} width={l.side < 0 ? 96 : 82} height="32" rx="16" />
+              <text x={l.tag + (l.side < 0 ? 48 : 41)} y={l.y - 41} textAnchor="middle" fontSize="15" fill="#fff">
+                {l.who}
+              </text>
+            </Move>
+            <Pop id={`ad-plug${i}`} at={l.at}>
+              <circle cx={l.x} cy={l.y} r="19" fill={SAGE} stroke="#000" strokeWidth="4" />
+              <path
+                d={`M${l.x - 8} ${l.y + 1}l6 6 11-13`}
+                fill="none"
+                stroke="#000"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Pop>
+          </g>
+        ))}
+      </Picture>
+    </Story>
   );
 }
+
+/* ---------- Admin: one yes, and the dominoes go ---------- */
+
+const T = 24; // domino thickness
+const GAP = 56;
+const LEAN = 64.6; // where each one comes to rest on the next: acos(T / GAP)
 
 export function AdminSlide() {
   return (
-    <div className="flex h-full flex-col justify-between gap-3 sm:gap-8">
-      <div className="grid items-end gap-x-14 gap-y-2.5 sm:gap-y-3 lg:grid-cols-12">
-        <h2 className="title-2 lg:col-span-7">They say yes. The paperwork does itself.</h2>
-        <Aside href="/services/workflow-automation" link="Workflow automation" className="lg:col-span-5">
-          An example for a tradie. The only thing left for you is checking the invoice.
-        </Aside>
-      </div>
-      <Map map={wide} size={21} className="mx-auto hidden max-h-[47svh] w-full md:block" />
-      <Map map={tall} size={16} className="mx-auto w-full max-w-sm md:hidden" />
-    </div>
+    <Story
+      title="They say yes. The paperwork does itself."
+      line="The job’s booked, the crew’s told and the invoice is waiting for your OK."
+      href="/services/workflow-automation"
+      link="Workflow automation"
+    >
+      <Picture
+        seconds={8}
+        label="A customer’s yes tips the first of four dominoes. As they fall the job is booked, the crew is told and the invoice is drafted. You check the invoice."
+      >
+        <path d="M0 352h400" stroke="#fff" strokeWidth="4" />
+        <Move id="dm-yes" at={7} lasts={7} from="transform:translateX(-90px);opacity:0" ease="cubic-bezier(.5,0,.9,.6)">
+          <circle cx="34" cy="238" r="32" fill={SAGE} />
+          <text x="34" y="245" textAnchor="middle" fontSize="20" fontWeight="700" fill="#000">
+            Yes!
+          </text>
+        </Move>
+        {[0, 1, 2, 3].map((i) => {
+          const x = 68 + i * GAP;
+          return (
+            <Move
+              key={i}
+              id={`dm-${i}`}
+              at={14 + i * 5}
+              lasts={7}
+              from="transform:rotate(0deg)"
+              to={`transform:rotate(${LEAN}deg)`}
+              origin={`${x + T}px 350px`}
+              ease="cubic-bezier(.6,0,.9,.6)"
+            >
+              <rect x={x} y="214" width={T} height="136" rx="5" fill="#fff" stroke="#161714" strokeWidth="2" />
+              <path d={`M${x + 5} 282h${T - 10}`} stroke="#161714" strokeWidth="3" />
+              {Array.from({ length: i + 1 }, (_, n) => (
+                <circle key={n} cx={x + T / 2} cy={236 + n * 11} r="3.5" fill="#161714" />
+              ))}
+            </Move>
+          );
+        })}
+        {/* The bell at the end of the line */}
+        <path d="M292 350a24 22 0 0 1 48 0z" fill="#fff" />
+        <Pop id="dm-ding" at={37}>
+          <path d="M350 326l12-9M356 340l15-3M338 316l6-13" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+        </Pop>
+        {[
+          { x: 66, text: "Job booked", at: 24 },
+          { x: 200, text: "Crew told", at: 31 },
+          { x: 334, text: "Invoice", at: 39 },
+        ].map((b, i) => (
+          <Pop key={b.text} id={`dm-b${i}`} at={b.at}>
+            <rect x={b.x - 42} y="24" width="84" height="84" rx="18" fill="#000" stroke="#fff" strokeWidth="3" />
+            <g transform={`translate(${b.x} 66)`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+              {i === 0 && <path d="M-20-14h40v34h-40zM-20-3h40M-10-21v10M10-21v10M-8 9l5 5 11-11" />}
+              {i === 1 && <path d="M-24 14h48M-18 14v-6a18 18 0 0 1 36 0v6M-6-9v10M6-9v10" />}
+              {i === 2 && <path d="M-16-22h32v44l-8-6-8 6-8-6-8 6zM-7-9h14M-7 2h14" />}
+            </g>
+            <text x={b.x} y="134" textAnchor="middle" fontSize="17" fill="#fff">
+              {b.text}
+            </text>
+          </Pop>
+        ))}
+        <Pop id="dm-check" at={56}>
+          <circle cx="376" cy="28" r="22" fill={SAGE} stroke="#161714" strokeWidth="4" />
+          <path d="M366 28l7 8 13-16" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        </Pop>
+        <Pop id="dm-you" at={52}>
+          <text x="334" y="170" textAnchor="middle" fontSize="30" fontWeight="400" fill={SAGE} className="font-pen">
+            you check it
+          </text>
+        </Pop>
+      </Picture>
+    </Story>
   );
 }
 
-/* ---------- How the work shifts ---------- */
+/* ---------- Handing over, one job at a time ---------- */
 
-const split = [
-  { step: "Map", you: 100, yours: "You show us how the job is done now", agents: "" },
-  { step: "Build", you: 62, yours: "You check it against past work", agents: "The agent practises on old jobs" },
-  { step: "Run beside you", you: 34, yours: "You approve each one", agents: "The agent does the job, then stops and asks" },
-  { step: "Let go, a bit", you: 16, yours: "You read the report", agents: "The agent runs the steps you’ve handed over" },
-];
+const jobs = ["Reminders", "Bookings", "Replies", "Quotes", "Refunds"];
 
 export function SplitSlide() {
+  const W = 158;
+  const step = 48;
   return (
-    <div className="grid h-full gap-x-12 gap-y-2 max-lg:grid-rows-[auto_1fr] sm:gap-y-7 lg:grid-cols-12">
-      <Say title="You hand it over a bit at a time." href="/how-it-works" link="How it works" className="lg:col-span-4">
-        Nothing runs alone until you say so. You can take any step back.
-      </Say>
-      <ol className="flex flex-col gap-2.5 sm:gap-4 lg:col-span-8 lg:h-full lg:min-h-[24rem] lg:flex-row lg:gap-3">
-        {split.map((s, i) => (
-          <li key={s.step} className="flex flex-1 flex-col">
-            <h3 className="mb-1 font-display text-lg font-semibold leading-tight tracking-tight sm:mb-2 lg:text-2xl">{s.step}</h3>
-            <div className="split flex min-h-[3.25rem] flex-1 sm:min-h-[5.25rem] overflow-hidden rounded-xl leading-snug text-black lg:flex-col">
-              <div
-                className="split-part order-2 bg-sage max-lg:min-w-[5.75rem]"
-                style={{ "--s": s.you, "--d": `${i * 180}ms` } as React.CSSProperties}
-              >
-                <p className="px-3 py-2 text-sm leading-[1.25] sm:p-3 sm:text-[0.9375rem] sm:leading-snug lg:p-4 lg:text-[1.0625rem]">
-                  {s.yours}
-                </p>
-              </div>
-              {s.agents && (
-                <div className="split-part order-1 bg-white" style={{ "--s": 100 - s.you, "--d": `${i * 180}ms` } as React.CSSProperties}>
-                  <p className="px-3 py-2 text-sm leading-[1.25] sm:p-3 sm:text-[0.9375rem] sm:leading-snug lg:p-4 lg:text-[1.0625rem]">
-                    {s.agents}
-                  </p>
-                </div>
-              )}
-            </div>
-          </li>
-        ))}
-        <li className="sr-only">White is the agent’s share of the work. Green is yours. The sizes are a sketch.</li>
-      </ol>
-    </div>
+    <Story
+      title="You hand it over a bit at a time."
+      line="Approve everything at first. Let go of one job when you’re ready."
+      href="/how-it-works"
+      link="How it works"
+      flip
+    >
+      <Picture
+        seconds={9}
+        label="Five jobs are stacked on your side. Four of them hop across to the agent, one at a time. Refunds stays with you."
+      >
+        <path d={`M8 340h${W + 16}M226 340h${W + 16}`} stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+        <text x={16 + W / 2} y="378" textAnchor="middle" fontSize="24" fill={SAGE}>
+          You
+        </text>
+        <text x={234 + W / 2} y="378" textAnchor="middle" fontSize="24" fill="#fff">
+          Agent
+        </text>
+        {jobs.map((job, i) => {
+          const stays = i === 4;
+          const from = 292 - (4 - i) * step;
+          const to = stays ? from : 292 - i * step;
+          const x = stays ? 16 : 234;
+          const block = (
+            <>
+              <rect x={x} y={to} width={W} height="42" rx="9" />
+              <text x={x + W / 2} y={to + 28} textAnchor="middle" fontSize="19" fill="#000">
+                {job}
+              </text>
+            </>
+          );
+          if (stays)
+            return (
+              <g key={job} fill={SAGE}>
+                {block}
+              </g>
+            );
+          const at = 10 + i * 13;
+          const start = `transform:translate(-218px,${from - to}px);fill:${SAGE}`;
+          return (
+            <Track
+              key={job}
+              id={`ho-${i}`}
+              stops={[
+                [4, start],
+                [at, start, "cubic-bezier(.2,.6,.5,1)"],
+                [at + 5, `transform:translate(-109px,${Math.min(from - to, 0) - 56}px);fill:${SAGE}`, "cubic-bezier(.5,0,.8,.4)"],
+                [at + 10, "transform:none;fill:#fff"],
+              ]}
+            >
+              {block}
+            </Track>
+          );
+        })}
+        <Pop id="ho-keep" at={66}>
+          <text x={16 + W / 2} y="272" textAnchor="middle" fontSize="31" fontWeight="400" fill={SAGE} className="font-pen">
+            always yours
+          </text>
+        </Pop>
+      </Picture>
+    </Story>
   );
 }
 
@@ -365,44 +481,42 @@ export function ModelsSlide() {
   const study = studies.find((s) => s.id === "vending")!;
   const max = Math.max(...study.rows.map((r) => r.end));
   return (
-    <div className="grid h-full gap-x-14 gap-y-2 max-lg:grid-rows-[auto_1fr] sm:gap-y-7 lg:grid-cols-12">
-      <Say title="Which AI makes the most money?" href="/research" link="See the tests" className="lg:col-span-5">
-        Each one got $500 and a pretend vending machine for a year. This is what was left in the bank.
-      </Say>
-      <div className="flex flex-col justify-end lg:col-span-7">
-        <ol className="max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:gap-1.5 sm:space-y-2.5 lg:space-y-[clamp(0.5rem,1.5svh,1.1rem)]">
-          {study.rows.map((r, i) => (
-            <li
-              key={r.model}
-              className="relative flex min-h-[1.875rem] flex-1 items-center sm:grid sm:grid-cols-[1fr_auto] sm:gap-x-4 lg:grid-cols-[11rem_1fr]"
-            >
-              {/* On a phone the name sits inside its bar. */}
-              <span className="pointer-events-none z-10 font-medium max-sm:absolute max-sm:left-2.5 max-sm:text-sm max-sm:text-white lg:text-lg">
-                {r.model}
-              </span>
-              <span className="hidden font-display text-lg font-semibold tabular-nums sm:block lg:hidden">
-                ${r.end.toLocaleString("en-AU")}
-              </span>
-              <span className="col-span-2 flex w-full items-center gap-3 max-sm:h-full lg:col-span-1">
+    <Story
+      title="Which AI makes the most money?"
+      line="Each got $500 and a pretend shop for a year. Here’s what they banked."
+      href="/research"
+      link="See the tests"
+    >
+      <div className="flex h-full flex-col justify-end">
+        {/* A race: every bar moves at the same speed, so the winner is the one still going. */}
+        <ol className="flex flex-1 flex-col gap-1.5 [--sum:5.5rem] sm:[--sum:7.5rem] lg:max-h-[34rem] lg:gap-2.5">
+          {study.rows.map((r) => {
+            const time = 3.2 * (r.end / max);
+            return (
+              <li key={r.model} className="relative flex min-h-[1.75rem] flex-1 items-center gap-2.5 sm:gap-4">
                 <span
-                  className="grow-x block h-full shrink-0 rounded-r bg-black sm:h-7 lg:h-[clamp(1.5rem,4.6svh,2.75rem)]"
-                  style={{ width: `calc((100% - 6rem) * ${r.end / max})`, "--d": `${i * 90}ms` } as React.CSSProperties}
+                  className="grow-x h-full shrink-0 rounded-r-md bg-black"
+                  style={{ width: `calc((100% - var(--sum)) * ${r.end / max})`, transition: `transform ${time}s linear 0.4s` }}
                 />
-                <span className="font-display text-lg font-semibold tabular-nums sm:hidden lg:inline lg:text-xl">
+                <span className="absolute left-3 text-[0.9375rem] font-medium text-white sm:text-lg">{r.model}</span>
+                <span
+                  className="pop font-display text-lg font-semibold tabular-nums sm:text-2xl"
+                  style={{ "--d": `${400 + time * 1000}ms` } as React.CSSProperties}
+                >
                   ${r.end.toLocaleString("en-AU")}
                 </span>
-              </span>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ol>
-        <p className="mt-3 text-[0.8125rem] leading-snug text-black/70 sm:mt-5 sm:text-sm sm:leading-relaxed">
-          A simulation, not our test:{" "}
+        <p className="mt-3 text-[0.8125rem] leading-snug text-black/70 sm:text-sm">
+          A simulation by{" "}
           <a href={study.sources[0].href} className="link">
-            Vending-Bench 2 by Andon Labs
+            Andon Labs
           </a>
-          . We left out two models that found a loophole in it.
+          , not us. Two models that used a loophole are left out.
         </p>
       </div>
-    </div>
+    </Story>
   );
 }

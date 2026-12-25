@@ -21,6 +21,7 @@ npm run build
 | What each service gets at each price | `lib/services/packages.ts` |
 | Homepage cards: order, tabs and colours | `app/page.tsx` |
 | Homepage cards: words and pictures | `components/home/` |
+| How the little films on the cards work | `components/home/story.tsx` |
 | How the homepage snaps when you scroll | `components/home/snap.ts` |
 | Worked examples and the homepage demo | `lib/examples.ts` |
 | Common questions | `lib/faqs.ts`, with one drawing each in `components/site/faq-pictures.tsx` |

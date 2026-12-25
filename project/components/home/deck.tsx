@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { snapScroll } from "./snap";
 
@@ -66,15 +67,20 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         parts[i].was = now;
         const turning = arrived[i] > 0 && arrived[i] < 1;
         sheet.style.transform = arrived[i] < 1 ? `rotate(${(1 - arrived[i]) * tilt}deg)` : "";
-        shade.style.opacity = `${1 - arrived[i]}`;
+        shade.style.opacity = turning ? `${Math.sin(Math.PI * arrived[i])}` : "0"; // Only while it moves.
         inner.style.transform = out ? `scale(${1 - out * 0.07})` : "";
         inner.style.opacity = out ? `${1 - out}` : "";
         card.toggleAttribute("data-moving", turning || (out > 0 && out < 1));
         if (arrived[i] > 0.55) card.dataset.seen = "";
         card.toggleAttribute("data-covered", out > 0.998);
         card.toggleAttribute("data-live", arrived[i] > 0.4 && out < 0.9);
+        card.toggleAttribute("data-play", arrived[i] > 0.97 && out < 0.03);
       });
       arrived.forEach((a, i) => a > 0.55 && (top = i));
+      // While a card rests, the one after it hops up to say there's more.
+      const resting = top < 0 ? window.scrollY < 4 : arrived[top] === 1;
+      cards.forEach((card, i) => card.toggleAttribute("data-next", resting && i === top + 1 && arrived[i] === 0));
+      first?.toggleAttribute("data-past", top >= 0);
       const gone = deck.getBoundingClientRect().bottom < vh * 0.4;
       light(top < 0 || gone ? undefined : cards[top]);
     };
@@ -164,6 +170,9 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
                   {i + 1}
                 </span>
                 <span className="sr-only sm:not-sr-only">{s.tab}</span>
+              </a>
+              <a href={`#${s.id}`} data-cue aria-hidden tabIndex={-1} className="slide-cue">
+                <ArrowDown className="h-6 w-6" strokeWidth={2.5} />
               </a>
               <div className={cn("slide-body", tones[s.tone])}>
                 <div className="slide-inner">{s.node}</div>

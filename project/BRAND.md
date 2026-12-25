@@ -39,7 +39,11 @@ Grey text is white or black at 60 to 75% opacity, not a separate colour.
 
 4. **The folder deck.** The homepage is a pile of job folders. Each slides up, lands a little crooked and straightens, and its tab stays in view. Scrolling always comes to rest on a whole folder. One idea per folder: a picture first, one headline, one link. In `components/home/`.
 
-The drink bottle and its bright scenes are pretend client work. Those colours only appear inside pictures of videos and photos.
+Every folder explains itself with a small film: a headline, one line, and a picture that acts out the idea (a leaky bucket for wasted ad money, dominoes for paperwork). If a card needs a second paragraph, the picture isn't doing its job. Films run three times, then stop on the frame that tells the whole story. The agent is always the black disc with the loop, people are always sage.
+
+After a few seconds the next folder hops up with an arrow, so it's clear there's more.
+
+The drink bottle and its bright scenes are pretend client work. Those colours only appear inside pictures of videos and photos. The films add two of their own: water is `#5BB4DC` and money is `#F2C14E`.
 
 5. **The lamp.** A glass bar with a white pill and a glow above it, from the hero. The top menu is the same glass: one floating piece that blurs what's behind it, never a filled strip. It turns to light glass with black words over light sections, and on the homepage the lamp follows the folder you're reading.
 

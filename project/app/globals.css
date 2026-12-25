@@ -349,11 +349,6 @@
   @apply relative mx-auto max-w-[100rem] px-2 sm:px-4;
 }
 @media (min-width: 640px) {
-  .deck .fan {
-    --w: min(12.5rem, 23vw);
-    --gap: 0.62;
-    min-height: 22rem;
-  }
   .deck .units {
     --h: 10rem;
   }
@@ -483,106 +478,186 @@
   transform-origin: 0 50%;
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
 }
-.wave {
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
-}
-.rise,
 .pop {
   transition:
     transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
     opacity 0.35s linear var(--d, 0ms);
 }
-.strike {
-  position: absolute;
-  left: -0.35rem;
-  right: -0.35rem;
-  top: 52%;
-  height: 3px;
-  border-radius: 3px;
-  background: currentColor;
-  transform: rotate(-1.4deg);
-  transform-origin: 0 50%;
-  transition: transform 0.35s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms);
-}
-.hatch {
-  border: 2px solid #000;
-  background: repeating-linear-gradient(-45deg, #000 0 2px, transparent 2px 8px);
-}
-.split-part {
-  flex: var(--s) 1 0;
-  min-width: 0;
-  transition: flex-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
-}
-.reveal-pen .pen-stroke {
-  transition: stroke-dashoffset 0.6s cubic-bezier(0.45, 0, 0.25, 1) 0.9s;
-}
 .deck[data-on] .slide:not([data-seen]) {
   .grow-x {
     transform: scaleX(0);
-  }
-  .wave {
-    transform: scaleY(0.05);
-  }
-  .rise {
-    transform: translateY(1rem);
-    opacity: 0;
   }
   .pop {
     transform: translateY(12px);
     opacity: 0;
   }
-  .strike {
-    transform: rotate(-1.4deg) scaleX(0);
+}
+
+/* The little films on the cards: see components/home/story.tsx. Each part's keyframes are written next to it. */
+.film {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.deck[data-on] .film {
+  animation-duration: var(--D);
+  animation-delay: calc(var(--D) * -0.041);
+  animation-iteration-count: var(--N, 3);
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+  animation-play-state: paused;
+}
+.deck[data-on] .slide[data-play] .film {
+  animation-play-state: running;
+}
+/* Small things that never stop: drips and coins. */
+.film-drip,
+.film-coin,
+.film-out,
+.film-fall,
+.press-me {
+  animation-play-state: paused;
+}
+.deck[data-on] .slide[data-play] :is(.film-drip, .film-coin, .film-out, .film-fall, .press-me) {
+  animation-play-state: running;
+}
+.film-drip {
+  animation: film-drip 0.7s linear infinite paused;
+}
+.film-coin {
+  animation: film-coin 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite paused;
+}
+.film-out {
+  animation: film-out 1s linear infinite paused;
+}
+.film-fall {
+  animation: film-fall 1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite paused;
+}
+@keyframes film-drip {
+  to {
+    transform: translateY(136px);
   }
-  .split-part.bg-white {
-    flex-grow: 0.001;
-  }
-  /* Squeezed shut, its words would wrap and make the card taller than it ends up. */
-  .split-part.bg-white > * {
-    position: absolute;
+}
+@keyframes film-coin {
+  0% {
+    transform: none;
     opacity: 0;
   }
-  .reveal-pen .pen-stroke {
-    stroke-dashoffset: var(--len);
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(120px);
+  }
+}
+@keyframes film-out {
+  to {
+    transform: translateX(var(--x));
+  }
+}
+@keyframes film-fall {
+  to {
+    transform: translateY(var(--y));
+  }
+}
+/* The button asks to be pressed. */
+.press-me {
+  animation: press-me 1.8s ease-out 5s infinite paused;
+}
+@keyframes press-me {
+  0% {
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0.45);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 1.1rem rgb(0 0 0 / 0);
   }
 }
 
-/* A line of light runs along each connection while the card is on top. */
-.flow {
-  stroke-dasharray: 9 91;
-  stroke-dashoffset: 9;
-  opacity: 0;
+/* "There's more": the next card hops up from below, with an arrow on its corner. */
+.slide-cue {
+  @apply pointer-events-none absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-black bg-sage text-black opacity-0 sm:right-9 lg:h-14 lg:w-14;
+  top: calc(var(--tab) - 2.625rem);
+  transition: opacity 0.25s linear;
 }
-.slide[data-live] .flow {
-  animation: flow 2.8s linear var(--d, 0ms) infinite;
+@media (min-width: 640px) {
+  .slide-cue {
+    top: calc(var(--tab) - 4.5rem);
+  }
 }
-@keyframes flow {
+.deck[data-on] .slide[data-next] .slide-cue {
+  @apply pointer-events-auto opacity-100;
+  transition-delay: 2s;
+}
+.deck[data-on] .slide[data-next] .slide-sheet {
+  animation: hop 2.6s 3s infinite;
+}
+.deck[data-on] .slide:first-child .slide-cue,
+.deck[data-on] > .contents:nth-child(2) .slide-cue {
+  display: none; /* The hero has its own. */
+}
+@keyframes hop {
+  0%,
+  50%,
+  to {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  64% {
+    translate: 0 -1.625rem;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  78% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  86% {
+    translate: 0 -0.5rem;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  94% {
+    translate: 0 0;
+  }
+}
+/* On the first screen a drop of the beam's light runs down to the first card. */
+.hero-cue {
+  @apply relative flex flex-col items-center gap-1.5 px-6 pt-1 font-medium text-white/85 hover:text-white;
+}
+[data-past] .hero-cue {
+  visibility: hidden;
+}
+.hero-cue > span {
+  position: relative;
+  height: 3.25rem;
+  width: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.22);
+}
+.hero-cue > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #0ea5e9 60%, #fff);
+  animation: drop 2.6s cubic-bezier(0.5, 0, 0.7, 1) infinite;
+}
+@keyframes drop {
   0% {
-    stroke-dashoffset: 9;
-    opacity: 1;
+    transform: translateY(-100%);
   }
-  60% {
-    stroke-dashoffset: -91;
-    opacity: 1;
-  }
-  61%,
-  100% {
-    stroke-dashoffset: -91;
-    opacity: 0;
+  50%,
+  to {
+    transform: translateY(100%);
   }
 }
 
 /* Five video ads held like a hand of cards. */
 .fan {
-  --w: min(29vw, 11rem);
-  --gap: 0.4;
-  position: relative;
-  min-height: 17rem;
+  --w: min(33vw, 11rem);
+  --gap: 0.34;
 }
-@media (min-width: 1024px) {
-  .deck .fan {
-    --w: min(13.2vw, 31svh, 13.75rem);
-    --gap: 0.76;
+@media (min-width: 640px) {
+  .fan {
+    --w: min(13.5rem, 13vw, 33svh);
+    --gap: 0.62;
   }
 }
 .fan-card {
@@ -596,15 +671,6 @@
   border-radius: 0.875rem;
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
   transform-origin: 50% 120%;
-  translate: calc(var(--k) * var(--w) * var(--gap)) calc(-50% + var(--lift, 0%));
-  transform: rotate(calc(var(--k) * 4.5deg));
-  transition:
-    transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.1s,
-    translate 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.1s;
-}
-.deck[data-on] .slide:not([data-seen]) .fan-card {
-  transform: rotate(0deg);
-  translate: 0 -50%;
 }
 .fan-pick {
   position: absolute;
@@ -614,12 +680,7 @@
   font-size: clamp(1.75rem, 2.7vw, 2.5rem);
   line-height: 1;
   white-space: nowrap;
-  translate: calc(-50% + var(--w) * var(--gap)) calc(var(--w) * 0.66);
-  rotate: -5deg;
-  transition: opacity 0.2s linear 0.9s;
-}
-.deck[data-on] .slide:not([data-seen]) .fan-pick {
-  opacity: 0;
+  translate: calc(-50% + var(--w) * var(--gap)) calc(var(--w) * 0.6);
 }
 .play {
   width: 60%;
@@ -638,7 +699,7 @@
 
 /* Each price drawn as what you get for it, all the same height. */
 .units {
-  --h: 4.75rem;
+  --h: 5.25rem;
   display: grid;
   grid-auto-flow: column;
   justify-content: start;
@@ -661,8 +722,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide[data-live] .flow,
   .slide[data-live] .play,
+  .hero-cue > span::after,
   .units > span {
     animation: none;
   }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { levels, notIncluded } from "@/lib/services/levels";
+import { levels } from "@/lib/services/levels";
 import { cn } from "@/lib/utils";
 import { Bottle, Scene, type SceneName } from "./scenes";
 
@@ -122,7 +122,9 @@ export function PriceSlide() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1 border-t border-white/20 pt-2.5 sm:pt-4">
-        <p className="max-w-2xl text-[0.8125rem] leading-snug text-white/65 sm:text-sm sm:leading-relaxed">{notIncluded}</p>
+        <p className="max-w-2xl text-[0.8125rem] leading-snug text-white/65 sm:text-sm sm:leading-relaxed">
+          Software, ad spend, AI usage and call charges are extra.
+        </p>
         <div className="flex items-center gap-x-6 max-sm:w-full max-sm:justify-between">
           <Link href="/pricing" className="link inline-flex min-h-[2.75rem] items-center font-semibold sm:text-lg">
             <span>

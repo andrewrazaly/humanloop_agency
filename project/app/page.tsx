@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Deck, type SlideDef } from "@/components/home/deck";
 import { FileBoxes } from "@/components/home/file-boxes";
+import { FirstYes } from "@/components/home/first-yes";
 import { PriceSlide } from "@/components/home/price-slide";
-import { RunDemo } from "@/components/home/run-demo";
 import { AdminSlide, AdsSlide, ModelsSlide, PhoneSlide, SplitSlide, VideoSlide } from "@/components/home/slides";
 import { SumSlide } from "@/components/home/year-sum";
 import { Faq } from "@/components/site/faq";
@@ -12,7 +12,7 @@ import { ContactSection } from "@/components/site/sections";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const slides: SlideDef[] = [
-  { id: "demo", tab: "Try it", nav: "Examples", tone: "ink", node: <RunDemo /> },
+  { id: "demo", tab: "Try it", nav: "Examples", tone: "ink", node: <FirstYes /> },
   { id: "phones", tab: "Phones", nav: "Services", tone: "paper", node: <PhoneSlide /> },
   { id: "videos", tab: "Videos", nav: "Services", tone: "ink", node: <VideoSlide /> },
   { id: "ads", tab: "Ads", nav: "Services", tone: "paper", node: <AdsSlide /> },
