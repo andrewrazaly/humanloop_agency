@@ -1,3 +1,13 @@
+/** Writes the articles. Add official profile links to `profiles` once they’re confirmed. */
+export const author = {
+  name: "Andrew Razaly",
+  title: "Founder",
+  href: "/authors/andrew-razaly",
+  bio: "Andrew Razaly founded Humanloop and leads it from Brisbane.",
+  topics: ["AI voice receptionists", "AI agents", "Workflow automation", "Human-in-the-loop AI"],
+  profiles: [] as string[],
+};
+
 export const site = {
   name: "Humanloop",
   legalName: "Humanloop Australia Pty Ltd",

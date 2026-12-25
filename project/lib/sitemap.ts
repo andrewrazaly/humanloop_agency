@@ -19,6 +19,7 @@ const core: Entry[] = [
   { path: "/pricing", updated: "2026-12-25" },
   { path: "/about", updated: "2026-12-25" },
   { path: "/contact", updated: "2026-12-25" },
+  { path: "/authors/andrew-razaly", updated: "2026-12-26" },
 ];
 
 /** /sitemap.xml lists these three files, so Search Console can report on each kind of page. */

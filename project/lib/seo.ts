@@ -26,6 +26,11 @@ const seo: Record<string, Seo> = {
     description:
       "Humanloop is a Brisbane AI and automation agency led by Andrew Razaly. We build agents that do the repetitive part of a job, then stop and ask.",
   },
+  "/authors/andrew-razaly": {
+    title: "Andrew Razaly, Founder of Humanloop in Brisbane",
+    description:
+      "Andrew Razaly founded Humanloop, a Brisbane AI and automation agency. Read the articles on AI receptionists, agents, costs and keeping a person in charge.",
+  },
   "/blog": {
     title: "Articles on AI for Australian Business | Humanloop",
     description:

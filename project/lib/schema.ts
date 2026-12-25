@@ -1,8 +1,9 @@
 import { levels } from "./services/levels";
-import { site } from "./site";
+import { author, site } from "./site";
 
 /** Facts about the business for search engines. Only add what the site also says in public. */
 const ORG = `${site.url}/#organization`;
+const PERSON = `${site.url}${author.href}#person`;
 const context = "https://schema.org";
 const areaServed = [
   { "@type": "City", name: "Brisbane" },
@@ -37,7 +38,7 @@ export const organisationSchema = {
       },
       areaServed,
       priceRange: `${dollars(levels[0].price)}–${dollars(levels[levels.length - 1].price)} AUD`,
-      founder: { "@type": "Person", name: "Andrew Razaly", url: `${site.url}/about` },
+      founder: { "@type": "Person", "@id": PERSON, name: author.name, url: `${site.url}${author.href}` },
     },
     {
       "@type": "WebSite",
@@ -90,10 +91,30 @@ export const articleSchema = (p: { path: string; title: string; summary: string;
   dateModified: p.updated,
   image: `${site.url}/og.png`,
   inLanguage: "en-AU",
-  author: { "@type": "Organization", "@id": ORG, name: site.name, url: site.url },
+  author: { "@type": "Person", "@id": PERSON, name: author.name, url: `${site.url}${author.href}` },
   publisher: { "@type": "Organization", "@id": ORG, name: site.name, logo },
   mainEntityOfPage: pageUrl(p.path),
 });
+
+export const authorSchema = {
+  "@context": context,
+  "@type": "ProfilePage",
+  "@id": `${site.url}${author.href}#profilepage`,
+  url: `${site.url}${author.href}`,
+  inLanguage: "en-AU",
+  isPartOf: { "@id": `${site.url}/#website` },
+  mainEntity: {
+    "@type": "Person",
+    "@id": PERSON,
+    name: author.name,
+    jobTitle: author.title,
+    description: author.bio,
+    url: `${site.url}${author.href}`,
+    worksFor: { "@id": ORG },
+    knowsAbout: author.topics,
+    sameAs: author.profiles.length ? author.profiles : undefined,
+  },
+};
 
 /** Only for questions and answers people can read on that page. */
 export const faqSchema = (items: { q: string; a: string }[]) => ({

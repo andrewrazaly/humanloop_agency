@@ -61,8 +61,9 @@ After the site is live, add it in [Search Console](https://search.google.com/sea
 Taps on phone, text and email links are sent to Google Analytics as `contact_call`, `contact_text` and
 `contact_email`. Mark them as key events there to count them as leads.
 
-Still to add once the owner confirms them: the postcode and official profile links in `lib/schema.ts`, a named
-author for articles, and first publish dates for the three oldest articles in `lib/posts.ts`.
+The author’s name, title and profile links are in `lib/site.ts`. Their page is `/authors/andrew-razaly`.
+
+Still to add once the owner confirms them: the postcode in `lib/schema.ts`, official profile links in `lib/site.ts`, and first publish dates for the three oldest articles in `lib/posts.ts`.
 
 ## Contact form
 

@@ -30,6 +30,7 @@ The examples on the site are worked examples with made-up details, not client re
 - [How it works](https://www.humanloop.com.au/how-it-works): How a job is mapped, built, run beside the team, and signed off.
 - [Examples](https://www.humanloop.com.au/examples): Five example runs, step by step.
 - [About](https://www.humanloop.com.au/about): Brisbane AI and automation agency led by Andrew Razaly.
+- [Andrew Razaly](https://www.humanloop.com.au/authors/andrew-razaly): Founder of Humanloop, and author of its articles.
 - [Contact](https://www.humanloop.com.au/contact): Book a call.
 - [Industries](https://www.humanloop.com.au/industries): Law firms and online stores.
 - [Research](https://www.humanloop.com.au/research): Published results on AI and money, with the limits of each study.

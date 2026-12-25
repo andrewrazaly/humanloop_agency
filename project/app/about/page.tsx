@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { NextStep, PageIntro } from "@/components/site/sections";
-import { site } from "@/lib/site";
+import { author, site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/about");
@@ -55,7 +56,10 @@ export default function AboutPage() {
         <h2 className="title-2 lg:col-span-5">Who you&rsquo;ll deal with</h2>
         <div className="lede space-y-5 text-white/80 lg:col-span-7">
           <p>
-            <span className="font-semibold text-white">Andrew Razaly</span> founded Humanloop and leads it from Brisbane.
+            <Link href={author.href} className="link font-semibold text-white">
+              {author.name}
+            </Link>{" "}
+            founded Humanloop and leads it from Brisbane.
           </p>
           <p>
             {site.legalName}, ABN{" "}

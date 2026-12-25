@@ -9,6 +9,7 @@ import { FaqList, NextStep } from "@/components/site/sections";
 import { getPost, linksAreLive, livePosts, postDate } from "@/lib/posts";
 import { articleSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
+import { author } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,7 +41,13 @@ export default async function PostPage({ params }: Props) {
           ]}
         />
         <h1 className="title-2 max-w-[22ch] lg:text-[4.5rem]">{post.title}</h1>
-        <p className="mt-6 text-white/60">Updated {postDate(post.updated)}</p>
+        <p className="mt-6 text-white/60">
+          By{" "}
+          <Link href={author.href} rel="author" className="link text-white">
+            {author.name}
+          </Link>
+          , {author.title}. Updated {postDate(post.updated)}
+        </p>
         <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-12">
           <div className="max-w-[42rem] text-lg leading-[1.7] text-white/85 lg:col-span-8">
             {blocks.map((b, i) =>
