@@ -1,21 +1,34 @@
 import type { Compare } from "@/components/site/compare-table";
+import { accountants } from "./articles/ai-for-accountants-australia";
+import { afterHours } from "./articles/after-hours-answering-service-australia";
+import { answeringService } from "./articles/ai-answering-service-vs-ai-receptionist";
+import { chatbot } from "./articles/ai-chatbot-for-small-business-australia";
+import { humanInTheLoop } from "./articles/human-in-the-loop-ai-for-business";
+import { tradies } from "./articles/ai-receptionist-for-tradies";
 
 /** Paragraphs and lists can hold links, written as [words](/address). */
-export type PostBlock = { h: string } | { p: string } | { list: string[] } | { table: Compare };
+export type PostBlock = { h: string } | { p: string } | { list: string[] } | { steps: string[] } | { table: Compare };
 export type Post = {
   slug: string;
   title: string;
   summary: string;
-  /** The day it first went live. Leave it out if you aren’t sure. */
+  /** The day it first goes live, Brisbane time. A future date keeps it hidden until then. Leave it out if you aren’t sure. */
   published?: string;
   /** The day its words last changed. Shown on the page and to Google. */
   updated: string;
   blocks: PostBlock[];
+  faqs?: { q: string; a: string }[];
   sources?: { label: string; href: string }[];
   service?: { label: string; href: string };
 };
 
-export const posts: Post[] = [
+const all: Post[] = [
+  tradies,
+  answeringService,
+  afterHours,
+  accountants,
+  chatbot,
+  humanInTheLoop,
   {
     slug: "project-buffet-ai-agents-autonomous-trading",
     title: "Project Buffet: can AI agents make money on their own?",
@@ -99,6 +112,7 @@ export const posts: Post[] = [
       {
         p: "Approving every step of an automated job is slower than doing it yourself. Approving nothing is how you end up apologising to a customer. The skill is in choosing where the agent stops.",
       },
+      { p: "New to the idea? Start with [human-in-the-loop AI](/blog/human-in-the-loop-ai-for-business)." },
       { p: "These are the five places we put a person first." },
       { h: "1. Before money moves" },
       {
@@ -170,6 +184,12 @@ export const posts: Post[] = [
       },
       {
         p: "Say you pay $299 a month. After seven months you’ve spent $2,093, about what we charge to set up one line. After that, the monthly bill keeps coming and ours doesn’t. You’d still pay for calls, and for any changes you want us to make later. If you’d only use it for a season, take the monthly one.",
+      },
+      {
+        p: "Not sure which kind you need? Compare [an AI answering service, an AI receptionist and a person](/blog/ai-answering-service-vs-ai-receptionist).",
+      },
+      {
+        p: "If you’re on the tools all day, read [AI receptionists for tradies](/blog/ai-receptionist-for-tradies). For nights and weekends, read [after-hours answering](/blog/after-hours-answering-service-australia).",
       },
       { h: "What a person costs" },
       {
@@ -291,6 +311,19 @@ export const posts: Post[] = [
   },
 ];
 
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+/** Today in Brisbane, which has no daylight saving. */
+const today = () => new Date(Date.now() + 10 * 3600_000).toISOString().slice(0, 10);
+
+/** Articles that are out, newest first. Pages refresh every hour, so a new one appears on its date without a deploy. */
+export const livePosts = () =>
+  all
+    .filter((p) => !p.published || p.published <= today())
+    .map((p) => (p.published && p.published > p.updated ? { ...p, updated: p.published } : p))
+    .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
+
+export const getPost = (slug: string) => livePosts().find((p) => p.slug === slug);
+
+/** False if the text links to an article that isn’t out yet. */
+export const linksAreLive = (text: string) => (text.match(/\]\(\/blog\/[^)#]+/g) ?? []).every((m) => getPost(m.slice(8)));
 export const postDate = (iso: string) =>
   new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));

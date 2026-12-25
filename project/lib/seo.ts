@@ -61,6 +61,42 @@ const seo: Record<string, Seo> = {
       "The question is easy to ask and hard to test fairly. Here’s how we’d set up the experiment, and what would count as an answer. From Humanloop.",
     type: "article",
   },
+  "/blog/ai-receptionist-for-tradies": {
+    title: "AI Receptionist for Tradies: Missed Calls & After Hours",
+    description:
+      "On the tools and missing calls? See how an AI receptionist answers, sorts urgent jobs and books work for Australian tradies, plus when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-answering-service-vs-ai-receptionist": {
+    title: "AI Answering Service vs AI Receptionist vs Virtual (AU)",
+    description:
+      "Comparing an AI answering service, an AI receptionist, and a human virtual receptionist in Australia: features, pricing models, and which fits your calls.",
+    type: "article",
+  },
+  "/blog/after-hours-answering-service-australia": {
+    title: "After Hours Answering Service Australia: AI vs On-Call",
+    description:
+      "Stop losing 5pm to 8am and weekend calls. Compare an AI, a call centre and your own mobile for after-hours answering, and decide who gets woken up.",
+    type: "article",
+  },
+  "/blog/ai-for-accountants-australia": {
+    title: "AI for Accountants in Australia: Practical Workflows",
+    description:
+      "How Australian accounting firms use AI to chase BAS records, read documents and draft emails, with a person signing off and client privacy in mind.",
+    type: "article",
+  },
+  "/blog/ai-chatbot-for-small-business-australia": {
+    title: "AI Chatbot for Small Business Australia: What Works",
+    description:
+      "Most website chatbots annoy visitors. See how small businesses in Australia build AI chatbots that answer accurately, take bookings and hand over well.",
+    type: "article",
+  },
+  "/blog/human-in-the-loop-ai-for-business": {
+    title: "Human-in-the-Loop AI for Business: Safe Approval Gates",
+    description:
+      "Why ‘set and forget’ AI goes wrong in real businesses, and how human-in-the-loop AI lets agents do the prep while your team keeps the final say.",
+    type: "article",
+  },
   "/contact": {
     title: "Contact Humanloop: Book a Call | Brisbane AI Agency",
     description:

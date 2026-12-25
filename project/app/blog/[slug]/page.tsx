@@ -5,15 +5,14 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { CompareTable } from "@/components/site/compare-table";
 import { JsonLd } from "@/components/site/json-ld";
 import { Rich } from "@/components/site/rich";
-import { NextStep } from "@/components/site/sections";
-import { getPost, postDate, posts } from "@/lib/posts";
+import { FaqList, NextStep } from "@/components/site/sections";
+import { getPost, linksAreLive, livePosts, postDate } from "@/lib/posts";
 import { articleSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => livePosts().map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug);
@@ -24,7 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
-  const others = posts.filter((p) => p.slug !== post.slug);
+  const others = livePosts().filter((p) => p.slug !== post.slug);
+  const related = (p: (typeof others)[number]) => p.service?.href === post.service?.href;
+  const next = [...others.filter(related), ...others.filter((p) => !related(p))].slice(0, 5);
+
+  // A paragraph that points to an article waits until that article is out.
+  const blocks = post.blocks.filter((b) => !("p" in b) || linksAreLive(b.p));
 
   return (
     <>
@@ -39,7 +43,7 @@ export default async function PostPage({ params }: Props) {
         <p className="mt-6 text-white/60">Updated {postDate(post.updated)}</p>
         <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-12">
           <div className="max-w-[42rem] text-lg leading-[1.7] text-white/85 lg:col-span-8">
-            {post.blocks.map((b, i) =>
+            {blocks.map((b, i) =>
               "h" in b ? (
                 <h2 key={i} className="title-3 mb-3 mt-12 text-white">
                   {b.h}
@@ -52,6 +56,17 @@ export default async function PostPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+              ) : "steps" in b ? (
+                <ol key={i} className="my-6 border-b border-white/20">
+                  {b.steps.map((l, n) => (
+                    <li key={l} className="grid grid-cols-[2rem_1fr] border-t border-white/20 py-3.5 leading-snug">
+                      <span className="font-display font-semibold text-white">{n + 1}</span>
+                      <span>
+                        <Rich text={l} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               ) : "table" in b ? (
                 <div key={i} className="my-8">
                   <CompareTable {...b.table} />
@@ -90,7 +105,7 @@ export default async function PostPage({ params }: Props) {
             )}
             <h2 className="font-semibold">Read next</h2>
             <ul className="mt-3 border-b border-white/20">
-              {others.map((o) => (
+              {next.map((o) => (
                 <li key={o.slug} className="border-t border-white/20">
                   <Link
                     href={`/blog/${o.slug}`}
@@ -104,6 +119,7 @@ export default async function PostPage({ params }: Props) {
           </aside>
         </div>
       </article>
+      {post.faqs && <FaqList items={post.faqs} title="Questions people ask" />}
       <NextStep title="Got a job in mind already?" />
       <JsonLd data={articleSchema({ ...post, path: `/blog/${post.slug}` })} />
     </>

@@ -99,6 +99,11 @@ export const office: Service[] = [
       },
     ],
     related: ["document-processing", "ai-agents", "managed-ai"],
+    more: [
+      "Not sure which steps need a person? Read [human-in-the-loop AI](/blog/human-in-the-loop-ai-for-business).",
+
+      "Run an accounting firm? Read [which jobs to hand to AI, and which to keep](/blog/ai-for-accountants-australia).",
+    ],
     updated: "2026-12-25",
   },
   {
@@ -146,6 +151,7 @@ export const office: Service[] = [
       { q: "Is this legal advice?", a: "No. It finds and lists. What a clause means for you is a question for your lawyer." },
     ],
     related: ["ai-knowledge-base", "invoice-processing", "tender-writing"],
+    more: ["Run an accounting firm? Read [which jobs to hand to AI, and which to keep](/blog/ai-for-accountants-australia)."],
     updated: "2026-12-25",
   },
   {

@@ -1,4 +1,8 @@
-# Humanloop
+import { livePosts } from "./posts";
+import { site } from "./site";
+
+/** The summary AI tools read, at /llms.txt. A new page needs a line here. Articles add themselves. */
+export const llms = () => `# Humanloop
 
 > Humanloop Australia Pty Ltd is a Brisbane AI and automation agency. It builds AI agents that do the repetitive part of a job, and a person approves the work before anything important happens. Positioning: "The agent does the work. You sign it off." Humanloop Australia Pty Ltd is independent and not affiliated with humanloop.com.
 
@@ -85,11 +89,9 @@ The examples on the site are worked examples with made-up details, not client re
 
 ## Guides and articles
 
-- [What does an AI receptionist cost in Australia?](https://www.humanloop.com.au/blog/ai-receptionist-cost-australia): Published prices run from about $50 to $500 a month.
-- [Can you use AI people in your ads?](https://www.humanloop.com.au/blog/ai-ugc-ads-australia-rules): How to use AI presenters without making a fake testimonial.
-- [One agent or several? How to decide](https://www.humanloop.com.au/blog/ai-agent-collaboration-multi-agent-orchestration): When splitting a job between agents helps, and when it does not.
-- [Where to put the person: five places an agent should stop](https://www.humanloop.com.au/blog/building-ethical-ai-responsible-automation-framework): Where a person should approve an AI agent's work.
-- [Project Buffet: can AI agents make money on their own?](https://www.humanloop.com.au/blog/project-buffet-ai-agents-autonomous-trading): How Humanloop would test that question.
+${livePosts()
+  .map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.summary}`)
+  .join("\n")}
 
 ## Contact and booking
 
@@ -103,3 +105,4 @@ The examples on the site are worked examples with made-up details, not client re
 - [Terms of Service](https://www.humanloop.com.au/terms)
 - [Cookie Policy](https://www.humanloop.com.au/cookies)
 - [GDPR Compliance](https://www.humanloop.com.au/gdpr)
+`;

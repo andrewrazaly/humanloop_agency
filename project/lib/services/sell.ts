@@ -105,6 +105,9 @@ export const sell: Service[] = [
     more: [
       "Comparing quotes? Read [what an AI receptionist costs in Australia](/blog/ai-receptionist-cost-australia).",
       "Run a practice? See [AI automation for law firms](/industries/law-firms).",
+      "On the tools all day? Read [AI receptionists for tradies](/blog/ai-receptionist-for-tradies).",
+      "Only need messages taken? Compare [an AI answering service and an AI receptionist](/blog/ai-answering-service-vs-ai-receptionist).",
+      "Calls at night? Read [after-hours answering in Australia](/blog/after-hours-answering-service-australia).",
     ],
     updated: "2026-12-25",
   },
@@ -221,6 +224,7 @@ export const sell: Service[] = [
       },
     ],
     related: ["ai-customer-support", "ai-voice-receptionist", "ai-knowledge-base"],
+    more: ["Been annoyed by one yourself? Read [what works in a small business chatbot](/blog/ai-chatbot-for-small-business-australia)."],
     updated: "2026-12-25",
   },
   {
@@ -268,7 +272,11 @@ export const sell: Service[] = [
       { q: "Do we have to change helpdesk?", a: "Almost never. The drafts appear in the one you have." },
     ],
     related: ["ai-chatbots", "ai-knowledge-base", "review-management"],
-    more: ["Run a shop? See [AI automation for online stores](/industries/online-stores)."],
+    more: [
+      "Thinking about website chat? Read [what works in a small business chatbot](/blog/ai-chatbot-for-small-business-australia).",
+      "Phones ringing at night too? Read [after-hours answering in Australia](/blog/after-hours-answering-service-australia).",
+      "Run a shop? See [AI automation for online stores](/industries/online-stores).",
+    ],
     updated: "2026-12-25",
   },
   {

@@ -2,6 +2,8 @@
 const nextConfig = {
   // `output: 'export'` was removed so the contact form can have a real endpoint.
   images: { unoptimized: true },
+  // Always send the title and description in <head>, for every visitor and crawler.
+  htmlLimitedBots: /.*/,
   eslint: { ignoreDuringBuilds: true },
   async redirects() {
     // Old pages Google still knows about. Permanent, so it moves on to the new one.

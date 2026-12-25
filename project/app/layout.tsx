@@ -30,6 +30,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
+/** Pages refresh at most once an hour, so an article appears on its date without a deploy. See lib/posts.ts */
+export const revalidate = 3600;
+
 /**
  * Tells Analytics when someone taps a phone, text or email link. It sends which
  * kind and nothing else. Mark the three as key events in Analytics to count them as leads.

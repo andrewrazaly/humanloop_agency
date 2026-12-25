@@ -1,5 +1,5 @@
 import { industries } from "@/lib/industries";
-import { posts } from "@/lib/posts";
+import { livePosts } from "@/lib/posts";
 import { services } from "@/lib/services";
 import { legalNav, site } from "@/lib/site";
 
@@ -22,22 +22,22 @@ const core: Entry[] = [
 ];
 
 /** /sitemap.xml lists these three files, so Search Console can report on each kind of page. */
-export const sitemaps: Record<string, Entry[]> = {
-  "sitemap-core.xml": [
+const sitemaps: Record<string, () => Entry[]> = {
+  "sitemap-core.xml": () => [
     ...core,
     ...industries.map((i) => ({ path: `/industries/${i.slug}`, updated: i.updated })),
     ...legalNav.map((l) => ({ path: l.href })),
   ],
-  "sitemap-services.xml": services.map((s) => ({ path: `/services/${s.slug}`, updated: s.updated })),
-  "sitemap-blog.xml": [
+  "sitemap-services.xml": () => services.map((s) => ({ path: `/services/${s.slug}`, updated: s.updated })),
+  "sitemap-blog.xml": () => [
     {
       path: "/blog",
-      updated: posts
+      updated: livePosts()
         .map((p) => p.updated)
         .sort()
         .at(-1),
     },
-    ...posts.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated })),
+    ...livePosts().map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated })),
   ],
 };
 
@@ -54,7 +54,7 @@ export const sitemapIndex = () =>
 
 export const sitemapFile = (name: string) =>
   xml(
-    `<urlset ${ns}>\n${sitemaps[name]
+    `<urlset ${ns}>\n${sitemaps[name]()
       .map((e) => `  <url><loc>${site.url}${e.path}</loc>${e.updated ? `<lastmod>${e.updated}</lastmod>` : ""}</url>`)
       .join("\n")}\n</urlset>`,
   );

@@ -9,6 +9,7 @@ import { RunSheet } from "@/components/site/run-sheet";
 import { PackageTable } from "@/components/site/packages";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, getService, pickServices, services } from "@/lib/services";
+import { linksAreLive } from "@/lib/posts";
 import { serviceSchema } from "@/lib/schema";
 import { getSeo, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -195,9 +196,9 @@ export default async function ServicePage({ params }: Props) {
         <Link href="/services" className="link mt-6 inline-flex min-h-[2.75rem] items-center text-lg font-semibold">
           All {services.length} services
         </Link>
-        {s.more && (
+        {s.more?.some(linksAreLive) && (
           <ul className="mt-6 space-y-2.5 text-lg text-white/80">
-            {s.more.map((m) => (
+            {s.more.filter(linksAreLive).map((m) => (
               <li key={m}>
                 <Rich text={m} />
               </li>

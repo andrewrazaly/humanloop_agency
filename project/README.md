@@ -16,7 +16,8 @@ npm run build
 | Menu order | `lib/nav.ts` |
 | Page titles and descriptions in Google | `lib/seo.ts` |
 | Facts for search engines (schema) | `lib/schema.ts` |
-| The summary AI tools read | `public/llms.txt` |
+| The summary AI tools read | `lib/llms.ts` |
+| Newer articles, in Markdown | `lib/articles/`, listed at the top of `lib/posts.ts` |
 | Services | `lib/services/`, one file per group. `index.ts` sets the order |
 | Research page results and our own tests | `lib/research.ts` |
 | Industries | `lib/industries.ts` |
@@ -38,7 +39,11 @@ A service, industry or article added to its file gets its own page and sitemap e
 goes in the order list in `lib/services/index.ts`, which puts it in the menu, and needs its three packages in
 `lib/services/packages.ts`. A new industry needs a line in
 `lib/site.ts`. Every new page also needs a title and description in `lib/seo.ts` (the build stops without one)
-and a line in `public/llms.txt`.
+and a line in `lib/llms.ts` (articles add themselves).
+
+An article with a future `published` date stays hidden, and so do links to it. Pages refresh every hour, so it
+appears on that date (Brisbane time) without a deploy. To hold one back, move its date. The build stops if an
+article still has a [VERIFY] note in it.
 
 In articles, industry pages and the extra parts of service pages, write a link as `[words](/address)`.
 

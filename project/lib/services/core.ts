@@ -176,6 +176,8 @@ export const core: Service[] = [
     ],
     related: ["ai-consulting", "managed-ai", "workflow-automation"],
     more: [
+      "Not sure which steps need a person? Read [human-in-the-loop AI](/blog/human-in-the-loop-ai-for-business).",
+
       "Thinking about more than one? Read [one agent or several](/blog/ai-agent-collaboration-multi-agent-orchestration).",
       "Curious which model earns most? Read [our research page](/research).",
     ],
