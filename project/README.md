@@ -19,6 +19,8 @@ npm run build
 | Industries | `lib/industries.ts` |
 | The $249, $1,999 and $10,000 prices | `lib/services/levels.ts` |
 | What each service gets at each price | `lib/services/packages.ts` |
+| Homepage cards: order, tabs and colours | `app/page.tsx` |
+| Homepage cards: words and pictures | `components/home/` |
 | Worked examples and the homepage demo | `lib/examples.ts` |
 | Common questions | `lib/faqs.ts` |
 | Articles | `lib/posts.ts` |

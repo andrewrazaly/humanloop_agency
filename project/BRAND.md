@@ -16,7 +16,8 @@ Anything on a sage background is a person's part: a decision, an approval, a vis
 |---|---|---|
 | Black | `#000000` | Ground. Carries straight on from the hero. |
 | Sage | `#C3D2A8` | The human's part only. Taken from the banner under the hero. |
-| Paper | `#F2F3EC` | One lighter section per page, for reading. |
+| Paper | `#F2F3EC` | One lighter section per page, for reading. Every second folder in the homepage deck. |
+| Ink | `#161714` | The dark folders in the homepage deck, so they show against the black page. |
 | Beam | `#0EA5E9` | The hero's light beam. Hairlines and the moving dot. Never a fill. |
 
 Grey text is white or black at 60 to 75% opacity, not a separate colour.
@@ -35,6 +36,10 @@ Grey text is white or black at 60 to 75% opacity, not a separate colour.
 1. **The run sheet.** A typed log on black that stops at a sage sheet and waits for a person.
 2. **The pen.** Hand-drawn rings, ticks and underlines, in `components/site/pen.tsx`. Only on something a person has decided.
 3. **The loop.** One continuous line, half white (agent) and half sage (you). It comes from the logo.
+
+4. **The folder deck.** The homepage is a pile of job folders. Each slides up, lands a little crooked and straightens, and its tab stays in view. One idea per folder: a picture first, one headline, one link. In `components/home/`.
+
+The drink bottle and its bright scenes are pretend client work. Those colours only appear inside pictures of videos and photos.
 
 ## Logo
 

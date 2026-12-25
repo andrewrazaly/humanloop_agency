@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header nav={mainNav} />
-        <main id="main" className="on-dark min-h-screen bg-black text-white relative overflow-x-hidden">
+        <main id="main" className="on-dark min-h-screen bg-black text-white relative overflow-x-clip">
           {children}
         </main>
         <Footer />

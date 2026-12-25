@@ -58,9 +58,9 @@ export function RunDemo() {
         ))}
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-12">
+      <div className="mt-4 grid lg:grid-cols-12">
         {/* The machine's side */}
-        <div className="border-t border-white/20 py-7 lg:col-span-5 lg:min-h-[31rem] lg:py-9 lg:pr-6">
+        <div className="border-t border-white/20 py-7 lg:col-span-5 lg:py-8 lg:pr-6">
           <p className="text-base font-semibold text-white">The agent</p>
           <ol className="relative mt-6 space-y-4 font-mono text-[0.9375rem] leading-snug text-white/75">
             <span aria-hidden className="absolute bottom-2 left-[4.5px] top-2 w-0.5 bg-gradient-to-b from-beam/0 via-beam to-beam" />
@@ -70,10 +70,7 @@ export function RunDemo() {
             <li className="relative grid grid-cols-[11px_1fr] items-start gap-x-4">
               <span
                 aria-hidden
-                className={cn(
-                  "relative mt-[5px] h-[11px] w-[11px] rounded-full transition-colors duration-300",
-                  "bg-sage",
-                )}
+                className={cn("relative mt-[5px] h-[11px] w-[11px] rounded-full transition-colors duration-300", "bg-sage")}
               />
               <span className="text-sage">
                 {decision === "waiting" && "Stopped. Waiting for a person"}
@@ -92,7 +89,7 @@ export function RunDemo() {
         </div>
 
         {/* The human's side */}
-        <div className="on-light relative bg-sage px-5 py-7 text-black sm:px-9 sm:py-9 lg:col-span-7">
+        <div className="on-light relative bg-sage rounded-2xl px-5 py-6 text-black sm:px-9 sm:py-8 lg:col-span-7">
           <p className="text-base font-semibold">You</p>
           <div className="relative mt-5">
             <h3 className="title-3">{run.sheet}</h3>
@@ -101,10 +98,12 @@ export function RunDemo() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            {decision === "stopped" && <PenStrike draw className="absolute -inset-x-2 inset-y-0 h-full w-[calc(100%+1rem)] max-w-[36rem]" />}
+            {decision === "stopped" && (
+              <PenStrike draw className="absolute -inset-x-2 inset-y-0 h-full w-[calc(100%+1rem)] max-w-[36rem]" />
+            )}
           </div>
 
-          <div className="mt-8 flex min-h-[7.5rem] flex-col justify-end">
+          <div className="mt-6 flex min-h-[4.5rem] flex-col justify-end">
             {decision === "waiting" ? (
               <div className="flex flex-wrap items-center gap-3">
                 <button type="button" onClick={() => decide("approved")} className="btn-black">
@@ -113,17 +112,17 @@ export function RunDemo() {
                 <button type="button" onClick={() => setShort((s) => !s)} className="btn-line">
                   {short ? "Use the longer one" : "Make it shorter"}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => decide("stopped")}
-                  className="link min-h-[3rem] px-3 text-base font-semibold"
-                >
+                <button type="button" onClick={() => decide("stopped")} className="link min-h-[3rem] px-3 text-base font-semibold">
                   Stop it
                 </button>
               </div>
             ) : (
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-                <p ref={statusRef} tabIndex={-1} className="relative inline-block px-7 py-3 font-pen text-[2.5rem] leading-none outline-none">
+                <p
+                  ref={statusRef}
+                  tabIndex={-1}
+                  className="relative inline-block px-7 py-3 font-pen text-[2.5rem] leading-none outline-none"
+                >
                   {decision === "approved" ? run.approved : "no, don’t send"}
                   {decision === "approved" && <PenRing draw className="absolute inset-0 h-full w-full" />}
                 </p>

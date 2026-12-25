@@ -28,43 +28,6 @@ export function PageIntro({
   );
 }
 
-/** A few services, split into the agent's part and the person's part. */
-export function ServiceLedger({ slugs }: { slugs: string[] }) {
-  return (
-    <div>
-      <div aria-hidden className="hidden pb-3 text-base font-semibold lg:grid lg:grid-cols-12">
-        <span className="col-span-4" />
-        <span className="col-span-4 text-white/75">The agent</span>
-        <span className="col-span-4 pl-8 text-sage">You</span>
-      </div>
-      <ul className="border-b border-white/20">
-        {pickServices(slugs).map((s) => (
-          <li key={s.slug} className="border-t border-white/20 lg:grid lg:grid-cols-12">
-            <Link
-              href={`/services/${s.slug}`}
-              className="group flex items-start justify-between gap-4 pb-4 pt-7 lg:col-span-4 lg:py-9 lg:pr-8"
-            >
-              <h3 className="title-3 lg:text-[2rem]">{s.name}</h3>
-              <ArrowRight
-                aria-hidden
-                className="mt-1.5 h-6 w-6 shrink-0 text-white/50 transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-white lg:mt-2"
-              />
-            </Link>
-            <p className="pb-6 text-[1.0625rem] leading-relaxed text-white/75 lg:col-span-4 lg:py-9 lg:pr-10">
-              <span className="sr-only">The agent: </span>
-              {s.agent}
-            </p>
-            <p className="-mx-4 bg-sage px-4 py-5 text-[1.0625rem] font-medium leading-relaxed text-black sm:-mx-6 sm:px-6 lg:col-span-4 lg:mx-0 lg:-mt-px lg:px-8 lg:pb-9 lg:pt-[2.3125rem]">
-              <span className="font-semibold lg:sr-only">You: </span>
-              {s.you}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /** Every service, by group. */
 export function ServiceIndex() {
   return (

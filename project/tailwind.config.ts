@@ -9,6 +9,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      gridTemplateRows: { 10: 'repeat(10, minmax(0, 1fr))' },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':
@@ -28,6 +29,7 @@ const config: Config = {
       colors: {
         sage: '#C3D2A8',
         paper: '#F2F3EC',
+        ink: '#161714',
         beam: '#0EA5E9',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

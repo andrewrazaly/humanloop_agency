@@ -214,3 +214,266 @@
     animation: none;
   }
 }
+
+/* ---------- The homepage deck: see components/home/deck.tsx ---------- */
+
+.deck {
+  --pin: 4.5; /* rem: below the fixed header */
+  --tab: 0rem;
+  @apply relative mx-auto mt-24 max-w-[100rem] px-2 sm:px-4 lg:mt-32;
+}
+@media (min-width: 640px) {
+  .deck .fan {
+    --w: min(12.5rem, 23vw);
+    --gap: 0.62;
+  }
+  .deck .units {
+    --h: 10rem;
+  }
+  .deck {
+    --pin: 5.5;
+    --tab: 2.25rem;
+  }
+}
+.deck-mark {
+  scroll-margin-top: calc(var(--pin) * 1rem);
+}
+.slide {
+  --in: 1;
+  --out: 0;
+  position: relative;
+  margin-bottom: 1.5rem;
+  pointer-events: none;
+}
+.deck[data-on] .slide {
+  position: sticky;
+  margin-bottom: 10svh;
+}
+.deck[data-on] .slide:last-child,
+.deck[data-on] > :last-child > .slide {
+  margin-bottom: 0;
+}
+.slide-sheet {
+  transform: rotate(calc((1 - var(--in)) * var(--tilt)));
+  transform-origin: 50% 0;
+}
+.slide-tab {
+  @apply pointer-events-auto relative hidden items-center justify-center rounded-t-xl text-sm font-semibold sm:flex lg:text-[0.9375rem];
+  height: var(--tab);
+  width: calc(100% / var(--n) - 0.25rem);
+  left: calc(100% / var(--n) * var(--i));
+}
+.slide-body {
+  @apply pointer-events-auto relative flex overflow-hidden rounded-[1.25rem] lg:rounded-[1.75rem];
+  min-height: clamp(30rem, calc(100svh - var(--pin) * 1rem - var(--tab) - 0.75rem), 58rem);
+  /* Only while it's moving, so it doesn't dirty the tabs once it lands. */
+  box-shadow: 0 -14px 44px rgb(0 0 0 / calc((1 - var(--in)) * 0.6));
+}
+.slide-inner {
+  @apply w-full p-5 pt-7 sm:p-9 lg:p-[clamp(2rem,3.6vw,3.75rem)];
+  transform: scale(calc(1 - var(--out) * 0.07));
+  opacity: calc(1 - var(--out));
+  transform-origin: 50% 0;
+}
+
+/* Fully covered: gone from view, still there for screen readers and the Tab key. */
+.slide[data-covered] .slide-body {
+  opacity: 0;
+}
+/* Tall cards pin higher. Once covered, their tab drops back level with the others. */
+.slide[data-covered] .slide-tab {
+  transform: translateY(var(--level));
+}
+@media (min-width: 1024px) {
+  .slide .title-2 {
+    font-size: clamp(2.5rem, min(4.8vw, 7.4svh), 4.25rem);
+  }
+  .slide-inner {
+    padding-block: clamp(1.5rem, 5.5svh, 3.5rem);
+  }
+}
+
+/* Pictures draw themselves once, when their card lands. Without the deck they're simply there. */
+.grow-x {
+  transform-origin: 0 50%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+}
+.wave {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+}
+.rise,
+.pop {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
+    opacity 0.35s linear var(--d, 0ms);
+}
+.strike {
+  position: absolute;
+  left: -0.35rem;
+  right: -0.35rem;
+  top: 52%;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: rotate(-1.4deg);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms);
+}
+.hatch {
+  border: 2px solid #000;
+  background: repeating-linear-gradient(-45deg, #000 0 2px, transparent 2px 8px);
+}
+.split-part {
+  flex: var(--s) 1 0;
+  min-width: 0;
+  transition: flex-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+}
+.reveal-pen .pen-stroke {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.45, 0, 0.25, 1) 0.9s;
+}
+.deck[data-on] .slide:not([data-seen]) {
+  .grow-x {
+    transform: scaleX(0);
+  }
+  .wave {
+    transform: scaleY(0.05);
+  }
+  .rise {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  .pop {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  .strike {
+    transform: rotate(-1.4deg) scaleX(0);
+  }
+  .split-part.bg-white {
+    flex-grow: 0.001;
+  }
+  .reveal-pen .pen-stroke {
+    stroke-dashoffset: var(--len);
+  }
+}
+
+/* A line of light runs along each connection while the card is on top. */
+.flow {
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 9;
+  opacity: 0;
+}
+.slide[data-live] .flow {
+  animation: flow 2.8s linear var(--d, 0ms) infinite;
+}
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 9;
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: -91;
+    opacity: 1;
+  }
+  61%,
+  100% {
+    stroke-dashoffset: -91;
+    opacity: 0;
+  }
+}
+
+/* Five video ads held like a hand of cards. */
+.fan {
+  --w: min(29vw, 11rem);
+  --gap: 0.4;
+  position: relative;
+  min-height: 22rem;
+}
+@media (min-width: 1024px) {
+  .deck .fan {
+    --w: min(13.2vw, 31svh, 13.75rem);
+    --gap: 0.76;
+  }
+}
+.fan-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  aspect-ratio: 9 / 16;
+  margin-left: calc(var(--w) / -2);
+  overflow: hidden;
+  border-radius: 0.875rem;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
+  transform-origin: 50% 120%;
+  translate: calc(var(--k) * var(--w) * var(--gap)) calc(-50% + var(--lift, 0%));
+  transform: rotate(calc(var(--k) * 4.5deg));
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.1s,
+    translate 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.1s;
+}
+.deck[data-on] .slide:not([data-seen]) .fan-card {
+  transform: rotate(0deg);
+  translate: 0 -50%;
+}
+.fan-pick {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  translate: calc(-50% + var(--w) * var(--gap)) calc(var(--w) * 0.66);
+  rotate: -5deg;
+  transition: opacity 0.2s linear 0.9s;
+}
+.deck[data-on] .slide:not([data-seen]) .fan-pick {
+  opacity: 0;
+}
+.play {
+  width: 60%;
+}
+.slide[data-live] .play {
+  animation: play 6s linear var(--d, 0ms) infinite;
+}
+@keyframes play {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Each price drawn as what you get for it, all the same height. */
+.units {
+  --h: 6.75rem;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--g);
+  grid-template-rows: repeat(var(--rows), calc((var(--h) - (var(--rows) - 1) * var(--g)) / var(--rows)));
+}
+@media (min-width: 1024px) {
+  .deck .units {
+    --h: min(max(8rem, 62svh - 19rem), 17vw, 17rem);
+  }
+}
+.units > span {
+  height: 100%;
+  animation: unit 0.3s ease-out var(--d, 0ms) both;
+}
+@keyframes unit {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-live] .flow,
+  .slide[data-live] .play,
+  .units > span {
+    animation: none;
+  }
+}
