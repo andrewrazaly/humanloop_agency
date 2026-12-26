@@ -102,6 +102,126 @@ const seo: Record<string, Seo> = {
       "Why ‘set and forget’ AI goes wrong in real businesses, and how human-in-the-loop AI lets agents do the prep while your team keeps the final say.",
     type: "article",
   },
+  "/blog/ai-receptionist-for-dental-clinics": {
+    title: "AI Receptionist for Dental Clinics: Bookings & Privacy",
+    description:
+      "How an AI receptionist books dental appointments, handles urgent calls and protects patient privacy, with honest costs and when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-receptionist-for-veterinary-clinics": {
+    title: "AI Receptionist for Vet Clinics: Sick Pets & Bookings",
+    description:
+      "How an AI receptionist handles vet clinic calls, sorts sick pets from routine bookings and passes emergencies to a vet, with costs and when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-receptionist-for-mechanic-workshops": {
+    title: "AI Receptionist for Mechanic Workshops: Bookings & Quotes",
+    description:
+      "How an AI receptionist books services, takes quote details and handles ‘is my car ready?’ calls for Australian mechanic workshops, with costs and limits.",
+    type: "article",
+  },
+  "/blog/ai-phone-answering-for-restaurants": {
+    title: "AI Phone Answering for Restaurants: Bookings & Allergies",
+    description:
+      "How an AI phone assistant takes restaurant bookings, handles large groups and passes allergy questions to staff, with costs, checks and when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-receptionist-for-hair-and-beauty-salons": {
+    title: "AI Receptionist for Hair & Beauty Salons: Bookings",
+    description:
+      "How an AI receptionist books salon appointments, handles changes and answers price questions while you work, with costs, checks and when to skip it.",
+    type: "article",
+  },
+  "/blog/appointment-booking-automation-allied-health": {
+    title: "Appointment Booking Automation for Allied Health Clinics",
+    description:
+      "Which booking, reminder, cancellation and recall tasks a physio or allied health clinic can automate, with privacy checks, costs and when to skip it.",
+    type: "article",
+  },
+  "/blog/whatsapp-and-messenger-ai-for-australian-businesses": {
+    title: "WhatsApp & Messenger AI for Australian Businesses",
+    description:
+      "What an AI assistant can answer on WhatsApp and Messenger for Australian businesses, with consent rules, costs, checks and when to skip it.",
+    type: "article",
+  },
+  "/blog/accc-consumer-law-and-ai-customer-service": {
+    title: "ACCC Consumer Law & AI Customer Service: Rules for SMEs",
+    description:
+      "What Australian Consumer Law means for AI chatbots and phone assistants: prices, refunds, claims and disclosure, with checks before you switch one on.",
+    type: "article",
+  },
+  "/blog/servicem8-simpro-tradify-automation-guide": {
+    title: "ServiceM8, simPRO & Tradify Automation Guide (AU)",
+    description:
+      "What Australian trade businesses can automate around ServiceM8, simPRO and Tradify, from enquiry to invoice, with costs, checks and when to skip it.",
+    type: "article",
+  },
+  "/blog/supplier-bill-automation-for-xero": {
+    title: "Supplier Bill Automation for Xero: Drafts & Checks",
+    description:
+      "How Australian businesses can have supplier bills read and drafted in Xero for approval, with GST checks, fake invoice warnings, costs and limits.",
+    type: "article",
+  },
+  "/blog/ai-appointment-reminder-calls-australia": {
+    title: "AI Appointment Reminder Calls Australia: No-Shows & Rules",
+    description:
+      "How AI appointment reminder and confirmation calls work for Australian businesses, with consent and telemarketing rules, costs and when to skip them.",
+    type: "article",
+  },
+  "/blog/ai-replies-to-google-reviews-australia": {
+    title: "AI Replies to Google Reviews Australia: Drafts & Rules",
+    description:
+      "How Australian businesses can use AI to draft replies to Google reviews for approval, with ACCC review rules, costs, checks and when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-automation-readiness-checklist-small-business": {
+    title: "AI Automation Readiness Checklist for Australian SMEs",
+    description:
+      "A practical checklist to see if your Australian small business is ready for AI automation, with a simple scoring table, costs and when to wait.",
+    type: "article",
+  },
+  "/blog/testing-an-ai-receptionist-on-australian-accents": {
+    title: "Testing an AI Receptionist on Australian Accents & Noise",
+    description:
+      "How to test an AI phone receptionist on Australian accents, background noise, interruptions and response delays, with a test table, costs and checks.",
+    type: "article",
+  },
+  "/blog/ai-emergency-call-escalation-rules": {
+    title: "AI Emergency Call Escalation Rules for Australian Businesses",
+    description:
+      "How to set emergency escalation rules for an AI phone system: what counts as urgent, who gets called, what callers are told, and how to test it.",
+    type: "article",
+  },
+  "/blog/ai-for-mortgage-brokers-australia": {
+    title: "AI for Mortgage Brokers Australia: Replies & Documents",
+    description:
+      "How Australian mortgage brokers can use AI to reply to enquiries, chase documents and prepare files, while keeping credit advice with the broker.",
+    type: "article",
+  },
+  "/blog/ai-admin-automation-for-ndis-providers": {
+    title: "AI Admin Automation for NDIS Providers: Where It Helps",
+    description:
+      "How NDIS providers can use AI for enquiry replies, service agreement drafts and admin, with privacy and Code of Conduct checks, costs and limits.",
+    type: "article",
+  },
+  "/blog/ai-receptionist-for-gyms-and-fitness-studios": {
+    title: "AI Receptionist for Gyms & Fitness Studios (Australia)",
+    description:
+      "How an AI receptionist handles gym and studio calls about trials, classes and memberships, with privacy and consumer checks, costs and when to skip it.",
+    type: "article",
+  },
+  "/blog/missed-call-text-back-for-small-business": {
+    title: "Missed Call Text Back for Small Business (Australia)",
+    description:
+      "How missed call text back works for Australian small businesses, when it beats voicemail, the spam rules for texts, and when an AI receptionist is better.",
+    type: "article",
+  },
+  "/blog/ai-document-processing-for-small-business": {
+    title: "AI Document Processing for Small Business (Australia)",
+    description:
+      "How Australian small businesses can use AI to read orders, forms and PDFs into their systems, with accuracy checks, privacy, costs and when to skip it.",
+    type: "article",
+  },
   "/contact": {
     title: "Contact Humanloop: Book a Call | Brisbane AI Agency",
     description:
