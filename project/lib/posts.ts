@@ -39,6 +39,7 @@ const all: Post[] = [
     title: "Project Buffet: can AI agents make money on their own?",
     summary:
       "The question is easy to ask and hard to test fairly. Here’s how we’d set up the experiment, and what would count as an answer.",
+    published: "2025-08-10",
     updated: "2026-12-25",
     blocks: [
       { p: "Give an AI agent some money, a goal and an internet connection. Come back in 90 days. Is there more money?" },
@@ -80,6 +81,7 @@ const all: Post[] = [
     slug: "ai-agent-collaboration-multi-agent-orchestration",
     title: "One agent or several? How to decide",
     summary: "Splitting a job between agents can make it more reliable, or just harder to fix. A short guide to telling which.",
+    published: "2025-08-10",
     updated: "2026-12-25",
     blocks: [
       {
@@ -112,6 +114,7 @@ const all: Post[] = [
     slug: "building-ethical-ai-responsible-automation-framework",
     title: "Where to put the person: five places an agent should stop",
     summary: "You don’t need to approve everything an AI agent does. You do need to approve these.",
+    published: "2025-08-10",
     updated: "2026-12-25",
     blocks: [
       {

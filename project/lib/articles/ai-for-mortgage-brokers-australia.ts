@@ -72,7 +72,7 @@ Brokers also get enquiries from people who aren’t ready to apply. The AI can d
 
 ## Who it suits
 
-It suits a broker or small brokerage that gets regular web or referral enquiries and spends hours chasing documents. That’s the $1,999 set-up. A brokerage with several brokers and many lead sources would need the $10,000 build.
+It suits a broker or small brokerage that gets regular web or referral enquiries and can’t answer them quickly. That’s the $1,999 set-up, which covers web enquiries. Chasing documents is a separate process, and our [workflow automation](/services/workflow-automation) sets up one whole process for $1,999. A brokerage with several brokers and many lead sources would need the $10,000 build.
 
 ## When to skip it
 
@@ -100,6 +100,6 @@ Often, yes. We check before you pay for anything.
 You approve replies before they’re sent, so they go out in your name after you’ve checked them.
 
 ### Can it chase documents automatically?
-It can draft reminders. You decide whether routine reminders can go out without approval.
+It can draft reminders, set up as its own process rather than as part of the enquiry set-up. You decide whether routine reminders can go out without approval.
 `),
 };
