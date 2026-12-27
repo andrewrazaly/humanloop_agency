@@ -5,7 +5,7 @@ export const answeringService: Post = {
   slug: "ai-answering-service-vs-ai-receptionist",
   title: "AI answering service, AI receptionist or virtual receptionist: what’s the difference?",
   summary: "One takes a message. One books the job. One is a person. How to tell which you need before you pay for it.",
-  published: "2027-01-05",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`

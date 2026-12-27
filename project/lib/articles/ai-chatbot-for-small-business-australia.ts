@@ -5,7 +5,7 @@ export const chatbot: Post = {
   slug: "ai-chatbot-for-small-business-australia",
   title: "AI chatbots for small business: what works and what annoys people",
   summary: "Most website chatbots get closed in seconds. A good one answers from your own facts and knows when to get a person.",
-  published: "2027-01-15",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Our AI chatbots", href: "/services/ai-chatbots" },
   ...article(`

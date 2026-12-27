@@ -5,7 +5,7 @@ export const tradies: Post = {
   slug: "ai-receptionist-for-tradies",
   title: "AI receptionist for tradies: what it does, what it costs and when to skip it",
   summary: "You can’t answer the phone from under a house. Here’s what an AI can do with the call, and when a text message would do.",
-  published: "2026-12-29",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`

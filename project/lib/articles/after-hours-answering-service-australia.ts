@@ -5,7 +5,7 @@ export const afterHours: Post = {
   slug: "after-hours-answering-service-australia",
   title: "After-hours answering in Australia: how to catch the 5pm to 8am calls",
   summary: "Three ways to cover the phone at night, and the short list that decides who gets woken up.",
-  published: "2027-01-08",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`

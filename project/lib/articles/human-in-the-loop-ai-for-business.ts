@@ -5,7 +5,7 @@ export const humanInTheLoop: Post = {
   slug: "human-in-the-loop-ai-for-business",
   title: "Human-in-the-loop AI: get the speed, keep the final say",
   summary: "What the phrase means, which steps need a person, and what a good approval looks like.",
-  published: "2027-01-19",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Custom AI agents", href: "/services/ai-agents" },
   ...article(`

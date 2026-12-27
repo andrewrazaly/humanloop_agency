@@ -5,7 +5,7 @@ export const accountants: Post = {
   slug: "ai-for-accountants-australia",
   title: "AI for accountants in Australia: hand over the chasing, keep the sign-off",
   summary: "The best place for AI in a practice is the prep: chasing records, reading PDFs and drafting emails. The advice stays with you.",
-  published: "2027-01-12",
+  published: "2026-12-28",
   updated: "2026-12-25",
   service: { label: "Workflow automation", href: "/services/workflow-automation" },
   ...article(`
