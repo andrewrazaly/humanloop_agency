@@ -5,8 +5,8 @@ export const ecommerce: Post = {
   slug: "ai-for-ecommerce-australia",
   title: "AI for ecommerce in Australia: four jobs worth handing over",
   summary: "“Where’s my order?” for the ninth time today. Here’s where AI helps a small online store, where it can hurt you, and when to leave it alone.",
-  published: "2027-01-28",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "How we work with online stores", href: "/industries/online-stores" },
   ...article(`
 AI for ecommerce helps most with four repeat jobs: answering order questions, preparing product photos, writing listings, and following up reviews. A person still approves refunds, checks each photo against the product and signs off claims. With us, a first test of any one of these costs $249, and a full set-up costs $1,999, once, including GST.

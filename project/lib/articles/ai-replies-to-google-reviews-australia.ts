@@ -5,8 +5,8 @@ export const reviews: Post = {
   slug: "ai-replies-to-google-reviews-australia",
   title: "AI replies to Google reviews: how to answer faster without sounding fake",
   summary: "Reviews sit unanswered because nobody has time. Here’s how AI can draft replies for you to approve, and the review rules that still apply.",
-  published: "2027-03-25",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our review management", href: "/services/review-management" },
   ...article(`
 AI replies to Google reviews means using AI to draft a response to each review, which you read, edit and approve before it’s posted. It helps businesses that get reviews regularly but answer them late or not at all. With us, replies to your last ten reviews cost $249, and a set-up that asks every customer and drafts every reply costs $1,999, once, including GST.

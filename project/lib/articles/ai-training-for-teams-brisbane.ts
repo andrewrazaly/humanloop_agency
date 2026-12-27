@@ -5,8 +5,8 @@ export const aiTraining: Post = {
   slug: "ai-training-for-teams-brisbane",
   title: "AI training for teams in Brisbane: what a useful session looks like",
   summary: "Most AI workshops are forgotten by Monday. Here’s what to ask for instead, what each team should practise, and a plan for the month after.",
-  published: "2027-07-22",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI training", href: "/services/ai-training" },
   ...article(`
 Good AI training has your team doing their own work in the room, with their own files, and leaving with something they’ll use on Monday. It also tells them what never to paste in. With us, a one-hour online session for up to ten people costs $249, and a half-day workshop in Brisbane or online costs $1,999, once, including GST.

@@ -5,8 +5,8 @@ export const automationCost: Post = {
   slug: "ai-automation-cost-australia",
   title: "What does AI automation cost in Australia?",
   summary: "Our prices are $249, $1,999 and $10,000. Here’s what moves the number with anyone you ask, and the running costs that get left off the quote.",
-  published: "2027-02-11",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "See all our prices", href: "/pricing" },
   ...article(`
 AI automation with us costs $249 for a first test, $1,999 for one working set-up or $10,000 for a larger build. You pay once, and the prices include GST. Software and AI usage are extra and go to those providers. Other providers charge by the hour, by the project or by the month, so this guide shows how to compare them.

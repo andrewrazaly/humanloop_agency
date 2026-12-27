@@ -5,8 +5,8 @@ export const recruitment: Post = {
   slug: "ai-recruitment-screening-australia",
   title: "AI in recruitment: sort the applications, keep the decision",
   summary: "Two hundred applications and one evening to read them. Here’s how AI can check the must-haves and book interviews, while a person decides on everyone.",
-  published: "2027-07-15",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our recruitment admin", href: "/services/ai-recruitment" },
   ...article(`
 AI in recruitment works best on the admin: checking applications against your must-haves, offering interview times and drafting a reply to everyone. A person still reads the results and makes every decision, including every no. With us, a job ad and a fair screening checklist cost $249, and the admin for one role costs $1,999, once, including GST.

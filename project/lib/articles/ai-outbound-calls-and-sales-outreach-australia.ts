@@ -5,8 +5,8 @@ export const outboundCalls: Post = {
   slug: "ai-outbound-calls-and-sales-outreach-australia",
   title: "AI outbound calls and sales outreach in Australia: the rules before you dial",
   summary: "An AI can make the follow-up calls your team never gets to. Here’s which calls are safe, what the Do Not Call Register and Spam Act require, and how to test it.",
-  published: "2027-04-29",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI outbound calls", href: "/services/ai-outbound-calls" },
   ...article(`
 AI outbound calls are calls an AI voice agent places for your business, such as confirming bookings, following up quotes or calling back enquiries. Sales outreach adds researched emails and messages to prospects. Both can save hours, but calls and messages that sell something fall under telemarketing and spam rules. With us, outbound calls cost $249 for a test script or $1,999 for one type of call, once, including GST.

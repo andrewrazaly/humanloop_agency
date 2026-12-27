@@ -5,8 +5,8 @@ export const callRecordingLaws: Post = {
   slug: "call-recording-and-ai-disclosure-laws-australia",
   title: "Call recording and AI disclosure laws in Australia: QLD, NSW and Victoria compared",
   summary: "AI phone systems often record and transcribe calls. Here’s how recording rules differ between Queensland, NSW and Victoria, and what to tell callers at the start.",
-  published: "2027-06-29",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 Call recording laws in Australia differ by state. Queensland and Victoria generally allow a person who is part of a conversation to record it, while NSW is stricter about recording private conversations. Whatever the state, the safe practice for an AI phone system is to tell callers at the start that they’re speaking with an AI and that the call may be recorded. With us, an AI receptionist demo costs $249, once, including GST.

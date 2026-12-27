@@ -25,12 +25,10 @@ export type Post = {
   service?: { label: string; href: string };
 };
 
-/** The other 14 Batch 1 articles stay off the site until the first six pass the same check. Then change false to true. */
-const BATCH_1B_RELEASED: boolean = false;
-/** Batch 2 stays off the site until Batch 1 passes its Search Console check. Then change false to true. */
-const BATCH_2_RELEASED: boolean = false;
-/** Batch 3 waits for Batch 2 to pass the same check. */
-const BATCH_3_RELEASED: boolean = false;
+/** All three were released together on 28 December 2026. Change one to false to take that batch off the site. */
+const BATCH_1B_RELEASED: boolean = true;
+const BATCH_2_RELEASED: boolean = true;
+const BATCH_3_RELEASED: boolean = true;
 
 const all: Post[] = [
   ...(BATCH_1B_RELEASED ? batch1b : []),

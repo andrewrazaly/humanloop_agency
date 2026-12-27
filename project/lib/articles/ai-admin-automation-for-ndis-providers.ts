@@ -5,8 +5,8 @@ export const ndis: Post = {
   slug: "ai-admin-automation-for-ndis-providers",
   title: "AI admin automation for NDIS providers: enquiries, rosters and paperwork",
   summary: "NDIS providers spend hours on enquiries, service agreements and notes. Here’s what AI can prepare, and what must stay with people.",
-  published: "2027-04-13",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 AI admin automation for NDIS providers can reply to enquiries, draft service agreements from your templates, sort incoming documents and prepare notes for staff to check. It shouldn’t make decisions about a participant’s supports. With us, one small automation costs $249 and one whole process costs $1,999, once, including GST. Software and AI usage costs are extra.

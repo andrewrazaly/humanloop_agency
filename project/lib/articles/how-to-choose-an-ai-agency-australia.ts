@@ -5,8 +5,8 @@ export const chooseAgency: Post = {
   slug: "how-to-choose-an-ai-agency-australia",
   title: "How to choose an AI agency in Australia: eight warning signs",
   summary: "We’re an AI agency, so take this with a grain of salt. Then use it on us. Eight warning signs, and ten questions to ask before you sign.",
-  published: "2027-07-27",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI consulting and audits", href: "/services/ai-consulting" },
   ...article(`
 To choose an AI agency in Australia, check four things: the price is clear, you can test something small first, you own what gets built, and they’ll tell you when AI is the wrong answer. If they promise it will run your business without you, keep looking. We’re an agency too, so use this list on us as well.

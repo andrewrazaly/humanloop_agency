@@ -5,8 +5,8 @@ export const customVsOffShelf: Post = {
   slug: "custom-ai-agents-vs-off-the-shelf-tools",
   title: "Custom AI agents vs off-the-shelf tools: which does your business need?",
   summary: "An off-the-shelf AI tool can be running this afternoon. A custom agent fits your exact process. Here’s how to tell which one your job needs, and what each costs.",
-  published: "2027-05-11",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our custom AI agents", href: "/services/ai-agents" },
   ...article(`
 Off-the-shelf AI tools are ready-made apps you subscribe to, such as an AI writing assistant or a chatbot builder. Custom AI agents are built around one job in your business, connected to your tools, with approval points you choose. Start with an off-the-shelf tool if it fits the job well enough. With us, custom agent development costs $249 to map one job or $1,999 for one working agent, once, including GST.

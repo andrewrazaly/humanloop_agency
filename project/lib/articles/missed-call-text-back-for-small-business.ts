@@ -5,8 +5,8 @@ export const textBack: Post = {
   slug: "missed-call-text-back-for-small-business",
   title: "Missed call text back for small business: when a text is enough, and when it isn’t",
   summary: "An automatic text after a missed call can keep a customer warm. Here’s what it can and can’t do, the message rules to follow, and when answering is better.",
-  published: "2027-04-20",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 Missed call text back sends an automatic text message to someone whose call you couldn’t answer, asking what they need and saying when you’ll reply. It’s a cheap way to acknowledge a caller, but it can’t answer questions, book a time or handle anything urgent. If you need those, an AI receptionist can answer the call instead. With us, an AI receptionist demo costs $249 and one live line costs $1,999, once, including GST.

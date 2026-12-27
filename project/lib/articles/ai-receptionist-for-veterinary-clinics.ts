@@ -5,8 +5,8 @@ export const vets: Post = {
   slug: "ai-receptionist-for-veterinary-clinics",
   title: "AI receptionist for vet clinics: sick pets, bookings and after-hours calls",
   summary: "A worried owner doesn’t want a menu. Here’s how an AI phone receptionist can book routine visits, spot a sick animal and get a vet on the line.",
-  published: "2027-02-18",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI receptionist for a vet clinic answers calls while your nurses and vets are with animals. It books vaccinations, check-ups and nail clips, answers questions about hours and prices you’ve approved, and spots calls about a sick or injured pet so a person can take over. With us it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

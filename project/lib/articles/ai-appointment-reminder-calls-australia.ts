@@ -5,8 +5,8 @@ export const reminderCalls: Post = {
   slug: "ai-appointment-reminder-calls-australia",
   title: "AI appointment reminder calls in Australia: fewer no-shows, and the rules to follow",
   summary: "A reminder call can fill a gap that a text didn’t. Here’s how AI reminder calls work, how they differ from telemarketing, and how to test if they’re worth it.",
-  published: "2027-03-23",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI outbound calls", href: "/services/ai-outbound-calls" },
   ...article(`
 AI appointment reminder calls are outbound calls made by an AI voice agent to confirm upcoming bookings, remind customers, and offer a new time if they need to change. They suit businesses where a missed appointment leaves a gap that can’t easily be filled. With us, a test call script costs $249 and one type of call running in your business costs $1,999, once, including GST. Call charges are extra.

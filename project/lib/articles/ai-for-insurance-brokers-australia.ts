@@ -5,8 +5,8 @@ export const insuranceBrokers: Post = {
   slug: "ai-for-insurance-brokers-australia",
   title: "AI for insurance brokers in Australia: admin, renewals and staying within advice rules",
   summary: "Brokers spend hours chasing documents and renewal details. Here’s where AI can help with admin, and where advice and disclosure rules mean a person must stay in charge.",
-  published: "2027-06-08",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 AI for insurance brokers in Australia is best used for admin: answering routine calls, chasing documents, preparing renewal reminders and summarising emails for the broker. Advice about cover, policy wording and claims decisions should stay with a licensed broker or authorised representative. With us, one small automation costs $249, and one whole process from start to finish costs $1,999, once, including GST.

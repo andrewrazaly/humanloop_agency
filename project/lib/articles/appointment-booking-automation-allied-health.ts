@@ -5,8 +5,8 @@ export const alliedHealth: Post = {
   slug: "appointment-booking-automation-allied-health",
   title: "Appointment booking automation for physios and allied health: what to automate",
   summary: "Bookings, reminders, cancellations and recalls take up a lot of admin time. Here’s which parts can run on their own, and which need a person.",
-  published: "2027-03-04",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 Appointment booking automation for physios and allied health clinics connects your booking system, calendar, reminders and inbox so routine admin happens without retyping. It can confirm bookings, send reminders, offer cancelled slots to a waitlist and flag recalls for a person to approve. With us it costs $249 for one small automation or $1,999 for one whole process, once, including GST. Software and message costs are extra.

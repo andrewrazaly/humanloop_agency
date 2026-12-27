@@ -5,8 +5,8 @@ export const executiveAssistant: Post = {
   slug: "ai-executive-assistant-for-founders",
   title: "AI executive assistant for founders: inbox, calendar and the morning list",
   summary: "Founders lose the first hour of the day to email. Here’s what an AI executive assistant can sort, draft and prepare, and what it should never send on its own.",
-  published: "2027-05-04",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI executive assistant", href: "/services/ai-executive-assistant" },
   ...article(`
 An AI executive assistant for founders sorts your inbox, drafts replies, manages calendar requests and prepares a short list for the day. It works from rules you set, and a person approves anything that goes out until you decide otherwise. With us, it costs $249 to set up your inbox rules in one session, or $1,999 for an assistant for one person, once, including GST.

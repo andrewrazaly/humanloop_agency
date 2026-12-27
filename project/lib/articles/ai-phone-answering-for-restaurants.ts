@@ -5,8 +5,8 @@ export const restaurants: Post = {
   slug: "ai-phone-answering-for-restaurants",
   title: "AI phone answering for restaurants: bookings, large groups and allergy questions",
   summary: "Service starts, the phone rings and nobody can leave the floor. Here’s what an AI can book for a restaurant, and the questions it should hand to a person.",
-  published: "2027-02-25",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI phone assistant for a restaurant answers calls during service, when nobody can leave the floor. It takes bookings, changes and cancellations, answers questions about hours, menus and parking from information you’ve approved, and passes large groups, events and allergy questions to your team. With us it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

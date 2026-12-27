@@ -5,8 +5,8 @@ export const governance: Post = {
   slug: "ai-governance-privacy-act-australia",
   title: "AI governance for small business: a one-page policy and the privacy rules",
   summary: "Your staff are probably using AI already. Here’s a one-page policy you can copy, and the Australian privacy rules to check, including the December 2026 change.",
-  published: "2027-07-08",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI consulting and audits", href: "/services/ai-consulting" },
   ...article(`
 AI governance for a small business comes down to four things: a list of approved tools, a rule about what never goes into them, a person who signs off the risky work, and privacy wording that matches what you do. It fits on a page. With us, a one-hour call and plan costs $249, and an audit of one team, with a two-page AI policy for staff, costs $1,999, once, including GST.

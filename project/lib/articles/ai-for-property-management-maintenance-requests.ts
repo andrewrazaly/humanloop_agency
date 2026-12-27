@@ -5,8 +5,8 @@ export const propertyMaintenance: Post = {
   slug: "ai-for-property-management-maintenance-requests",
   title: "AI for property management maintenance requests: triage, tradies and tenant updates",
   summary: "Maintenance requests arrive by phone, email and app, and some are emergencies. Here’s how AI can log and sort them, what Queensland’s repair rules mean, and where a manager decides.",
-  published: "2027-06-10",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 AI for property management maintenance requests can log requests from calls, emails and messages, ask for the address, photos and access details, sort them into emergency and routine, and draft updates to tenants, owners and tradies. A property manager still approves work and spending. With us, a phone set-up costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

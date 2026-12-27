@@ -5,8 +5,8 @@ export const reactivation: Post = {
   slug: "database-reactivation-guide-australia",
   title: "Database reactivation in Australia: how to contact old customers properly",
   summary: "Old quotes and past customers can turn into work, if you’re allowed to contact them. Here’s who to message, what to say and who to leave alone.",
-  published: "2027-02-09",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our database reactivation", href: "/services/database-reactivation" },
   ...article(`
 Database reactivation means getting back in touch with people who already know you: old quotes, past customers and enquiries that went quiet. It can bring in work without buying ads, but only if you have consent and the message is worth reading. With us, a health check on up to 500 contacts costs $249, and one campaign costs $1,999, once, including GST.

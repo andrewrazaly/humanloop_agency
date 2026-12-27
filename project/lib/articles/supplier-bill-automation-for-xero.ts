@@ -5,8 +5,8 @@ export const xeroBills: Post = {
   slug: "supplier-bill-automation-for-xero",
   title: "Supplier bill automation for Xero: less typing, and a check for fake invoices",
   summary: "Bills arrive as PDFs, photos and portal links. Here’s how automation can draft them in Xero for your bookkeeper, and why changed bank details should stop the bill.",
-  published: "2027-03-18",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our bills and receipts processing", href: "/services/invoice-processing" },
   ...article(`
 Supplier bill automation for Xero collects bills from email, photos and supplier portals, reads the supplier, amounts, GST and dates, and puts them into Xero as drafts. Your bookkeeper checks and approves each one, and nobody retypes the details. With us it costs $249 to test on 20 of your own bills, or $1,999 to connect one inbox to Xero, once, including GST. Software costs are extra.

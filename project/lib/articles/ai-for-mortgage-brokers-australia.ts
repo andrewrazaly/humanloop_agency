@@ -5,8 +5,8 @@ export const brokers: Post = {
   slug: "ai-for-mortgage-brokers-australia",
   title: "AI for mortgage brokers in Australia: faster replies, document chasing and where to stop",
   summary: "Brokers lose time chasing documents and replying to enquiries. Here’s what AI can prepare, and the credit advice that must stay with you.",
-  published: "2027-04-08",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our lead management", href: "/services/lead-management" },
   ...article(`
 AI for mortgage brokers can reply to new enquiries quickly, chase missing documents, book appointments and prepare file notes for the broker to check. It shouldn’t recommend a loan or give credit advice. With us, reply drafts for your five most common enquiries cost $249, and every web enquiry read, sorted and drafted costs $1,999, once, including GST. Software and AI usage costs are extra.

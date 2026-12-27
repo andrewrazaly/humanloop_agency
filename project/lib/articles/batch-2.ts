@@ -20,7 +20,7 @@ import { gyms } from "./ai-receptionist-for-gyms-and-fitness-studios";
 import { textBack } from "./missed-call-text-back-for-small-business";
 import { documents } from "./ai-document-processing-for-small-business";
 
-/** Twenty articles, two a week from 16 February to 22 April 2027. */
+/** Twenty articles. */
 export const batch2: Post[] = [
   dental,
   vets,

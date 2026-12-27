@@ -5,8 +5,8 @@ export const appDevelopment: Post = {
   slug: "app-development-with-ai-brisbane",
   title: "App development in Brisbane: when a spreadsheet can’t hold the job any more",
   summary: "Some jobs outgrow spreadsheets and shared inboxes. Here’s when a small internal app makes sense, what AI can add, and how to scope it before you spend.",
-  published: "2027-05-18",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our app development", href: "/services/app-development" },
   ...article(`
 App development in Brisbane for a small business usually starts with an internal tool: a simple app that replaces a spreadsheet several people edit, or a form-and-approval process spread across email. AI can add features such as reading documents or drafting notes, but the app has to fix the core job first. With us, a clickable sketch costs $249 and a small internal tool that does one job costs $1,999, once, including GST.

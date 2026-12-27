@@ -5,8 +5,8 @@ export const roiAutomation: Post = {
   slug: "how-to-measure-roi-on-ai-automation",
   title: "How to measure ROI on AI automation: a self-audit and payback model for SMEs",
   summary: "AI vendors promise big savings. Here’s how to measure your own baseline, count the real costs, and work out payback on an automation before and after you buy.",
-  published: "2027-06-24",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI consulting and audits", href: "/services/ai-consulting" },
   ...article(`
 To measure ROI on AI automation, record how long a task takes and what it costs before you start, add up every cost of the automation, and compare the monthly saving with those costs to find the payback period. Measure again after launch, using the same method. With us, a one-hour call and a one-page plan cost $249, and an audit of one team costs $1,999, once, including GST.

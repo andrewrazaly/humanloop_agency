@@ -5,8 +5,8 @@ export const emergencyDispatch: Post = {
   slug: "ai-for-plumbers-and-electricians-emergency-dispatch",
   title: "AI for plumbers and electricians: 24/7 emergency calls and job dispatch",
   summary: "A burst pipe or a sparking switchboard won’t wait until morning. Here’s how an AI phone system can take emergency calls, sort them safely and reach the right person.",
-  published: "2027-06-03",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 AI for plumbers and electricians can answer emergency calls at any hour, ask a short set of safety questions, sort the job by urgency and contact the on-call tradie with the details. It follows rules you write, and anything dangerous goes straight to a person or to emergency services. With us, it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

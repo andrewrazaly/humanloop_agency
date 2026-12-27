@@ -5,8 +5,8 @@ export const wholesaleOrders: Post = {
   slug: "ai-for-b2b-wholesalers-and-distributors-order-intake",
   title: "AI for B2B wholesalers and distributors: order intake from phone, email and PDF",
   summary: "Wholesale orders arrive as emails, PDFs, spreadsheets and phone calls, and someone retypes them. Here’s how AI can read orders, check them and draft them for approval.",
-  published: "2027-07-01",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our document processing", href: "/services/document-processing" },
   ...article(`
 AI for B2B wholesalers and distributors can read incoming orders from emails, PDF purchase orders, spreadsheets and phone calls, match products and quantities to your catalogue, and draft the order in your system for a person to approve. It reduces retyping, but pricing, credit and stock decisions stay with your team. With us, a test on 25 of your documents costs $249, and reading one type of document automatically costs $1,999, once, including GST.

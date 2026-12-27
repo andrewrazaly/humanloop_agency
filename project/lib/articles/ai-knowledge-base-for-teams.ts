@@ -5,8 +5,8 @@ export const knowledgeBase: Post = {
   slug: "ai-knowledge-base-for-teams",
   title: "AI knowledge base for teams: one search box that shows its source",
   summary: "Everyone asks the same person where things are. Here’s how to put your manuals and policies behind one search box, and the tidy-up to do first.",
-  published: "2027-07-13",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our company knowledge assistant", href: "/services/ai-knowledge-base" },
   ...article(`
 An AI knowledge base is a search box for your own documents. Staff ask a question in normal words and get an answer from your policies, manuals or past jobs, with a link to the page it came from. If the answer isn’t there, it says so. With us, a test on ten documents costs $249, and one team’s documents cost $1,999, once, including GST.

@@ -5,8 +5,8 @@ export const customerSupport: Post = {
   slug: "ai-customer-support-automation-australia",
   title: "AI customer support automation in Australia: triage, drafted replies and escalation",
   summary: "Support inboxes fill up with the same questions. Here’s how AI can sort tickets and draft replies, when a person must step in, and how to test it on your own tickets.",
-  published: "2027-05-13",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI customer support", href: "/services/ai-customer-support" },
   ...article(`
 AI customer support automation sorts incoming tickets by topic and urgency, drafts replies from your approved policies, and passes complaints, refunds and unusual cases to a person. It’s back-office help for your support inbox, not a chat window on your website. With us, it costs $249 to review 100 of your tickets, or $1,999 for drafted replies on your top five topics, once, including GST.

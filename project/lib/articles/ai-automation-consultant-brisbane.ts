@@ -5,8 +5,8 @@ export const brisbaneConsultant: Post = {
   slug: "ai-automation-consultant-brisbane",
   title: "Hiring an AI automation consultant in Brisbane: a buyer’s guide for SMEs",
   summary: "Brisbane business owners are getting plenty of AI offers. Here’s how to judge an AI automation consultant, what a good first project looks like, and what to ask.",
-  published: "2027-05-20",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI consulting and audits", href: "/services/ai-consulting" },
   ...article(`
 An AI automation consultant in Brisbane helps a business find the jobs worth automating, choose the tools, and set up the first automation with clear approval points. A good consultant starts with your process, not a product. With us, a one-hour call and a one-page plan cost $249, and an audit of one team costs $1,999, once, including GST.

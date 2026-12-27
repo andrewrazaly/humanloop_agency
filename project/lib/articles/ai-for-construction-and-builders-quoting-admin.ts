@@ -5,8 +5,8 @@ export const buildersQuoting: Post = {
   slug: "ai-for-construction-and-builders-quoting-admin",
   title: "AI for construction and builders: quotes, variations and subbie follow-up",
   summary: "Builders lose evenings to quotes, variations and chasing subcontractors. Here’s where AI can help with the paperwork, and why variations still need written agreement.",
-  published: "2027-06-15",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 AI for construction and builders can help with the paperwork around jobs: turning site notes into draft quotes, preparing variation documents for approval, chasing subcontractor quotes and keeping clients updated. Pricing, scope and contract decisions stay with the builder. With us, one small automation costs $249, and one whole process from start to finish costs $1,999, once, including GST.

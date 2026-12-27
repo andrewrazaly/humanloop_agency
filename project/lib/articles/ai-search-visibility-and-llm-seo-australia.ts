@@ -5,8 +5,8 @@ export const aiSearchVisibility: Post = {
   slug: "ai-search-visibility-and-llm-seo-australia",
   title: "AI search visibility and LLM SEO in Australia: a practical checklist for your site",
   summary: "People now ask AI tools for recommendations. Here’s a practical checklist to make your Australian business site easy to find, read and quote, without chasing tricks.",
-  published: "2027-05-27",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI search visibility", href: "/services/ai-search-visibility" },
   ...article(`
 AI search visibility, sometimes called LLM SEO, means making your website easy for AI search tools to find, read and cite when people ask for a recommendation. For Google’s AI features, the base is still normal SEO: pages must be indexed and eligible to show with a snippet. With us, a report on what AI tools say about you now costs $249, once, including GST.

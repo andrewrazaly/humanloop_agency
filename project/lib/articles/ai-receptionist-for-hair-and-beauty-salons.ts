@@ -5,8 +5,8 @@ export const salons: Post = {
   slug: "ai-receptionist-for-hair-and-beauty-salons",
   title: "AI receptionist for hair and beauty salons: bookings while you’re with a client",
   summary: "You can’t pick up the phone mid-colour. Here’s what an AI can book for a salon, how it handles cancellations, and when online booking is enough.",
-  published: "2027-03-02",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI receptionist for a hair or beauty salon answers the phone while you’re with a client. It books, moves and cancels appointments, tells callers which services you offer and the prices you’ve approved, and takes messages for anything unusual. With us it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

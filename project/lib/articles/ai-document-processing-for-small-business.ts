@@ -5,8 +5,8 @@ export const documents: Post = {
   slug: "ai-document-processing-for-small-business",
   title: "AI document processing for small business: forms, orders and PDFs without retyping",
   summary: "Orders, forms and PDFs arrive in different layouts, and someone retypes them. Here’s what AI document processing can read, and what still needs checking.",
-  published: "2027-04-22",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our document processing", href: "/services/document-processing" },
   ...article(`
 AI document processing reads incoming documents such as order forms, applications, delivery dockets and PDFs, pulls out the details you need, and puts them into your spreadsheet, CRM or system as drafts. A person checks anything unclear before it’s used. With us, a test on 25 of your documents costs $249, and one type of document read automatically costs $1,999, once, including GST. Software and AI usage costs are extra.

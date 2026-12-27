@@ -5,8 +5,8 @@ export const chiroOptometry: Post = {
   slug: "ai-phone-systems-for-chiropractors-and-optometrists",
   title: "AI phone systems for chiropractors and optometrists: call triage and patient recalls",
   summary: "Chiropractic and optometry practices lose calls while staff are with patients. Here’s how an AI phone system can triage calls, book visits and run recalls safely.",
-  published: "2027-06-17",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI phone system for chiropractors and optometrists answers calls while staff are with patients, books and moves appointments, sorts urgent calls from routine ones, and helps run recall reminders for check-ups and eye tests. Clinical questions stay with the practitioner. With us, it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

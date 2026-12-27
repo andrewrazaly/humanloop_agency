@@ -5,8 +5,8 @@ export const accentTesting: Post = {
   slug: "testing-an-ai-receptionist-on-australian-accents",
   title: "Testing an AI receptionist on Australian accents, noise and interruptions",
   summary: "A demo call in a quiet office tells you very little. Here’s how to test an AI phone receptionist with real accents, bad lines and callers who interrupt.",
-  published: "2027-04-01",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 Testing an AI receptionist means ringing it the way your customers will: with different Australian accents, background noise, interruptions and unusual requests. You check whether it understands names, suburbs and numbers, how long it takes to reply, and whether it hands over when it should. With us, a demo you can ring costs $249, and the $1,999 single-line set-up includes fifty test calls before it goes live.

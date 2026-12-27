@@ -14,7 +14,7 @@ import { aiTraining } from "./ai-training-for-teams-brisbane";
 import { chooseAgency } from "./how-to-choose-an-ai-agency-australia";
 import type { Post } from "../posts";
 
-/** The rest of Batch 1. Seven run before Batch 2 starts, seven follow Batch 3. */
+/** The rest of Batch 1. Fourteen articles. */
 export const batch1b: Post[] = [
   realEstate,
   lawFirms,

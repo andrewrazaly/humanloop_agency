@@ -5,8 +5,8 @@ export const workflowGuide: Post = {
   slug: "ai-workflow-automation-small-business",
   title: "AI workflow automation for small business: how to pick the first job",
   summary: "Start with the most boring task you do every week. Here’s how to find it, work out if it’s worth automating, and stop it breaking quietly.",
-  published: "2027-02-02",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 AI workflow automation connects the tools you already use and adds a step that can read: an email, a PDF, a photo of a form. It pulls out what matters and prepares the next step for you to approve. With us, one small automation costs $249, and one whole process from start to finish costs $1,999, once, including GST.

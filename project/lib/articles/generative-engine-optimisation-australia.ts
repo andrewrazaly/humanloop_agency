@@ -5,8 +5,8 @@ export const geo: Post = {
   slug: "generative-engine-optimisation-australia",
   title: "Generative engine optimisation (GEO): what’s real and what’s hype",
   summary: "GEO, AEO, LLM SEO. Three names for getting quoted by AI tools. Here’s what Google says you need, what you can ignore, and how to spot a bad pitch.",
-  published: "2027-07-06",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI search visibility", href: "/services/ai-search-visibility" },
   ...article(`
 Generative engine optimisation (GEO) means helping AI tools such as ChatGPT, Perplexity and Google’s AI answers find your business, get the facts right and quote you. You’ll also see it called answer engine optimisation (AEO) or LLM SEO. Most of it is good SEO with accurate facts. With us, a report on what AI tools say about you now costs $249, once, including GST.

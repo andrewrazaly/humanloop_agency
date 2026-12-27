@@ -5,8 +5,8 @@ export const readiness: Post = {
   slug: "ai-automation-readiness-checklist-small-business",
   title: "Is your business ready for AI automation? A practical checklist for Australian SMEs",
   summary: "Before you pay for AI, check whether the job is clear, the information is written down and someone can own it. Here’s how to tell.",
-  published: "2027-03-30",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI consulting and audits", href: "/services/ai-consulting" },
   ...article(`
 An AI automation readiness check looks at one job in your business and asks whether it’s clear enough, frequent enough and safe enough to automate. It checks whether the steps are written down, the information is in one place, and someone can review the results. With us, a one-hour call and a one-page plan costs $249, and an audit of one team costs $1,999, once, including GST.

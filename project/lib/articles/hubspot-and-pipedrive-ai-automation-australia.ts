@@ -5,8 +5,8 @@ export const hubspotPipedrive: Post = {
   slug: "hubspot-and-pipedrive-ai-automation-australia",
   title: "HubSpot and Pipedrive AI automation in Australia: cleaner deals and faster follow-up",
   summary: "A CRM only helps if it’s kept up to date. Here’s how AI automation can log enquiries, update deals and draft follow-ups in HubSpot or Pipedrive, and what to check first.",
-  published: "2027-06-22",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 HubSpot and Pipedrive AI automation uses AI to do the CRM jobs people skip: logging enquiries, filling in missing fields, moving deals when something happens, and drafting follow-ups for a salesperson to approve. It works best when your pipeline stages are clear. With us, one small automation costs $249, and one whole process from start to finish costs $1,999, once, including GST.

@@ -5,8 +5,8 @@ export const realEstate: Post = {
   slug: "ai-for-real-estate-agents-australia",
   title: "AI for real estate agents in Australia: quicker replies, better follow-up",
   summary: "Forty people through an open home and ten get a call. Here’s what AI can chase for an agency, and what should stay with a licensed agent.",
-  published: "2027-01-21",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our lead management", href: "/services/lead-management" },
   ...article(`
 AI for real estate agents is most useful for the chasing: replying to portal enquiries, following up everyone who came through an open home, and sorting messages for the property management team. Appraisals, price advice and negotiation stay with a licensed agent. With us, reply drafts for your five most common enquiries cost $249, and drafted replies to every web enquiry cost $1,999, once, including GST.

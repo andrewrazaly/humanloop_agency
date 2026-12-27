@@ -5,8 +5,8 @@ export const dental: Post = {
   slug: "ai-receptionist-for-dental-clinics",
   title: "AI receptionist for dental clinics: bookings, privacy and when to skip it",
   summary: "The phone rings while your hands are in someone’s mouth. Here’s what an AI can book, what it should never say, and how to test it before patients hear it.",
-  published: "2027-02-16",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI receptionist for a dental clinic answers the phone while your team is chairside. It books, moves and cancels appointments, answers questions about hours, fees and health funds from information you’ve approved, and passes anything urgent or clinical to a person. With us it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

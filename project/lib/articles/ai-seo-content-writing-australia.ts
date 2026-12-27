@@ -5,8 +5,8 @@ export const seoContent: Post = {
   slug: "ai-seo-content-writing-australia",
   title: "SEO content writing with AI in Australia: drafts, editors and what Google says",
   summary: "AI can draft an article in minutes. Whether it helps you rank depends on what a person adds. Here’s how to use AI for SEO content without publishing filler.",
-  published: "2027-05-06",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our SEO content", href: "/services/content-generation" },
   ...article(`
 SEO content writing with AI means using an AI tool to research and draft articles, then having a person check the facts, add first-hand detail and decide what gets published. Google says AI-assisted content is fine if it’s helpful and made for people, but pages made to manipulate rankings can break its spam rules. With us, one researched and drafted article costs $249, once, including GST.

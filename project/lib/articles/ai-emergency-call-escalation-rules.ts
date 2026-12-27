@@ -5,8 +5,8 @@ export const escalation: Post = {
   slug: "ai-emergency-call-escalation-rules",
   title: "Emergency call escalation with an AI phone system: rules to write before launch",
   summary: "An AI can answer at 2am, but it shouldn’t decide what counts as an emergency alone. Here’s how to write escalation rules, and test them.",
-  published: "2027-04-06",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 Emergency call escalation with an AI phone system means writing rules for which calls are urgent, who gets contacted, how quickly, and what the caller is told while they wait. The AI follows those rules and passes urgent calls to a person. It doesn’t decide on its own what counts as an emergency. With us, a single-line AI receptionist costs $1,999, once, including GST, and urgent calls are passed to a person.

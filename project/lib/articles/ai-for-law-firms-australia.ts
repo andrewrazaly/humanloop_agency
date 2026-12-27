@@ -5,8 +5,8 @@ export const lawFirms: Post = {
   slug: "ai-for-law-firms-australia",
   title: "AI for law firms in Australia: which jobs are safe, and which aren’t",
   summary: "AI can sort enquiries and build a chronology. It can also invent a case. Here’s how to draw the line, with a solicitor checking every step.",
-  published: "2027-01-26",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "How we work with law firms", href: "/industries/law-firms" },
   ...article(`
 AI for law firms is safest on the work around the advice: sorting enquiries, pulling dates out of documents, finding your own precedents and drafting routine updates. Legal reasoning, citations and advice stay with a solicitor. With us, a test on 25 of your documents costs $249, and reading one type of document costs $1,999, once, including GST.

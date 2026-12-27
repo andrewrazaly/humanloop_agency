@@ -5,8 +5,8 @@ export const leadGenAutomation: Post = {
   slug: "lead-generation-automation-for-australian-smes",
   title: "Lead generation automation for Australian SMEs: capture, qualify and follow up",
   summary: "Leads arrive from forms, calls, ads and messages, and some never get a reply. Here’s how automation can capture and qualify them, and the consent rules to follow.",
-  published: "2027-05-25",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our lead management", href: "/services/lead-management" },
   ...article(`
 Lead generation automation captures enquiries from your website, ads, calls and messages into one place, sorts them by fit and urgency, and makes sure each one gets a reply. It doesn’t create demand on its own. It stops the leads you already attract from slipping away. With us, reply drafts for your five most common enquiries cost $249, and a set-up that reads, sorts and drafts every web enquiry costs $1,999, once, including GST.

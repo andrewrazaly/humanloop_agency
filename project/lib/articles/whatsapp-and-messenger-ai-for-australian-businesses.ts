@@ -5,8 +5,8 @@ export const whatsapp: Post = {
   slug: "whatsapp-and-messenger-ai-for-australian-businesses",
   title: "WhatsApp and Messenger AI for Australian businesses: what it can answer",
   summary: "Customers message businesses at night and on weekends. Here’s what an AI assistant can handle on WhatsApp and Messenger, and where consent rules come in.",
-  published: "2027-03-09",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI chatbots", href: "/services/ai-chatbots" },
   ...article(`
 A WhatsApp or Messenger AI assistant replies to customer messages on those apps using facts you’ve approved. It can answer common questions, take booking or quote details, and pass the chat to a person when it doesn’t know. With us, one assistant across your website, WhatsApp, Messenger and Instagram is the $10,000 build, once, including GST. A website-only chatbot is $1,999. Platform and AI usage fees are extra.

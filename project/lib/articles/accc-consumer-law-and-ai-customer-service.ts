@@ -5,8 +5,8 @@ export const acccAi: Post = {
   slug: "accc-consumer-law-and-ai-customer-service",
   title: "ACCC consumer law and AI customer service: what your chatbot or phone AI can say",
   summary: "If an AI answers your customers, you’re still responsible for what it says. Here’s what the ACCC expects, with examples of risky answers.",
-  published: "2027-03-11",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI customer support", href: "/services/ai-customer-support" },
   ...article(`
 Under Australian Consumer Law, a business is responsible for what its AI customer service says, whether that’s a chatbot, a phone assistant or drafted email replies. Prices must be accurate, claims must be true, and customers keep their rights when something goes wrong. With us, drafted replies for your top five support topics cost $1,999, once, including GST, and a review of 100 tickets costs $249.

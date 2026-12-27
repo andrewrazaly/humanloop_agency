@@ -5,8 +5,8 @@ export const solarRoofing: Post = {
   slug: "ai-for-solar-and-roofing-companies-australia",
   title: "AI for solar and roofing companies in Australia: faster quotes and follow-up",
   summary: "Solar and roofing enquiries are high value, and buyers often contact several companies. Here’s how AI can reply fast, collect the right details and chase quotes.",
-  published: "2027-06-01",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our lead management", href: "/services/lead-management" },
   ...article(`
 AI for solar and roofing companies in Australia helps with the sales admin around high-value jobs: replying to enquiries quickly, collecting details such as address, roof type and power bills, booking site inspections and following up quotes. Pricing, system design and technical advice stay with your team. With us, reply drafts for your five most common enquiries cost $249, and drafted replies to every web enquiry cost $1,999, once, including GST.

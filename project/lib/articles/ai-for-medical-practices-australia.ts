@@ -5,8 +5,8 @@ export const medicalPractices: Post = {
   slug: "ai-for-medical-practices-australia",
   title: "AI for medical practices in Australia: phones, recalls and the clinical line",
   summary: "A GP practice phone rings while reception is checking patients in. Here’s what AI can safely take on, what must stay with a clinician, and how to test it.",
-  published: "2027-04-27",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 AI for medical practices in Australia mostly means help with the admin around care: answering the phone, booking and moving appointments, sending recall reminders and sorting routine requests. Clinical questions, results and anything urgent stay with a GP, nurse or trained receptionist. With us, a phone set-up costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

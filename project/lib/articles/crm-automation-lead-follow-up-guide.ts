@@ -5,8 +5,8 @@ export const crmFollowUp: Post = {
   slug: "crm-automation-lead-follow-up-guide",
   title: "CRM automation: a follow-up plan that stops when people reply",
   summary: "Most leads don’t say no. They just stop hearing from you. Here’s a simple follow-up plan, and the CRM clean-up to do before you automate it.",
-  published: "2027-02-04",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our lead management", href: "/services/lead-management" },
   ...article(`
 CRM automation puts every enquiry into one list, drafts the first reply and reminds you to follow up until the person books, says no or asks you to stop. It works when the list is clean and the messages sound like you. With us, reply drafts for your five most common enquiries cost $249, and drafted replies to every web enquiry cost $1,999, once, including GST.

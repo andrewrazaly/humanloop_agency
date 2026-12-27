@@ -5,8 +5,8 @@ export const gyms: Post = {
   slug: "ai-receptionist-for-gyms-and-fitness-studios",
   title: "AI receptionist for gyms and fitness studios: trials, class bookings and cancellations",
   summary: "Front desk staff are signing people in while the phone rings. Here’s what an AI can handle for a gym, and the membership questions it should pass on.",
-  published: "2027-04-15",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our AI voice receptionist", href: "/services/ai-voice-receptionist" },
   ...article(`
 An AI receptionist for a gym or fitness studio answers calls when the front desk is busy or closed. It books trial sessions and classes, answers questions about hours, prices and timetables you’ve approved, and passes membership cancellations, complaints and health questions to staff. With us it costs $249 for a demo or $1,999 for one line, once, including GST. Call charges are extra.

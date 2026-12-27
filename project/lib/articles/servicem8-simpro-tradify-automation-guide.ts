@@ -5,8 +5,8 @@ export const jobSoftware: Post = {
   slug: "servicem8-simpro-tradify-automation-guide",
   title: "ServiceM8, simPRO and Tradify automation: cutting the admin around each job",
   summary: "Job software holds the job. The admin around it still happens by hand. Here’s what can be automated between enquiries, jobs, invoices and follow-ups.",
-  published: "2027-03-16",
-  updated: "2026-12-26",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our workflow automation", href: "/services/workflow-automation" },
   ...article(`
 ServiceM8, simPRO and Tradify automation means connecting your job software to your inbox, phone, calendar and accounting so the admin around each job happens without retyping. It can turn an enquiry into a job card, draft quotes from your price list, and prepare invoices for you to check. With us it costs $249 for one small automation or $1,999 for one whole process, once, including GST. Software costs are extra.

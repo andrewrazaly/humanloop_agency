@@ -5,8 +5,8 @@ export const tenderWriting: Post = {
   slug: "ai-tender-writing-australia",
   title: "AI tender writing in Australia: find your best answers, then check every one",
   summary: "You’ve answered this question before, in a bid from two years ago. Here’s how AI finds it and drafts the rest, without making anything up.",
-  published: "2027-07-20",
-  updated: "2026-12-27",
+  published: "2026-12-28",
+  updated: "2026-12-28",
   service: { label: "Our proposals and tenders", href: "/services/tender-writing" },
   ...article(`
 AI tender writing means using an agent to read the request, list everything it asks for, find your best past answers and write a first draft. Your team checks the facts, sets the price and decides how to win. With us, a go or no-go sheet for one tender costs $249, and a first draft costs $1,999, once, including GST.

@@ -20,7 +20,7 @@ import { roiAutomation } from "./how-to-measure-roi-on-ai-automation";
 import { callRecordingLaws } from "./call-recording-and-ai-disclosure-laws-australia";
 import { wholesaleOrders } from "./ai-for-b2b-wholesalers-and-distributors-order-intake";
 
-/** Twenty articles, two a week from 27 April to 1 July 2027. */
+/** Twenty articles. */
 export const batch3: Post[] = [
   medicalPractices,
   outboundCalls,
