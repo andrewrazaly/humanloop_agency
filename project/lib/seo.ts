@@ -222,6 +222,126 @@ const seo: Record<string, Seo> = {
       "How Australian small businesses can use AI to read orders, forms and PDFs into their systems, with accuracy checks, privacy, costs and when to skip it.",
     type: "article",
   },
+  "/blog/ai-for-medical-practices-australia": {
+    title: "AI for Medical Practices in Australia: Phones & Recalls",
+    description:
+      "What AI can handle in an Australian GP practice, from bookings to recalls, where the clinical line sits, and the privacy rules for health information.",
+    type: "article",
+  },
+  "/blog/ai-outbound-calls-and-sales-outreach-australia": {
+    title: "AI Outbound Calls & Sales Outreach Australia: Rules",
+    description:
+      "How AI outbound calls and sales outreach work for Australian businesses, which calls are low risk, and what the Do Not Call Register and Spam Act require.",
+    type: "article",
+  },
+  "/blog/ai-executive-assistant-for-founders": {
+    title: "AI Executive Assistant for Founders: Inbox & Calendar",
+    description:
+      "What an AI executive assistant can do for a founder or business owner, from sorting the inbox to preparing the day, with honest costs and limits.",
+    type: "article",
+  },
+  "/blog/ai-seo-content-writing-australia": {
+    title: "SEO Content Writing with AI in Australia: Editor’s Guide",
+    description:
+      "How Australian businesses can use AI for SEO content writing, what Google says about AI-assisted content, and why a human editor decides what gets published.",
+    type: "article",
+  },
+  "/blog/custom-ai-agents-vs-off-the-shelf-tools": {
+    title: "Custom AI Agents vs Off-the-Shelf Tools: How to Choose",
+    description:
+      "Custom AI agents or off-the-shelf AI tools? How Australian small businesses can compare fit, cost, control and upkeep, and when each option makes sense.",
+    type: "article",
+  },
+  "/blog/ai-customer-support-automation-australia": {
+    title: "AI Customer Support Automation Australia: Triage & Drafts",
+    description:
+      "How AI customer support automation sorts tickets, drafts replies and escalates hard cases for Australian businesses, with costs and consumer law limits.",
+    type: "article",
+  },
+  "/blog/app-development-with-ai-brisbane": {
+    title: "App Development in Brisbane: Small Internal Tools & AI",
+    description:
+      "When a Brisbane business should build a small app or internal tool, what AI features are worth adding, and how to scope and price the work before you commit.",
+    type: "article",
+  },
+  "/blog/ai-automation-consultant-brisbane": {
+    title: "AI Automation Consultant Brisbane: SME Buyer’s Guide",
+    description:
+      "How Brisbane small businesses can choose an AI automation consultant, what an audit should deliver, which questions to ask, and when you don’t need one.",
+    type: "article",
+  },
+  "/blog/lead-generation-automation-for-australian-smes": {
+    title: "Lead Generation Automation for Australian SMEs",
+    description:
+      "How lead generation automation captures, qualifies and follows up enquiries for Australian small businesses, with consent rules, honest costs and limits.",
+    type: "article",
+  },
+  "/blog/ai-search-visibility-and-llm-seo-australia": {
+    title: "AI Search Visibility & LLM SEO Australia: Site Checklist",
+    description:
+      "A practical AI search visibility and LLM SEO checklist for Australian websites: indexing, clear answers, accurate business details, sources and tracking.",
+    type: "article",
+  },
+  "/blog/ai-for-solar-and-roofing-companies-australia": {
+    title: "AI for Solar & Roofing Companies Australia: Quotes",
+    description:
+      "How solar and roofing companies in Australia can use AI to reply to enquiries quickly, collect quote details, follow up and stay within consumer law.",
+    type: "article",
+  },
+  "/blog/ai-for-plumbers-and-electricians-emergency-dispatch": {
+    title: "AI for Plumbers & Electricians: 24/7 Emergency Dispatch",
+    description:
+      "How plumbers and electricians can use AI to answer 24/7 emergency calls, triage jobs safely, dispatch the on-call tradie and keep a record of every call.",
+    type: "article",
+  },
+  "/blog/ai-for-insurance-brokers-australia": {
+    title: "AI for Insurance Brokers Australia: Admin & Renewals",
+    description:
+      "How Australian insurance brokers can use AI for admin, document chasing and renewal follow-up, while keeping advice and client data under human control.",
+    type: "article",
+  },
+  "/blog/ai-for-property-management-maintenance-requests": {
+    title: "AI for Property Management Maintenance Requests (QLD)",
+    description:
+      "How Queensland property managers can use AI to log, triage and follow up maintenance requests, including emergency repairs under RTA rules.",
+    type: "article",
+  },
+  "/blog/ai-for-construction-and-builders-quoting-admin": {
+    title: "AI for Builders: Quotes, Variations & Subbie Follow-Up",
+    description:
+      "How builders and construction businesses can use AI for quote admin, variation paperwork and subcontractor follow-up, with Queensland rules on variations.",
+    type: "article",
+  },
+  "/blog/ai-phone-systems-for-chiropractors-and-optometrists": {
+    title: "AI Phone Systems for Chiropractors & Optometrists",
+    description:
+      "How chiropractors and optometrists can use an AI phone system to triage calls, book appointments and run patient recalls, with privacy rules and honest costs.",
+    type: "article",
+  },
+  "/blog/hubspot-and-pipedrive-ai-automation-australia": {
+    title: "HubSpot & Pipedrive AI Automation Australia: Guide",
+    description:
+      "How Australian businesses can use AI automation with HubSpot and Pipedrive to log enquiries, update deals and draft follow-ups, with costs and data checks.",
+    type: "article",
+  },
+  "/blog/how-to-measure-roi-on-ai-automation": {
+    title: "How to Measure ROI on AI Automation: SME Payback Model",
+    description:
+      "How Australian small businesses can measure ROI on AI automation: baseline the task, count all costs, calculate payback and check results after launch.",
+    type: "article",
+  },
+  "/blog/call-recording-and-ai-disclosure-laws-australia": {
+    title: "Call Recording & AI Disclosure Laws Australia: QLD, NSW, VIC",
+    description:
+      "How call recording rules differ between Queensland, NSW and Victoria, what to tell callers when an AI answers, and how privacy rules apply to recordings.",
+    type: "article",
+  },
+  "/blog/ai-for-b2b-wholesalers-and-distributors-order-intake": {
+    title: "AI Order Intake for B2B Wholesalers & Distributors",
+    description:
+      "How wholesalers and distributors can use AI to read orders from phone, email and PDF, check products and prices, and draft orders for approval.",
+    type: "article",
+  },
   "/contact": {
     title: "Contact Humanloop: Book a Call | Brisbane AI Agency",
     description:
