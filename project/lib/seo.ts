@@ -342,6 +342,90 @@ const seo: Record<string, Seo> = {
       "How wholesalers and distributors can use AI to read orders from phone, email and PDF, check products and prices, and draft orders for approval.",
     type: "article",
   },
+  "/blog/ai-for-real-estate-agents-australia": {
+    title: "AI for Real Estate Agents Australia: Leads & Follow-Up",
+    description:
+      "How Australian agencies can use AI to answer portal enquiries, follow up open homes and sort maintenance, with the consent rules and what stays human.",
+    type: "article",
+  },
+  "/blog/ai-for-law-firms-australia": {
+    title: "AI for Law Firms in Australia: Low-Risk Jobs to Start With",
+    description:
+      "Which jobs Australian law firms can safely give AI, from intake to chronologies, what to never hand over, and how to protect client confidentiality.",
+    type: "article",
+  },
+  "/blog/ai-for-ecommerce-australia": {
+    title: "AI for Ecommerce in Australia: Four Jobs Worth Automating",
+    description:
+      "Where AI helps Australian online stores: order questions, product photos, listings and reviews, with consumer law limits and when to skip it.",
+    type: "article",
+  },
+  "/blog/ai-workflow-automation-small-business": {
+    title: "AI Workflow Automation for Small Business: Pick Your First",
+    description:
+      "How Australian small businesses can choose their first AI workflow automation, work out the payback, and avoid set-ups that break without telling you.",
+    type: "article",
+  },
+  "/blog/crm-automation-lead-follow-up-guide": {
+    title: "CRM Automation: A Lead Follow-Up Plan for Small Business",
+    description:
+      "A simple CRM automation plan for Australian small businesses: what to send and when, when to stop, how to clean your data, and the Spam Act rules.",
+    type: "article",
+  },
+  "/blog/database-reactivation-guide-australia": {
+    title: "Database Reactivation in Australia: Who You Can Contact",
+    description:
+      "How to contact old leads and past customers in Australia without breaking spam rules: who to message, what to say, and a simple sum to try first.",
+    type: "article",
+  },
+  "/blog/ai-automation-cost-australia": {
+    title: "AI Automation Cost in Australia: What You’ll Really Pay",
+    description:
+      "What AI automation costs in Australia: our fixed prices, what pushes a quote up or down, the running costs people forget, and how to check payback.",
+    type: "article",
+  },
+  "/blog/generative-engine-optimisation-australia": {
+    title: "Generative Engine Optimisation (GEO): Real vs Hype",
+    description:
+      "What generative engine optimisation means, what Google says you don’t need, how GEO compares with SEO, and the questions to ask before you pay for it.",
+    type: "article",
+  },
+  "/blog/ai-governance-privacy-act-australia": {
+    title: "AI Governance in Australia: One-Page Policy & Privacy Act",
+    description:
+      "A plain AI governance guide for Australian small businesses: a one-page staff policy to copy, Privacy Act basics and the December 2026 change.",
+    type: "article",
+  },
+  "/blog/ai-knowledge-base-for-teams": {
+    title: "AI Knowledge Base for Teams: Answers That Show Their Source",
+    description:
+      "How an AI knowledge base answers staff questions from your own documents, the tidy-up to do first, how to test it, and when a shared folder is enough.",
+    type: "article",
+  },
+  "/blog/ai-recruitment-screening-australia": {
+    title: "AI Recruitment Screening in Australia: Fair, With a Person",
+    description:
+      "How Australian employers can use AI to check applications against must-haves and book interviews, with fairness rules and a person deciding on everyone.",
+    type: "article",
+  },
+  "/blog/ai-tender-writing-australia": {
+    title: "AI Tender Writing in Australia: Faster Bids, Real Evidence",
+    description:
+      "How Australian businesses can use AI to read a tender, list every requirement and draft from past bids, without invented claims or missed deadlines.",
+    type: "article",
+  },
+  "/blog/ai-training-for-teams-brisbane": {
+    title: "AI Training for Teams in Brisbane: What to Ask For",
+    description:
+      "What useful AI training for a Brisbane team looks like: practice on your own work, clear privacy rules, and a simple plan for the month after.",
+    type: "article",
+  },
+  "/blog/how-to-choose-an-ai-agency-australia": {
+    title: "How to Choose an AI Agency in Australia: 8 Warning Signs",
+    description:
+      "Eight warning signs when hiring an AI agency in Australia, ten questions to ask before you sign, and how to compare a fixed price with a monthly fee.",
+    type: "article",
+  },
   "/contact": {
     title: "Contact Humanloop: Book a Call | Brisbane AI Agency",
     description:

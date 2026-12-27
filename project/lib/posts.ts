@@ -1,5 +1,6 @@
 import type { Compare } from "@/components/site/compare-table";
 import { accountants } from "./articles/ai-for-accountants-australia";
+import { batch1b } from "./articles/batch-1b";
 import { batch2 } from "./articles/batch-2";
 import { batch3 } from "./articles/batch-3";
 import { afterHours } from "./articles/after-hours-answering-service-australia";
@@ -24,12 +25,15 @@ export type Post = {
   service?: { label: string; href: string };
 };
 
+/** The other 14 Batch 1 articles stay off the site until the first six pass the same check. Then change false to true. */
+const BATCH_1B_RELEASED: boolean = false;
 /** Batch 2 stays off the site until Batch 1 passes its Search Console check. Then change false to true. */
 const BATCH_2_RELEASED: boolean = false;
 /** Batch 3 waits for Batch 2 to pass the same check. */
 const BATCH_3_RELEASED: boolean = false;
 
 const all: Post[] = [
+  ...(BATCH_1B_RELEASED ? batch1b : []),
   ...(BATCH_2_RELEASED ? batch2 : []),
   ...(BATCH_3_RELEASED ? batch3 : []),
   tradies,
