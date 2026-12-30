@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { adKeys } from "@/lib/ad-source";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -27,11 +28,22 @@ export async function POST(req: Request) {
   const name = line("name", 100);
   const email = line("email", 200);
   const phone = line("phone", 40);
+  const business = line("business", 150);
+  const page = line("page", 100);
   const message = text("message", 5000);
   const chosen = line("service", 60);
   const service = services.some((s) => s.formLabel === chosen) ? chosen : "Not sure yet";
 
-  if (text("hl_ref", 10) || !name || !message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
+  const sent = body.source && typeof body.source === "object" ? (body.source as Record<string, unknown>) : {};
+  const source = adKeys.flatMap((k) => {
+    const value = sent[k];
+    return typeof value === "string" && value.trim() ? [`${k}: ${value.replace(/[\r\n]+/g, " ").trim().slice(0, 300)}`] : [];
+  });
+
+  // An email or a phone number is enough to reply to, but a mistyped email is still a mistake.
+  const emailOk = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email);
+  const phoneOk = phone.replace(/\D/g, "").length >= 8;
+  if (text("hl_ref", 10) || !name || !message || (email ? !emailOk : !phoneOk)) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
@@ -49,9 +61,18 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from,
         to: [process.env.CONTACT_TO || site.email],
-        reply_to: email,
+        ...(email ? { reply_to: email } : {}),
         subject: `Website enquiry: ${name}`,
-        text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "not given"}`, `About: ${service}`, "", message].join("\n"),
+        text: [
+          `Name: ${name}`,
+          ...(business ? [`Business: ${business}`] : []),
+          `Email: ${email || "not given"}`,
+          `Phone: ${phone || "not given"}`,
+          `About: ${service}`,
+          "",
+          message,
+          ...(page ? ["", `Page: ${page}`, ...(source.length ? source : ["Ad: none found in the link"])] : []),
+        ].join("\n"),
       }),
       signal: AbortSignal.timeout(10_000),
     });

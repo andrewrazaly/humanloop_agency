@@ -68,8 +68,16 @@ Still to add once the owner confirms them: the postcode in `lib/schema.ts`, offi
 ## Contact form
 
 Enquiries are emailed through [Resend](https://resend.com). Copy the names in `.env.example` into the
-hosting settings. Until `RESEND_API_KEY` and `CONTACT_FROM` are set, the site shows
-the phone that writes a text or email for the visitor in place of the form. Redeploy after setting them.
+hosting settings and redeploy. `RESEND_API_KEY` and `CONTACT_FROM` turn on the form on the ad pages. The contact
+page and homepage keep the phone that writes a text or email, unless `CONTACT_FORM` is also `on`.
+
+## Ad pages
+
+`/get/ai-receptionist` is only for ads. It is hidden from Google and left out of the sitemap, menus and `llms.txt`
+on purpose. Its form asks for a name, business, phone and missed calls. The email that arrives also says which ad the
+person came from, if the ad link carries `utm_` tags or a Google or Facebook click id.
+
+Each form that sends counts as `generate_lead` in Google Analytics. Mark it as a key event there.
 
 ## Deploying
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { faqSchema } from "@/lib/schema";
+import { emailReady } from "@/lib/email-ready";
 import { serviceGroups, services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -94,8 +95,8 @@ export function FaqList({ items, title }: { items: { q: string; a: string }[]; t
   );
 }
 
-/** The form only appears once email sending is set up. Until then people get a text or email written for them. */
-const formReady = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM);
+/** Off by the owner's choice, so people get a text or email written for them. CONTACT_FORM=on swaps in the form. */
+const formReady = emailReady && process.env.CONTACT_FORM === "on";
 
 export function ContactSection({
   title = "Your turn.",

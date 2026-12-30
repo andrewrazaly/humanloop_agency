@@ -446,6 +446,12 @@ const seo: Record<string, Seo> = {
     description:
       "GDPR Compliance for Humanloop Australia Pty Ltd. How we handle personal data for visitors and clients, alongside our Australian privacy obligations.",
   },
+  // For ads only, and hidden from Google. See app/get/ai-receptionist/page.tsx.
+  "/get/ai-receptionist": {
+    title: "AI Receptionist for Your Business Phone | Humanloop",
+    description:
+      "An AI receptionist answers your phone after hours, books the job and puts urgent callers through to a person. Try a demo for $249, once, including GST.",
+  },
   "/how-it-works": {
     title: "How It Works: From One Job to a Working Agent | Humanloop",
     description:
