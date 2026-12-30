@@ -46,7 +46,7 @@ Automation copies whatever mess it finds. Spend an afternoon on this:
 
 ## Following up without spamming
 
-Answering someone’s question is one thing. Adding them to your newsletter is another. The ACMA’s guide on how to [avoid sending spam](https://www.acma.gov.au/avoid-sending-spam) says marketing messages need consent, must say who sent them and must let people unsubscribe.
+Answering someone’s question is one thing. Adding them to your newsletter is another. The ACMA’s guide on how to [avoid sending spam](https://www.acma.gov.au/avoid-sending-spam) says marketing messages need consent, must say who sent them and must let people unsubscribe. Regular newsletters are a separate job, which we cover under [email marketing](/services/email-marketing).
 
 This is general information, not legal advice.
 

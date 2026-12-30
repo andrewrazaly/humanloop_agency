@@ -53,7 +53,7 @@ The $249 option gives you reply drafts for your five most common enquiries. The 
 
 ## Know which sources bring good leads
 
-Capturing every lead in one list makes it possible to see where good leads come from. Record the source of each enquiry, such as Google search, Google Ads, Facebook, a referral or a phone call, and whether it became a customer.
+Capturing every lead in one list makes it possible to see where good leads come from. Record the source of each enquiry, such as Google search, Google Ads, Facebook, a referral or a phone call, and whether it became a customer. If your ads bring plenty of enquiries and few sales, look at [who your social ads are reaching](/services/paid-social-ads) too.
 
 After a few months, compare sources by customers won, not just enquiries received. A channel that brings many enquiries but few customers may need better qualifying questions, or less budget. A channel that brings fewer but better leads may deserve more attention. Automation makes this comparison easier, but someone still has to read the numbers and decide.
 

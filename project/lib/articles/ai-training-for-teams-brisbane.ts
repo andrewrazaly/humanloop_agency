@@ -30,7 +30,7 @@ Three things are usually missing:
 | Accounts and admin | Messy spreadsheets, long PDFs, reminder emails | A list of what to take out before pasting |
 | Marketing | Turning a phone call with an expert into a draft | A checklist for facts and tone |
 
-Mixing teams is fine for an hour. For half a day, group people who do similar work.
+Whoever does your hiring can practise on job ads and interview questions, and we can take on [the recruitment admin](/services/ai-recruitment) as well. Mixing teams is fine for an hour. For half a day, group people who do similar work.
 
 ## Before the session
 

@@ -5,6 +5,18 @@ const nextConfig = {
   // Always send the title and description in <head>, for every visitor and crawler.
   htmlLimitedBots: /.*/,
   eslint: { ignoreDuringBuilds: true },
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     // Old pages Google still knows about. Permanent, so it moves on to the new one.
     // Browsers remember these, so don't reuse the old addresses.

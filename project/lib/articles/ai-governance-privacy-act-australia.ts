@@ -44,7 +44,7 @@ The OAIC, the privacy regulator, explains [which small businesses are covered](h
 
 Since 10 December 2026, a business covered by the Privacy Act has to say more in its privacy policy if it uses software and personal information to make, or substantially help make, decisions that could significantly affect someone. The OAIC has a [fact sheet on the new rule](https://www.oaic.gov.au/__data/assets/pdf_file/0021/269013/APP-1.7-1.9-Transparency-Obligation-Fact-Sheet.PDF).
 
-It isn’t only about AI. A scoring spreadsheet could count. If software helps you decide who gets a job, a loan or a service, read it and get advice.
+It isn’t only about AI. A scoring spreadsheet could count. If software helps you decide who gets a job, a loan or a service, read it and get advice. When we set up [recruitment admin](/services/ai-recruitment), the software sorts and a person decides.
 
 This is general information, not legal advice.
 

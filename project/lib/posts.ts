@@ -337,6 +337,26 @@ export const livePosts = () =>
 
 export const getPost = (slug: string) => livePosts().find((p) => p.slug === slug);
 
+/**
+ * What to read after an article: up to three on the same service, then others.
+ * Each article starts from its own place in the list, so every one gets linked from a few more.
+ */
+export const readNext = (post: Post) => {
+  const list = livePosts();
+  const at = list.findIndex((p) => p.slug === post.slug);
+  const ring = [...list.slice(at + 1), ...list.slice(0, at)];
+  const same = ring.filter((p) => p.service?.href === post.service?.href).slice(0, 3);
+  return [...same, ...ring.filter((p) => !same.includes(p))].slice(0, 6);
+};
+
+/** Up to four articles for a service page: the ones about it first, then any that link to it. */
+export const postsAbout = (path: string, skip: string[] = []) => {
+  const list = livePosts().filter((p) => !skip.some((s) => s.includes(`/blog/${p.slug})`)));
+  const about = list.filter((p) => p.service?.href === path);
+  const mention = list.filter((p) => !about.includes(p) && JSON.stringify(p.blocks).includes(`](${path})`));
+  return [...about, ...mention].slice(0, 4);
+};
+
 /** False if the text links to an article that isn’t out yet. */
 export const linksAreLive = (text: string) => (text.match(/\]\(\/blog\/[^)#]+/g) ?? []).every((m) => getPost(m.slice(8)));
 export const postDate = (iso: string) =>

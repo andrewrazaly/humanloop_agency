@@ -68,7 +68,6 @@ export function SparklesPreview({ title, keyline }: { title: string[]; keyline: 
 
         {/* Core component */}
         <SparklesCore
-          background="transparent"
           minSize={0.4}
           maxSize={1}
           particleDensity={1200}
@@ -86,7 +85,6 @@ export function SparklesPreview({ title, keyline }: { title: string[]; keyline: 
           <div className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-[5px] w-1/4 blur-sm" />
           <div className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-px w-1/4" />
           <SparklesCore
-            background="transparent"
             minSize={0.2}
             maxSize={0.8}
             particleDensity={1000}

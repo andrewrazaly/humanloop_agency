@@ -20,7 +20,7 @@ AI for ecommerce helps most with four repeat jobs: answering order questions, pr
 | Listings | Writes titles and descriptions from the supplier sheet | Specs, sizes and any claim about what it does |
 | Reviews | Asks for them, and drafts replies | Every reply to an unhappy customer |
 
-These are separate set-ups: [customer support](/services/ai-customer-support), [product photos and listings](/services/ai-product-photography) and [reviews](/services/review-management). Pick one.
+These are separate set-ups: [customer support](/services/ai-customer-support), [product photos and listings](/services/ai-product-photography) and [reviews](/services/review-management). Pick one. If the problem is traffic, not admin, start with [social ads](/services/paid-social-ads). If a rival keeps beating you on price, start with [competitor tracking](/services/competitor-research).
 
 ## Which one first?
 

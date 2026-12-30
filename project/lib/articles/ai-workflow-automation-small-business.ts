@@ -33,7 +33,7 @@ Write down every task your team does more than ten times a week that means copyi
 | Big one-off proposals | Monthly | Very | You could lose the job | No |
 | Replacing your whole system | Once | Very | Everything stops | No |
 
-Pick the one people complain about most.
+Pick the one people complain about most. If that’s the big proposals, there’s a [separate way to handle tenders](/services/tender-writing).
 
 ## Work out if it’s worth it
 

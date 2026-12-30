@@ -9,7 +9,7 @@ import { RunSheet } from "@/components/site/run-sheet";
 import { PackageTable } from "@/components/site/packages";
 import { FaqList, NextStep, PageIntro } from "@/components/site/sections";
 import { getPackages, getService, pickServices, services } from "@/lib/services";
-import { linksAreLive } from "@/lib/posts";
+import { linksAreLive, postsAbout } from "@/lib/posts";
 import { serviceSchema } from "@/lib/schema";
 import { getSeo, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,7 @@ export default async function ServicePage({ params }: Props) {
   const related = pickServices(s.related);
   const path = `/services/${s.slug}`;
   const seo = getSeo(path);
+  const articles = postsAbout(path, s.more);
 
   return (
     <>
@@ -204,6 +205,20 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
+        )}
+        {articles.length > 0 && (
+          <>
+            <h2 className="title-3 mb-4 mt-12">Worth reading first</h2>
+            <ul className="border-b border-white/20 lg:max-w-3xl">
+              {articles.map((a) => (
+                <li key={a.slug} className="border-t border-white/20">
+                  <Link href={`/blog/${a.slug}`} className="block py-4 text-lg leading-snug decoration-1 underline-offset-4 hover:underline">
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </nav>
 

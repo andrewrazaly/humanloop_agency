@@ -6,7 +6,7 @@ import { CompareTable } from "@/components/site/compare-table";
 import { JsonLd } from "@/components/site/json-ld";
 import { Rich } from "@/components/site/rich";
 import { FaqList, NextStep } from "@/components/site/sections";
-import { getPost, linksAreLive, livePosts, postDate } from "@/lib/posts";
+import { getPost, linksAreLive, livePosts, postDate, readNext } from "@/lib/posts";
 import { articleSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 import { author } from "@/lib/site";
@@ -24,9 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
-  const others = livePosts().filter((p) => p.slug !== post.slug);
-  const related = (p: (typeof others)[number]) => p.service?.href === post.service?.href;
-  const next = [...others.filter(related), ...others.filter((p) => !related(p))].slice(0, 5);
+  const next = readNext(post);
 
   // A paragraph that points to an article waits until that article is out.
   const blocks = post.blocks.filter((b) => !("p" in b) || linksAreLive(b.p));
